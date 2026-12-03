@@ -3,22 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>سفريات | احجز رحلات الطيران والفنادق بأفضل الأسعار</title>
+  <title>Safar Go | حجز رحلات الطيران والفنادق</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --primary: #0f4c81;
-      --primary-dark: #093358;
-      --accent: #ff6b2b;
-      --accent-hover: #e5581b;
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #1e293b;
+      --bg: #f7f9fc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --ink: #0f172a;
       --muted: #64748b;
-      --border: #e2e8f0;
-      --radius: 14px;
+      --line: #e2e8f0;
+      --brand: #111827;
+      --brand-hover: #1f2937;
+      --accent: #0ea5e9;
+      --accent-dark: #0284c7;
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 14px 34px rgba(15, 23, 42, 0.07);
     }
 
     * {
@@ -29,295 +33,339 @@
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    header {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      padding: 14px 20px;
+    .topbar {
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom: 1px solid var(--line);
     }
 
-    .nav-container {
-      max-width: 1140px;
+    .topbar-inner {
+      max-width: 1100px;
       margin: 0 auto;
+      padding: 14px 20px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .logo {
-      display: flex;
+    .brand {
+      display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--primary);
       text-decoration: none;
+      color: var(--ink);
+      font-weight: 800;
+      font-size: 1.35rem;
     }
 
-    .logo span {
-      background: var(--primary);
-      color: #fff;
+    .brand-mark {
       width: 36px;
       height: 36px;
+      border-radius: 11px;
+      background: var(--brand);
+      color: #fff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      border-radius: 10px;
-      font-size: 1.2rem;
+      font-size: 1rem;
     }
 
-    .currency-select {
-      padding: 6px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--bg);
-      font-weight: 600;
-      color: var(--text);
+    .brand-name {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      letter-spacing: -0.4px;
+    }
+
+    .brand-dot {
+      color: var(--accent);
+    }
+
+    .currency-picker {
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .hero {
-      background: linear-gradient(135deg, var(--primary) 0%, #1a6bb3 100%);
-      color: #fff;
-      padding: 48px 20px 90px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 44px 20px 24px;
       text-align: center;
     }
 
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #e0f2fe;
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
     .hero h1 {
-      font-size: 2rem;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
       font-weight: 800;
+      line-height: 1.25;
       margin-bottom: 10px;
+      color: var(--ink);
     }
 
     .hero p {
-      font-size: 1.05rem;
-      opacity: 0.92;
-      max-width: 600px;
+      color: var(--muted);
+      max-width: 560px;
       margin: 0 auto;
+      font-size: 0.98rem;
     }
 
-    .search-wrapper {
-      max-width: 1060px;
-      margin: -60px auto 40px;
+    .search-section {
+      max-width: 1040px;
+      margin: 18px auto 48px;
       padding: 0 16px;
     }
 
-    .search-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      box-shadow: 0 12px 32px rgba(15, 76, 129, 0.12);
+    .search-panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
       padding: 22px;
-      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
     }
 
-    .tabs {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 14px;
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      gap: 4px;
     }
 
-    .tab-btn {
-      padding: 10px 20px;
+    .mode-btn {
       border: none;
-      border-radius: 10px;
-      background: var(--bg);
+      background: transparent;
       color: var(--muted);
+      padding: 9px 18px;
+      border-radius: 9px;
+      font-size: 0.92rem;
       font-weight: 700;
-      font-size: 0.95rem;
       cursor: pointer;
-      transition: all 0.2s;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      transition: all 0.2s ease;
     }
 
-    .tab-btn.active {
-      background: var(--primary);
-      color: #fff;
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
     }
 
-    .trip-options {
+    .trip-bar {
       display: flex;
-      gap: 16px;
+      gap: 18px;
       margin-bottom: 16px;
-      font-size: 0.9rem;
-      font-weight: 600;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
     }
 
-    .trip-options label {
-      display: flex;
+    .trip-bar label {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
       cursor: pointer;
     }
 
-    .form-grid {
+    .trip-bar input[type="radio"] {
+      accent-color: var(--accent-dark);
+    }
+
+    .fields-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
       align-items: end;
     }
 
-    .field {
+    .input-group {
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
 
-    .field label {
-      font-size: 0.85rem;
+    .input-group label {
+      font-size: 0.8rem;
       font-weight: 700;
       color: var(--muted);
     }
 
-    .field input, .field select {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      font-size: 0.95rem;
-      color: var(--text);
-      background: #fff;
-      transition: border-color 0.2s;
+    .input-group input,
+    .input-group select {
+      height: 46px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .field input:focus, .field select:focus {
+    .input-group input:focus,
+    .input-group select:focus {
       outline: none;
-      border-color: var(--primary);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.14);
     }
 
-    .search-btn {
-      width: 100%;
-      padding: 13px 24px;
-      background: var(--accent);
-      color: #fff;
+    .submit-btn {
+      height: 46px;
+      padding: 0 22px;
       border: none;
-      border-radius: 10px;
-      font-size: 1.05rem;
+      border-radius: var(--radius-md);
+      background: var(--brand);
+      color: #fff;
+      font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
+      transition: background 0.2s ease, transform 0.12s ease;
+      width: 100%;
     }
 
-    .search-btn:hover {
-      background: var(--accent-hover);
+    .submit-btn:hover {
+      background: var(--brand-hover);
     }
 
-    .search-btn:active {
-      transform: scale(0.98);
+    .submit-btn:active {
+      transform: scale(0.99);
     }
 
-    .container {
-      max-width: 1060px;
-      margin: 0 auto 50px;
+    .main-content {
+      max-width: 1040px;
+      margin: 0 auto 60px;
       padding: 0 16px;
     }
 
-    .section-title {
-      font-size: 1.35rem;
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .section-head h2 {
+      font-size: 1.25rem;
       font-weight: 800;
-      margin-bottom: 18px;
-      color: var(--text);
     }
 
-    .dest-grid {
+    .section-head span {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .routes-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 14px;
     }
 
-    .dest-card {
-      background: var(--card);
-      border-radius: var(--radius);
-      overflow: hidden;
-      border: 1px solid var(--border);
+    .route-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
       cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .dest-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
+    .route-card:hover {
+      transform: translateY(-3px);
+      border-color: #cbd5e1;
+      box-shadow: var(--shadow-md);
     }
 
-    .dest-banner {
-      height: 110px;
+    .route-codes {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 2.5rem;
-      color: #fff;
+      justify-content: space-between;
       font-weight: 800;
+      font-size: 1rem;
+      color: var(--ink);
     }
 
-    .dest-info {
-      padding: 14px 16px;
-    }
-
-    .dest-info h3 {
-      font-size: 1.05rem;
+    .route-pill {
+      font-size: 0.75rem;
       font-weight: 700;
+      color: var(--accent-dark);
+      background: #f0f9ff;
+      padding: 3px 9px;
+      border-radius: 999px;
     }
 
-    .dest-info p {
-      font-size: 0.85rem;
+    .route-card p {
+      font-size: 0.86rem;
       color: var(--muted);
-      margin-top: 4px;
     }
 
-    .dest-tag {
-      display: inline-block;
-      margin-top: 10px;
-      font-size: 0.8rem;
+    .route-cta {
+      font-size: 0.82rem;
       font-weight: 700;
-      color: var(--primary);
-      background: #e8f1fa;
-      padding: 4px 10px;
-      border-radius: 6px;
+      color: var(--ink);
     }
 
-    .features-grid {
+    .perks-grid {
+      margin-top: 28px;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
-      margin-top: 36px;
+      gap: 14px;
     }
 
-    .feature-box {
-      background: var(--card);
-      padding: 20px;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
+    .perk {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
     }
 
-    .feature-box h4 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: var(--primary);
+    .perk h3 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      margin-bottom: 5px;
     }
 
-    .feature-box p {
-      font-size: 0.9rem;
+    .perk p {
+      font-size: 0.86rem;
       color: var(--muted);
     }
 
     footer {
-      background: #fff;
-      border-top: 1px solid var(--border);
-      padding: 24px 16px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      padding: 22px 16px;
       text-align: center;
+      font-size: 0.85rem;
       color: var(--muted);
-      font-size: 0.88rem;
     }
 
     .hidden {
@@ -325,20 +373,29 @@
     }
 
     @media (max-width: 600px) {
-      .hero h1 { font-size: 1.55rem; }
-      .hero { padding: 36px 16px 75px; }
+      .search-panel {
+        padding: 16px;
+        border-radius: 16px;
+      }
+      .mode-switch {
+        width: 100%;
+      }
+      .mode-btn {
+        flex: 1;
+        padding: 9px 10px;
+      }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="nav-container">
-      <a href="#" class="logo">
-        <span>✈️</span>
-        سفريات
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark">✈</span>
+        <span class="brand-name">Safar Go<span class="brand-dot">.</span></span>
       </a>
-      <select id="currency" class="currency-select" aria-label="اختر العملة">
+      <select id="currency" class="currency-picker" aria-label="العملة">
         <option value="USD">USD ($)</option>
         <option value="EUR">EUR (€)</option>
         <option value="TRY">TRY (₺)</option>
@@ -349,23 +406,20 @@
   </header>
 
   <section class="hero">
-    <h1>قارن واحجز أرخص رحلات الطيران والفنادق</h1>
-    <p>نبحث في مئات شركات الطيران ومواقع الحجز العالمية لنوفر لك السعر المباشر الأفضل دون أي رسوم إضافية.</p>
+    <div class="pill">مقارنة فورية للطيران والفنادق</div>
+    <h1>رحلتك تبدأ من اختيار المسار الأنسب</h1>
+    <p>اكتب اسم المدينة للوصول فوراً إلى خيارات الطيران والإقامة الفندقية بواجهة سريعة وواضحة.</p>
   </section>
 
-  <div class="search-wrapper">
-    <div class="search-card">
-      <div class="tabs">
-        <button type="button" class="tab-btn active" id="tab-flights" onclick="switchTab('flights')">
-          ✈️ حجز طيران
-        </button>
-        <button type="button" class="tab-btn" id="tab-hotels" onclick="switchTab('hotels')">
-          🏨 حجز فنادق
-        </button>
+  <section class="search-section">
+    <div class="search-panel">
+      <div class="mode-switch" role="tablist">
+        <button type="button" class="mode-btn active" id="tab-flights" onclick="switchTab('flights')">الطيران</button>
+        <button type="button" class="mode-btn" id="tab-hotels" onclick="switchTab('hotels')">الفنادق</button>
       </div>
 
       <form id="flights-form" onsubmit="searchFlights(event)">
-        <div class="trip-options">
+        <div class="trip-bar">
           <label>
             <input type="radio" name="tripType" value="round" checked onchange="toggleReturnDate()"> ذهاب وعودة
           </label>
@@ -374,157 +428,263 @@
           </label>
         </div>
 
-        <div class="form-grid">
-          <div class="field">
-            <label for="origin">من (مطار المغادرة)</label>
-            <input type="text" id="origin" list="airports" placeholder="مثال: IST - إسطنبول" value="IST" required />
+        <div class="fields-grid">
+          <div class="input-group">
+            <label for="origin">من مدينة</label>
+            <input type="text" id="origin" list="cities-list" placeholder="مثال: إسطنبول" value="إسطنبول" required />
           </div>
 
-          <div class="field">
-            <label for="destination">إلى (مطار الوصول)</label>
-            <input type="text" id="destination" list="airports" placeholder="مثال: DXB - دبي" value="DXB" required />
+          <div class="input-group">
+            <label for="destination">إلى مدينة</label>
+            <input type="text" id="destination" list="cities-list" placeholder="مثال: دبي" value="دبي" required />
           </div>
 
-          <div class="field">
-            <label for="departDate">تاريخ المغادرة</label>
+          <div class="input-group">
+            <label for="departDate">المغادرة</label>
             <input type="date" id="departDate" required />
           </div>
 
-          <div class="field" id="returnDateWrapper">
-            <label for="returnDate">تاريخ العودة</label>
+          <div class="input-group" id="returnDateWrapper">
+            <label for="returnDate">العودة</label>
             <input type="date" id="returnDate" />
           </div>
 
-          <div class="field">
+          <div class="input-group">
             <label for="passengers">المسافرون والدرجة</label>
             <select id="passengers">
-              <option value="1-Y">1 مسافر - سياحية</option>
-              <option value="2-Y">2 مسافرون - سياحية</option>
-              <option value="3-Y">3 مسافرون - سياحية</option>
-              <option value="4-Y">4 مسافرون - سياحية</option>
-              <option value="1-C">1 مسافر - رجال أعمال</option>
-              <option value="2-C">2 مسافرون - رجال أعمال</option>
+              <option value="1-Y">1 مسافر · سياحية</option>
+              <option value="2-Y">2 مسافرين · سياحية</option>
+              <option value="3-Y">3 مسافرين · سياحية</option>
+              <option value="4-Y">4 مسافرين · سياحية</option>
+              <option value="1-C">1 مسافر · أعمال</option>
+              <option value="2-C">2 مسافرين · أعمال</option>
             </select>
           </div>
 
-          <div class="field">
-            <button type="submit" class="search-btn">بحث عن رحلات 🔍</button>
+          <div class="input-group">
+            <button type="submit" class="submit-btn">ابحث الآن</button>
           </div>
         </div>
       </form>
 
       <form id="hotels-form" class="hidden" onsubmit="searchHotels(event)">
-        <div class="form-grid">
-          <div class="field">
-            <label for="hotelCity">الوجهة أو اسم المدينة</label>
-            <input type="text" id="hotelCity" placeholder="مثال: Istanbul, Dubai, Cairo" value="Istanbul" required />
+        <div class="fields-grid">
+          <div class="input-group">
+            <label for="hotelCity">المدينة أو الوجهة</label>
+            <input type="text" id="hotelCity" list="cities-list" placeholder="مثال: إسطنبول أو دبي" value="إسطنبول" required />
           </div>
 
-          <div class="field">
-            <label for="checkIn">تاريخ تسجيل الدخول</label>
+          <div class="input-group">
+            <label for="checkIn">الوصول</label>
             <input type="date" id="checkIn" required />
           </div>
 
-          <div class="field">
-            <label for="checkOut">تاريخ المغادرة</label>
+          <div class="input-group">
+            <label for="checkOut">المغادرة</label>
             <input type="date" id="checkOut" required />
           </div>
 
-          <div class="field">
-            <label for="guests">عدد النزلاء</label>
+          <div class="input-group">
+            <label for="guests">النزلاء</label>
             <select id="guests">
               <option value="1">1 بالغ</option>
-              <option value="2" selected>2 بالغين (غرفة مزدوجة)</option>
+              <option value="2" selected>2 بالغين</option>
               <option value="3">3 بالغين</option>
-              <option value="4">4 بالغين (عائلة)</option>
+              <option value="4">4 بالغين</option>
             </select>
           </div>
 
-          <div class="field">
-            <button type="submit" class="search-btn">بحث عن فنادق 🏨</button>
+          <div class="input-group">
+            <button type="submit" class="submit-btn">ابحث عن فنادق</button>
           </div>
         </div>
       </form>
     </div>
-  </div>
+  </section>
 
-  <datalist id="airports">
-    <option value="IST">إسطنبول - مطار إسطنبول الدولي (IST)</option>
-    <option value="SAW">إسطنبول - مطار صبيحة كوكجن (SAW)</option>
-    <option value="DXB">دبي - مطار دبي الدولي (DXB)</option>
-    <option value="RUH">الرياض - مطار الملك خالد الدولي (RUH)</option>
-    <option value="JED">جدة - مطار الملك عبدالعزيز الدولي (JED)</option>
-    <option value="CAI">القاهرة - مطار القاهرة الدولي (CAI)</option>
-    <option value="DOH">الدوحة - مطار حمد الدولي (DOH)</option>
-    <option value="AMM">عمّان - مطار الملكة علياء الدولي (AMM)</option>
-    <option value="BEY">بيروت - مطار رفيق الحريري الدولي (BEY)</option>
-    <option value="KWI">الكويت - مطار الكويت الدولي (KWI)</option>
-    <option value="LON">لندن - جميع المطارات (LON)</option>
-    <option value="PAR">باريس - جميع المطارات (PAR)</option>
+  <datalist id="cities-list">
+    <option value="إسطنبول"></option>
+    <option value="أنطاليا"></option>
+    <option value="أنقرة"></option>
+    <option value="دبي"></option>
+    <option value="أبوظبي"></option>
+    <option value="الرياض"></option>
+    <option value="جدة"></option>
+    <option value="الدمام"></option>
+    <option value="القاهرة"></option>
+    <option value="الإسكندرية"></option>
+    <option value="الدوحة"></option>
+    <option value="عمّان"></option>
+    <option value="بيروت"></option>
+    <option value="الكويت"></option>
+    <option value="لندن"></option>
+    <option value="باريس"></option>
+    <option value="برلين"></option>
+    <option value="روما"></option>
+    <option value="مدريد"></option>
+    <option value="كوالالمبور"></option>
   </datalist>
 
-  <main class="container">
-    <h2 class="section-title">وجهات رائجة بأفضل الأسعار</h2>
-    <div class="dest-grid">
-      <div class="dest-card" onclick="quickFill('IST', 'DXB', 'Dubai')">
-        <div class="dest-banner" style="background: linear-gradient(135deg, #0284c7, #0369a1);">🏙️</div>
-        <div class="dest-info">
-          <h3>إسطنبول ⇄ دبي</h3>
-          <p>رحلات يومية مباشرة وعروض فنادق فاخرة</p>
-          <span class="dest-tag">اختر الوجهة للبحث</span>
+  <main class="main-content">
+    <div class="section-head">
+      <h2>مسارات مختارة</h2>
+      <span>انقر لتعبئة اسم المدينة تلقائياً</span>
+    </div>
+
+    <div class="routes-grid">
+      <div class="route-card" onclick="quickFill('إسطنبول', 'دبي', 'Dubai')">
+        <div>
+          <div class="route-codes">
+            <span>إسطنبول ⇄ دبي</span>
+            <span class="route-pill">الإمارات</span>
+          </div>
+          <p>رحلات متكررة وخيارات إقامة متنوعة في دبي</p>
         </div>
+        <div class="route-cta">تعبئة المسار ←</div>
       </div>
 
-      <div class="dest-card" onclick="quickFill('IST', 'CAI', 'Cairo')">
-        <div class="dest-banner" style="background: linear-gradient(135deg, #d97706, #b45309);">🏛️</div>
-        <div class="dest-info">
-          <h3>إسطنبول ⇄ القاهرة</h3>
-          <p>خيارات اقتصادية متعددة لجميع شركات الطيران</p>
-          <span class="dest-tag">اختر الوجهة للبحث</span>
+      <div class="route-card" onclick="quickFill('إسطنبول', 'القاهرة', 'Cairo')">
+        <div>
+          <div class="route-codes">
+            <span>إسطنبول ⇄ القاهرة</span>
+            <span class="route-pill">مصر</span>
+          </div>
+          <p>خيارات مباشرة واقتصادية إلى القاهرة</p>
         </div>
+        <div class="route-cta">تعبئة المسار ←</div>
       </div>
 
-      <div class="dest-card" onclick="quickFill('RUH', 'IST', 'Istanbul')">
-        <div class="dest-banner" style="background: linear-gradient(135deg, #059669, #047857);">🕌</div>
-        <div class="dest-info">
-          <h3>الرياض ⇄ إسطنبول</h3>
-          <p>أفضل الأسعار للمسافرين والعائلات</p>
-          <span class="dest-tag">اختر الوجهة للبحث</span>
+      <div class="route-card" onclick="quickFill('الرياض', 'إسطنبول', 'Istanbul')">
+        <div>
+          <div class="route-codes">
+            <span>الرياض ⇄ إسطنبول</span>
+            <span class="route-pill">تركيا</span>
+          </div>
+          <p>رحلات مناسبة للأفراد والعائلات إلى إسطنبول</p>
         </div>
+        <div class="route-cta">تعبئة المسار ←</div>
       </div>
 
-      <div class="dest-card" onclick="quickFill('IST', 'LON', 'London')">
-        <div class="dest-banner" style="background: linear-gradient(135deg, #4f46e5, #3730a3);">🎡</div>
-        <div class="dest-info">
-          <h3>إسطنبول ⇄ لندن</h3>
-          <p>مقارنة فورية لرحلات أوروبا المباشرة</p>
-          <span class="dest-tag">اختر الوجهة للبحث</span>
+      <div class="route-card" onclick="quickFill('إسطنبول', 'لندن', 'London')">
+        <div>
+          <div class="route-codes">
+            <span>إسطنبول ⇄ لندن</span>
+            <span class="route-pill">أوروبا</span>
+          </div>
+          <p>مقارنة فورية لرحلات الطيران إلى لندن</p>
         </div>
+        <div class="route-cta">تعبئة المسار ←</div>
       </div>
     </div>
 
-    <div class="features-grid">
-      <div class="feature-box">
-        <h4>⚡ مقارنة لحظية شاملة</h4>
-        <p>نجلب لك الأسعار الحقيقية من مئات شركات الطيران ووكالات السفر المعتمدة في ثوانٍ.</p>
+    <div class="perks-grid">
+      <div class="perk">
+        <h3>بحث أسهل باسم المدينة</h3>
+        <p>لا حاجة لمعرفة رموز المطارات؛ اكتب اسم المدينة مباشرة للانتقال إلى النتائج.</p>
       </div>
-      <div class="feature-box">
-        <h4>🛡️ حجز آمن ومباشر</h4>
-        <p>تُكمل عملية الدفع وإصدار التذكرة مباشرة عبر المزود الرسمي المعتمد بأمان تام.</p>
+      <div class="perk">
+        <h3>إتمام الحجز عبر المزود</h3>
+        <p>يتم استكمال الحجز والدفع مباشرة لدى منصات الحجز وشركات الطيران المعتمدة.</p>
       </div>
-      <div class="feature-box">
-        <h4>💎 بدون عمولات خفية</h4>
-        <p>السعر الذي تراه هو السعر النهائي، دون أي رسوم إضافية على التذاكر أو الفنادق.</p>
+      <div class="perk">
+        <h3>تجربة متوافقة مع الجوال</h3>
+        <p>تصميم مرن يناسب شاشات الهواتف والكمبيوتر بوضوح عالٍ.</p>
       </div>
     </div>
   </main>
 
   <footer>
-    <p>© 2026 سفريات - جميع الحقوق محفوظة | محرك بحث ومقارنة أسعار الطيران والفنادق</p>
+    <p>© 2026 Safar Go · منصة مقارنة وبحث لرحلات الطيران والفنادق</p>
   </footer>
 
   <script>
     const AFFILIATE_MARKER = "816420";
+
+    const CITY_TO_IATA = {
+      "إسطنبول": "IST",
+      "اسطنبول": "IST",
+      "istanbul": "IST",
+      "أنطاليا": "AYT",
+      "انطاليا": "AYT",
+      "antalya": "AYT",
+      "أنقرة": "ESB",
+      "انقرة": "ESB",
+      "ankara": "ESB",
+      "دبي": "DXB",
+      "dubai": "DXB",
+      "أبوظبي": "AUH",
+      "ابوظبي": "AUH",
+      "abu dhabi": "AUH",
+      "الرياض": "RUH",
+      "رياض": "RUH",
+      "riyadh": "RUH",
+      "جدة": "JED",
+      "جده": "JED",
+      "jeddah": "JED",
+      "الدمام": "DMM",
+      "dammam": "DMM",
+      "القاهرة": "CAI",
+      "قاهره": "CAI",
+      "cairo": "CAI",
+      "الإسكندرية": "ALY",
+      "الاسكندرية": "ALY",
+      "alexandria": "ALY",
+      "الدوحة": "DOH",
+      "دوحه": "DOH",
+      "doha": "DOH",
+      "عمّان": "AMM",
+      "عمان": "AMM",
+      "amman": "AMM",
+      "بيروت": "BEY",
+      "beirut": "BEY",
+      "الكويت": "KWI",
+      "kuwait": "KWI",
+      "لندن": "LON",
+      "london": "LON",
+      "باريس": "PAR",
+      "paris": "PAR",
+      "برلين": "BER",
+      "berlin": "BER",
+      "روما": "ROM",
+      "rome": "ROM",
+      "مدريد": "MAD",
+      "madrid": "MAD",
+      "كوالالمبور": "KUL",
+      "kuala lumpur": "KUL"
+    };
+
+    const CITY_TO_HOTEL_QUERY = {
+      "إسطنبول": "Istanbul",
+      "اسطنبول": "Istanbul",
+      "أنطاليا": "Antalya",
+      "انطاليا": "Antalya",
+      "أنقرة": "Ankara",
+      "انقرة": "Ankara",
+      "دبي": "Dubai",
+      "أبوظبي": "Abu Dhabi",
+      "ابوظبي": "Abu Dhabi",
+      "الرياض": "Riyadh",
+      "رياض": "Riyadh",
+      "جدة": "Jeddah",
+      "جده": "Jeddah",
+      "الدمام": "Dammam",
+      "القاهرة": "Cairo",
+      "قاهره": "Cairo",
+      "الإسكندرية": "Alexandria",
+      "الاسكندرية": "Alexandria",
+      "الدوحة": "Doha",
+      "دوحه": "Doha",
+      "عمّان": "Amman",
+      "عمان": "Amman",
+      "بيروت": "Beirut",
+      "الكويت": "Kuwait",
+      "لندن": "London",
+      "باريس": "Paris",
+      "برلين": "Berlin",
+      "روما": "Rome",
+      "مدريد": "Madrid",
+      "كوالالمبور": "Kuala Lumpur"
+    };
 
     window.addEventListener('DOMContentLoaded', () => {
       const today = new Date();
@@ -536,15 +696,42 @@
 
       const formatISO = (d) => d.toISOString().split('T')[0];
 
-      document.getElementById('departDate').value = formatISO(depart);
-      document.getElementById('departDate').min = formatISO(today);
-      document.getElementById('returnDate').value = formatISO(ret);
-      document.getElementById('returnDate').min = formatISO(depart);
+      const departInput = document.getElementById('departDate');
+      const returnInput = document.getElementById('returnDate');
+      const checkInInput = document.getElementById('checkIn');
+      const checkOutInput = document.getElementById('checkOut');
 
-      document.getElementById('checkIn').value = formatISO(depart);
-      document.getElementById('checkIn').min = formatISO(today);
-      document.getElementById('checkOut').value = formatISO(ret);
-      document.getElementById('checkOut').min = formatISO(depart);
+      departInput.value = formatISO(depart);
+      departInput.min = formatISO(today);
+
+      returnInput.value = formatISO(ret);
+      returnInput.min = formatISO(depart);
+
+      departInput.addEventListener('change', () => {
+        if (!departInput.value) return;
+        returnInput.min = departInput.value;
+        if (returnInput.value && returnInput.value < departInput.value) {
+          const nextWeek = new Date(departInput.value + 'T00:00:00');
+          nextWeek.setDate(nextWeek.getDate() + 7);
+          returnInput.value = formatISO(nextWeek);
+        }
+      });
+
+      checkInInput.value = formatISO(depart);
+      checkInInput.min = formatISO(today);
+
+      checkOutInput.value = formatISO(ret);
+      checkOutInput.min = formatISO(depart);
+
+      checkInInput.addEventListener('change', () => {
+        if (!checkInInput.value) return;
+        checkOutInput.min = checkInInput.value;
+        if (checkOutInput.value && checkOutInput.value <= checkInInput.value) {
+          const nextDay = new Date(checkInInput.value + 'T00:00:00');
+          nextDay.setDate(nextDay.getDate() + 1);
+          checkOutInput.value = formatISO(nextDay);
+        }
+      });
     });
 
     function switchTab(tab) {
@@ -576,10 +763,34 @@
       }
     }
 
-    function extractIATA(value) {
-      const clean = value.trim().toUpperCase();
-      const match = clean.match(/\b[A-Z]{3}\b/);
-      return match ? match[0] : clean.slice(0, 3);
+    function normalizeCity(value) {
+      return value
+        .trim()
+        .toLowerCase()
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ى/g, 'ي')
+        .replace(/ة/g, 'ه')
+        .replace(/\s+/g, ' ');
+    }
+
+    function resolveIATA(value) {
+      const normalized = normalizeCity(value);
+      if (CITY_TO_IATA[normalized]) {
+        return CITY_TO_IATA[normalized];
+      }
+      const upper = value.trim().toUpperCase();
+      const iataMatch = upper.match(/\b[A-Z]{3}\b/);
+      if (iataMatch) {
+        return iataMatch[0];
+      }
+      const asciiOnly = upper.replace(/[^A-Z]/g, '');
+      return asciiOnly.slice(0, 3) || 'IST';
+    }
+
+    function resolveHotelCity(value) {
+      const trimmed = value.trim();
+      const normalized = normalizeCity(trimmed);
+      return CITY_TO_HOTEL_QUERY[normalized] || trimmed;
     }
 
     function formatDDMM(dateStr) {
@@ -590,8 +801,8 @@
 
     function searchFlights(e) {
       e.preventDefault();
-      const origin = extractIATA(document.getElementById('origin').value);
-      const dest = extractIATA(document.getElementById('destination').value);
+      const origin = resolveIATA(document.getElementById('origin').value);
+      const dest = resolveIATA(document.getElementById('destination').value);
       const departDate = document.getElementById('departDate').value;
       const tripType = document.querySelector('input[name="tripType"]:checked').value;
       const returnDate = document.getElementById('returnDate').value;
@@ -611,7 +822,8 @@
 
     function searchHotels(e) {
       e.preventDefault();
-      const city = encodeURIComponent(document.getElementById('hotelCity').value.trim());
+      const hotelInput = resolveHotelCity(document.getElementById('hotelCity').value);
+      const city = encodeURIComponent(hotelInput);
       const checkIn = document.getElementById('checkIn').value;
       const checkOut = document.getElementById('checkOut').value;
       const guests = document.getElementById('guests').value;
@@ -622,10 +834,10 @@
       window.open(url, '_blank');
     }
 
-    function quickFill(originCode, destCode, cityName) {
-      document.getElementById('origin').value = originCode;
-      document.getElementById('destination').value = destCode;
-      document.getElementById('hotelCity').value = cityName;
+    function quickFill(originCity, destCity, hotelCityEng) {
+      document.getElementById('origin').value = originCity;
+      document.getElementById('destination').value = destCity;
+      document.getElementById('hotelCity').value = hotelCityEng;
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   </script>
