@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>سفريات | احجز رحلات الطيران والفنادق بأفضل الأسعار</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f4c81;
+      --primary-dark: #093358;
+      --accent: #ff6b2b;
+      --accent-hover: #e5581b;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    .logo span {
+      background: var(--primary);
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      font-size: 1.2rem;
+    }
+
+    .currency-select {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, #1a6bb3 100%);
+      color: #fff;
+      padding: 48px 20px 90px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.05rem;
+      opacity: 0.92;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .search-wrapper {
+      max-width: 1060px;
+      margin: -60px auto 40px;
+      padding: 0 16px;
+    }
+
+    .search-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 12px 32px rgba(15, 76, 129, 0.12);
+      padding: 22px;
+      border: 1px solid var(--border);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      background: var(--bg);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .trip-options {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .trip-options label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      align-items: end;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .field input, .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.2s;
+    }
+
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .search-btn {
+      width: 100%;
+      padding: 13px 24px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .search-btn:hover {
+      background: var(--accent-hover);
+    }
+
+    .search-btn:active {
+      transform: scale(0.98);
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto 50px;
+      padding: 0 16px;
+    }
+
+    .section-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      color: var(--text);
+    }
+
+    .dest-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+
+    .dest-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .dest-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
+    }
+
+    .dest-banner {
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .dest-info {
+      padding: 14px 16px;
+    }
+
+    .dest-info h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .dest-info p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .dest-tag {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: #e8f1fa;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 36px;
+    }
+
+    .feature-box {
+      background: var(--card);
+      padding: 20px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .feature-box h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .feature-box p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 24px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 1.55rem; }
+      .hero { padding: 36px 16px 75px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span>✈️</span>
+        سفريات
+      </a>
+      <select id="currency" class="currency-select" aria-label="اختر العملة">
+        <option value="USD">USD ($)</option>
+        <option value="EUR">EUR (€)</option>
+        <option value="TRY">TRY (₺)</option>
+        <option value="SAR">SAR (ر.س)</option>
+        <option value="AED">AED (د.إ)</option>
+      </select>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>قارن واحجز أرخص رحلات الطيران والفنادق</h1>
+    <p>نبحث في مئات شركات الطيران ومواقع الحجز العالمية لنوفر لك السعر المباشر الأفضل دون أي رسوم إضافية.</p>
+  </section>
+
+  <div class="search-wrapper">
+    <div class="search-card">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tab-flights" onclick="switchTab('flights')">
+          ✈️ حجز طيران
+        </button>
+        <button type="button" class="tab-btn" id="tab-hotels" onclick="switchTab('hotels')">
+          🏨 حجز فنادق
+        </button>
+      </div>
+
+      <form id="flights-form" onsubmit="searchFlights(event)">
+        <div class="trip-options">
+          <label>
+            <input type="radio" name="tripType" value="round" checked onchange="toggleReturnDate()"> ذهاب وعودة
+          </label>
+          <label>
+            <input type="radio" name="tripType" value="oneway" onchange="toggleReturnDate()"> ذهاب فقط
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="origin">من (مطار المغادرة)</label>
+            <input type="text" id="origin" list="airports" placeholder="مثال: IST - إسطنبول" value="IST" required />
+          </div>
+
+          <div class="field">
+            <label for="destination">إلى (مطار الوصول)</label>
+            <input type="text" id="destination" list="airports" placeholder="مثال: DXB - دبي" value="DXB" required />
+          </div>
+
+          <div class="field">
+            <label for="departDate">تاريخ المغادرة</label>
+            <input type="date" id="departDate" required />
+          </div>
+
+          <div class="field" id="returnDateWrapper">
+            <label for="returnDate">تاريخ العودة</label>
+            <input type="date" id="returnDate" />
+          </div>
+
+          <div class="field">
+            <label for="passengers">المسافرون والدرجة</label>
+            <select id="passengers">
+              <option value="1-Y">1 مسافر - سياحية</option>
+              <option value="2-Y">2 مسافرون - سياحية</option>
+              <option value="3-Y">3 مسافرون - سياحية</option>
+              <option value="4-Y">4 مسافرون - سياحية</option>
+              <option value="1-C">1 مسافر - رجال أعمال</option>
+              <option value="2-C">2 مسافرون - رجال أعمال</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <button type="submit" class="search-btn">بحث عن رحلات 🔍</button>
+          </div>
+        </div>
+      </form>
+
+      <form id="hotels-form" class="hidden" onsubmit="searchHotels(event)">
+        <div class="form-grid">
+          <div class="field">
+            <label for="hotelCity">الوجهة أو اسم المدينة</label>
+            <input type="text" id="hotelCity" placeholder="مثال: Istanbul, Dubai, Cairo" value="Istanbul" required />
+          </div>
+
+          <div class="field">
+            <label for="checkIn">تاريخ تسجيل الدخول</label>
+            <input type="date" id="checkIn" required />
+          </div>
+
+          <div class="field">
+            <label for="checkOut">تاريخ المغادرة</label>
+            <input type="date" id="checkOut" required />
+          </div>
+
+          <div class="field">
+            <label for="guests">عدد النزلاء</label>
+            <select id="guests">
+              <option value="1">1 بالغ</option>
+              <option value="2" selected>2 بالغين (غرفة مزدوجة)</option>
+              <option value="3">3 بالغين</option>
+              <option value="4">4 بالغين (عائلة)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <button type="submit" class="search-btn">بحث عن فنادق 🏨</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <datalist id="airports">
+    <option value="IST">إسطنبول - مطار إسطنبول الدولي (IST)</option>
+    <option value="SAW">إسطنبول - مطار صبيحة كوكجن (SAW)</option>
+    <option value="DXB">دبي - مطار دبي الدولي (DXB)</option>
+    <option value="RUH">الرياض - مطار الملك خالد الدولي (RUH)</option>
+    <option value="JED">جدة - مطار الملك عبدالعزيز الدولي (JED)</option>
+    <option value="CAI">القاهرة - مطار القاهرة الدولي (CAI)</option>
+    <option value="DOH">الدوحة - مطار حمد الدولي (DOH)</option>
+    <option value="AMM">عمّان - مطار الملكة علياء الدولي (AMM)</option>
+    <option value="BEY">بيروت - مطار رفيق الحريري الدولي (BEY)</option>
+    <option value="KWI">الكويت - مطار الكويت الدولي (KWI)</option>
+    <option value="LON">لندن - جميع المطارات (LON)</option>
+    <option value="PAR">باريس - جميع المطارات (PAR)</option>
+  </datalist>
+
+  <main class="container">
+    <h2 class="section-title">وجهات رائجة بأفضل الأسعار</h2>
+    <div class="dest-grid">
+      <div class="dest-card" onclick="quickFill('IST', 'DXB', 'Dubai')">
+        <div class="dest-banner" style="background: linear-gradient(135deg, #0284c7, #0369a1);">🏙️</div>
+        <div class="dest-info">
+          <h3>إسطنبول ⇄ دبي</h3>
+          <p>رحلات يومية مباشرة وعروض فنادق فاخرة</p>
+          <span class="dest-tag">اختر الوجهة للبحث</span>
+        </div>
+      </div>
+
+      <div class="dest-card" onclick="quickFill('IST', 'CAI', 'Cairo')">
+        <div class="dest-banner" style="background: linear-gradient(135deg, #d97706, #b45309);">🏛️</div>
+        <div class="dest-info">
+          <h3>إسطنبول ⇄ القاهرة</h3>
+          <p>خيارات اقتصادية متعددة لجميع شركات الطيران</p>
+          <span class="dest-tag">اختر الوجهة للبحث</span>
+        </div>
+      </div>
+
+      <div class="dest-card" onclick="quickFill('RUH', 'IST', 'Istanbul')">
+        <div class="dest-banner" style="background: linear-gradient(135deg, #059669, #047857);">🕌</div>
+        <div class="dest-info">
+          <h3>الرياض ⇄ إسطنبول</h3>
+          <p>أفضل الأسعار للمسافرين والعائلات</p>
+          <span class="dest-tag">اختر الوجهة للبحث</span>
+        </div>
+      </div>
+
+      <div class="dest-card" onclick="quickFill('IST', 'LON', 'London')">
+        <div class="dest-banner" style="background: linear-gradient(135deg, #4f46e5, #3730a3);">🎡</div>
+        <div class="dest-info">
+          <h3>إسطنبول ⇄ لندن</h3>
+          <p>مقارنة فورية لرحلات أوروبا المباشرة</p>
+          <span class="dest-tag">اختر الوجهة للبحث</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-box">
+        <h4>⚡ مقارنة لحظية شاملة</h4>
+        <p>نجلب لك الأسعار الحقيقية من مئات شركات الطيران ووكالات السفر المعتمدة في ثوانٍ.</p>
+      </div>
+      <div class="feature-box">
+        <h4>🛡️ حجز آمن ومباشر</h4>
+        <p>تُكمل عملية الدفع وإصدار التذكرة مباشرة عبر المزود الرسمي المعتمد بأمان تام.</p>
+      </div>
+      <div class="feature-box">
+        <h4>💎 بدون عمولات خفية</h4>
+        <p>السعر الذي تراه هو السعر النهائي، دون أي رسوم إضافية على التذاكر أو الفنادق.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2026 سفريات - جميع الحقوق محفوظة | محرك بحث ومقارنة أسعار الطيران والفنادق</p>
+  </footer>
+
+  <script>
+    const AFFILIATE_MARKER = "816420";
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const today = new Date();
+      const depart = new Date(today);
+      depart.setDate(today.getDate() + 7);
+
+      const ret = new Date(today);
+      ret.setDate(today.getDate() + 14);
+
+      const formatISO = (d) => d.toISOString().split('T')[0];
+
+      document.getElementById('departDate').value = formatISO(depart);
+      document.getElementById('departDate').min = formatISO(today);
+      document.getElementById('returnDate').value = formatISO(ret);
+      document.getElementById('returnDate').min = formatISO(depart);
+
+      document.getElementById('checkIn').value = formatISO(depart);
+      document.getElementById('checkIn').min = formatISO(today);
+      document.getElementById('checkOut').value = formatISO(ret);
+      document.getElementById('checkOut').min = formatISO(depart);
+    });
+
+    function switchTab(tab) {
+      const flightsForm = document.getElementById('flights-form');
+      const hotelsForm = document.getElementById('hotels-form');
+      const tabFlights = document.getElementById('tab-flights');
+      const tabHotels = document.getElementById('tab-hotels');
+
+      if (tab === 'flights') {
+        flightsForm.classList.remove('hidden');
+        hotelsForm.classList.add('hidden');
+        tabFlights.classList.add('active');
+        tabHotels.classList.remove('active');
+      } else {
+        hotelsForm.classList.remove('hidden');
+        flightsForm.classList.add('hidden');
+        tabHotels.classList.add('active');
+        tabFlights.classList.remove('active');
+      }
+    }
+
+    function toggleReturnDate() {
+      const tripType = document.querySelector('input[name="tripType"]:checked').value;
+      const returnWrapper = document.getElementById('returnDateWrapper');
+      if (tripType === 'oneway') {
+        returnWrapper.classList.add('hidden');
+      } else {
+        returnWrapper.classList.remove('hidden');
+      }
+    }
+
+    function extractIATA(value) {
+      const clean = value.trim().toUpperCase();
+      const match = clean.match(/\b[A-Z]{3}\b/);
+      return match ? match[0] : clean.slice(0, 3);
+    }
+
+    function formatDDMM(dateStr) {
+      if (!dateStr) return "";
+      const parts = dateStr.split('-');
+      return parts[2] + parts[1];
+    }
+
+    function searchFlights(e) {
+      e.preventDefault();
+      const origin = extractIATA(document.getElementById('origin').value);
+      const dest = extractIATA(document.getElementById('destination').value);
+      const departDate = document.getElementById('departDate').value;
+      const tripType = document.querySelector('input[name="tripType"]:checked').value;
+      const returnDate = document.getElementById('returnDate').value;
+      const passData = document.getElementById('passengers').value.split('-');
+      const adults = passData[0];
+      const tripClass = passData[1] === 'C' ? 'c' : '';
+      const currency = document.getElementById('currency').value;
+
+      const d1 = formatDDMM(departDate);
+      const d2 = (tripType === 'round' && returnDate) ? formatDDMM(returnDate) : '';
+
+      const searchCode = `${origin}${d1}${dest}${d2}${tripClass}${adults}`;
+      const url = `https://www.aviasales.com/search/${searchCode}?marker=${AFFILIATE_MARKER}&currency=${currency}`;
+
+      window.open(url, '_blank');
+    }
+
+    function searchHotels(e) {
+      e.preventDefault();
+      const city = encodeURIComponent(document.getElementById('hotelCity').value.trim());
+      const checkIn = document.getElementById('checkIn').value;
+      const checkOut = document.getElementById('checkOut').value;
+      const guests = document.getElementById('guests').value;
+      const currency = document.getElementById('currency').value;
+
+      const url = `https://search.hotellook.com/hotels?destination=${city}&checkIn=${checkIn}&checkOut=${checkOut}&adults=${guests}&currency=${currency}&marker=${AFFILIATE_MARKER}`;
+
+      window.open(url, '_blank');
+    }
+
+    function quickFill(originCode, destCode, cityName) {
+      document.getElementById('origin').value = originCode;
+      document.getElementById('destination').value = destCode;
+      document.getElementById('hotelCity').value = cityName;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
