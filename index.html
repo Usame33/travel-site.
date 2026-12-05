@@ -133,8 +133,11 @@ button,input,select{font:inherit}
 .tab{border:0;border-radius:10px;background:transparent;color:var(--text-muted);padding:10px 8px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
 .tab.active{background:linear-gradient(110deg,var(--emerald-dark),var(--emerald));color:#fff}
 
+.top-widgets-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .weather-pill{display:inline-flex;align-items:center;gap:8px;background:var(--bg-input);border:1px solid var(--border);border-radius:12px;padding:9px 14px;font-size:12px;font-weight:700}
 .weather-temp{color:var(--gold);font-weight:800;direction:ltr}
+.klook-pill-btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(110deg,#eab308,#facc15);color:#071426;border:0;border-radius:12px;padding:9px 14px;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(234,179,8,.2)}
+.klook-pill-btn:hover{filter:brightness(1.06)}
 
 .trip-types{display:flex;gap:16px;margin-bottom:14px;flex-wrap:wrap}
 .trip-types label{display:flex;align-items:center;gap:6px;color:var(--text-muted);font-size:13px;font-weight:700;cursor:pointer}
@@ -194,7 +197,7 @@ button,input,select{font:inherit}
 .primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
 .panel-hidden{display:none!important}
 
-/* بطاقة الاقتراح الذكي للفنادق بعد بحث الطيران */
+/* بطاقة الاقتراح الذكي للفنادق والأنشطة بعد بحث الطيران */
 .smart-hotel-upsell{margin-top:16px;padding:16px 18px;border-radius:18px;background:linear-gradient(120deg,var(--bg-elevated),var(--bg-input));border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;box-shadow:0 12px 30px rgba(0,0,0,.22);animation:fadeSlideIn .3s ease}
 @keyframes fadeSlideIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
 .upsell-info{display:flex;align-items:flex-start;gap:12px;flex:1;min-width:240px}
@@ -344,11 +347,14 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
    <button type="button" class="tab" id="tab_car" onclick="switchTab('car')">🚗 تأجير السيارات</button>
    <button type="button" class="tab" id="tab_transit" onclick="switchTab('transit')">🚌 الباصات والقطارات</button>
   </div>
-  <div class="weather-pill" id="weatherWidget">
-   <span id="weatherIcon">☀️</span>
-   <span id="weatherCityLabel">دبي</span>
-   <span class="weather-temp" id="weatherTemp">27°C</span>
-   <span id="weatherDesc">مشمس دافئ</span>
+  <div class="top-widgets-right">
+   <button type="button" class="klook-pill-btn" id="klookQuickBtn" onclick="openKlookAffiliate()">🎟️ أنشطة وتذاكر Klook</button>
+   <div class="weather-pill" id="weatherWidget">
+    <span id="weatherIcon">☀️</span>
+    <span id="weatherCityLabel">دبي</span>
+    <span class="weather-temp" id="weatherTemp">27°C</span>
+    <span id="weatherDesc">مشمس دافئ</span>
+   </div>
   </div>
  </div>
 
@@ -413,18 +419,18 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
 
   <button class="primary" type="submit" id="i18n_search_flights">ابحث عن الرحلات</button>
 
-  <!-- بطاقة اقتراح الفنادق الذكية بعد الضغط على بحث الطيران -->
+  <!-- بطاقة الاقتراح الذكي بعد الضغط على بحث الطيران -->
   <div class="smart-hotel-upsell panel-hidden" id="smartHotelUpsell" role="region" aria-live="polite">
    <div class="upsell-info">
-    <span class="upsell-icon" aria-hidden="true">🏨</span>
+    <span class="upsell-icon" aria-hidden="true">🎟️</span>
     <div class="upsell-text">
-     <strong id="upsellTitle">هل تحتاج إلى إقامة فندقية في دبي؟</strong>
-     <span id="upsellDesc">قارن أفضل أسعار الفنادق لنفس التواريخ بضغطة واحدة.</span>
+     <strong id="upsellTitle">استكشف عروض الإقامة والأنشطة في دبي</strong>
+     <span id="upsellDesc">افتح Klook لعروض الرحلات والأنشطة والخدمات المتاحة لوجهتك.</span>
     </div>
    </div>
    <div class="upsell-actions">
-    <button type="button" class="upsell-btn-primary" id="upsellDirectBtn" onclick="openSuggestedHotels()">تصفح فنادق دبي ←</button>
-    <button type="button" class="upsell-btn-secondary" id="upsellFillBtn" onclick="fillSuggestedHotelTab()">تعديل التواريخ</button>
+    <button type="button" class="upsell-btn-primary" id="upsellDirectBtn" onclick="openSuggestedKlook()">استكشف Klook في دبي ←</button>
+    <button type="button" class="upsell-btn-secondary" id="upsellFillBtn" onclick="fillSuggestedHotelTab()">تعديل في تبويب الفنادق</button>
     <button type="button" class="upsell-close" onclick="hideSmartHotelUpsell()" aria-label="Close">×</button>
    </div>
   </div>
@@ -442,7 +448,7 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
    <div class="field"><label for="checkout" id="i18n_checkout_lbl">تسجيل الخروج</label><input type="date" id="checkout" required></div>
    <div class="field passengers"><label for="guests" id="i18n_guests_lbl">عدد البالغين</label><select id="guests"></select></div>
   </div>
-  <button class="primary" type="submit" id="i18n_search_hotels">ابحث عن الفنادق</button>
+  <button class="primary" type="submit" id="i18n_search_hotels">ابحث عن الفنادق (عبر Klook)</button>
  </form>
 
  <!-- 3. تأجير السيارات -->
@@ -495,12 +501,13 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
 <main class="content">
  <div class="section-head"><h2 id="i18n_pop_sec_h2">وجهات ومسارات شائعة</h2><p id="i18n_pop_sec_p">اختر مساراً لتعبئة البحث فوراً</p></div>
  <div class="destinations" id="destinationsGrid"></div>
- <div class="notice" id="i18n_notice">تنويه: برامج الإحالة والعمولات مفعّلة حالياً في قسمي الطيران والفنادق فقط. أما أقسام تأجير السيارات والباصات والقطارات فتعمل كروابط بحث عامة دون شراكة إحالة حالية، وتخضع الأسعار التقديرية وتوقعات الطقس وتخمين الأسعار لأغراض التخطيط المسبق.</div>
+ <div class="notice" id="i18n_notice">تنويه: روابط الإحالة مفعّلة في الطيران (Aviasales) وKlook؛ أما تأجير السيارات والباصات والقطارات فتعمل كروابط بحث عامة دون شراكة إحالة حالية، وتخضع الأسعار التقديرية وتوقعات الطقس وتخمين الأسعار لأغراض التخطيط المسبق.</div>
 </main>
 <footer>© 2026 <b>VAYORA</b> · <span id="i18n_footer">ڤايورا اختر رحلتك بذكاء</span></footer>
 
 <script>
 const AFFILIATE_MARKER = "611981";
+const KLOOK_AFFILIATE_URL = "https://klook.tpk.ro/rcsF8Ubp";
 const CAR_RENTAL_URL = "https://www.discovercars.com/";
 
 const I18N = {
@@ -520,6 +527,7 @@ const I18N = {
     targetTo:"إلى: الوجهة ⇄", targetFrom:"من: الانطلاق ⇄",
     chip1B:"اكتشف أكثر", chip1S:"تركيا والعالم", chip2S:"اختر رحلتك بذكاء",
     tabFlight:"✈ الطيران", tabHotel:"⌂ الفنادق", tabCar:"🚗 تأجير السيارات", tabTransit:"🚌 الباصات والقطارات",
+    klookQuick:"🎟️ أنشطة وعروض Klook",
     round:"ذهاب وعودة", oneway:"ذهاب فقط",
     fromLbl:"المغادرة من", toLbl:"الوجهة إلى",
     stripTitle:"أسعار تقريبية للأيام المجاورة للتاريخ المختار",
@@ -533,13 +541,13 @@ const I18N = {
     h1m:"شهر (30 يوم)", h2m:"شهرين (60 يوم)",
     lblLow:"أقل سعر متوقع", lblAvg:"متوسط السعر", lblBest:"أفضل يوم للحجز",
     searchFlights:"ابحث عن الرحلات",
-    upsellTitle:(city)=>`هل تحتاج إلى إقامة فندقية في ${city}؟`,
-    upsellDesc:(ci,co)=>`قارن أفضل فنادق وجهتك للفترة (${ci} ← ${co}) بضغطة واحدة.`,
-    upsellBtn:(city)=>`تصفح فنادق ${city} ←`,
+    upsellTitle:(city)=>`استكشف عروض الإقامة والأنشطة في ${city}`,
+    upsellDesc:(ci,co)=>`افتح Klook لتصفح الخيارات والأنشطة المتاحة (${ci} ← ${co}) بضغطة واحدة.`,
+    upsellBtn:(city)=>`تصفح Klook لوجهة ${city} ←`,
     upsellFill:"تعديل في تبويب الفنادق",
     hotelCityLbl:"المدينة أو الوجهة", checkinLbl:"تسجيل الدخول", checkoutLbl:"تسجيل الخروج", guestsLbl:"عدد البالغين",
     guestLabel:(n)=>n===1?"1 بالغ":`${n} بالغين`,
-    searchHotels:"ابحث عن الفنادق",
+    searchHotels:"ابحث عن الفنادق والأنشطة (Klook)",
     carPickupLbl:"مكان الاستلام (ولاية، مدينة، أو مطار)",
     carDropoffLbl:"مكان التسليم (اختياري)",
     carDropoffPh:"نفس مكان الاستلام",
@@ -554,7 +562,7 @@ const I18N = {
     searchTransit:"ابحث عن الباصات والقطارات",
     popSecH2:"وجهات ومسارات شائعة", popSecP:"اختر مساراً لتعبئة البحث فوراً",
     selectRoute:"اختيار المسار ←",
-    notice:"تنويه: برامج الإحالة والعمولات مفعّلة حالياً في قسمي الطيران والفنادق فقط. أما أقسام تأجير السيارات والباصات والقطارات فتعمل كروابط بحث عامة دون شراكة إحالة حالية، وتخضع الأسعار التقديرية وتوقعات الطقس وتخمين الأسعار لأغراض التخطيط المسبق.",
+    notice:"تنويه: روابط الإحالة مفعّلة في الطيران (Aviasales) وKlook؛ أما تأجير السيارات والباصات والقطارات فتعمل كروابط بحث عامة دون شراكة إحالة حالية، وتخضع الأسعار التقديرية وتوقعات الطقس وتخمين الأسعار لأغراض التخطيط المسبق.",
     footer:"ڤايورا اختر رحلتك بذكاء",
     errEnterCity:"يرجى إدخال المدينة أو الولاية أو رمز المطار.",
     errUnknownCity:"يرجى اختيار مدينة/ولاية من القائمة المقترحة أو رمز مطار من 3 أحرف.",
@@ -578,6 +586,7 @@ const I18N = {
     targetTo:"To: Destination ⇄", targetFrom:"From: Origin ⇄",
     chip1B:"Explore more", chip1S:"Türkiye & beyond", chip2S:"Choose smartly",
     tabFlight:"✈ Flights", tabHotel:"⌂ Hotels", tabCar:"🚗 Car Rental", tabTransit:"🚌 Buses & Trains",
+    klookQuick:"🎟️ Klook Deals & Activities",
     round:"Round trip", oneway:"One way",
     fromLbl:"From", toLbl:"To",
     stripTitle:"Estimated fares around selected date",
@@ -591,13 +600,13 @@ const I18N = {
     h1m:"1 Month (30d)", h2m:"2 Months (60d)",
     lblLow:"Lowest forecast", lblAvg:"Average price", lblBest:"Best day to fly",
     searchFlights:"Search flights",
-    upsellTitle:(city)=>`Need a hotel stay in ${city}?`,
-    upsellDesc:(ci,co)=>`Compare top hotel deals for ${ci} → ${co} in one click.`,
-    upsellBtn:(city)=>`Browse ${city} hotels →`,
+    upsellTitle:(city)=>`Explore stays & activities in ${city}`,
+    upsellDesc:(ci,co)=>`Open Klook for ${ci} → ${co} travel options in one click.`,
+    upsellBtn:(city)=>`Open Klook for ${city} →`,
     upsellFill:"Edit in Hotels tab",
     hotelCityLbl:"City or destination", checkinLbl:"Check-in", checkoutLbl:"Check-out", guestsLbl:"Adults",
     guestLabel:(n)=>n===1?"1 Adult":`${n} Adults`,
-    searchHotels:"Search hotels",
+    searchHotels:"Search stays & activities (Klook)",
     carPickupLbl:"Pick-up location (province, city or airport)",
     carDropoffLbl:"Drop-off location (optional)",
     carDropoffPh:"Same as pick-up",
@@ -612,7 +621,7 @@ const I18N = {
     searchTransit:"Search buses & trains",
     popSecH2:"Popular routes", popSecP:"Select a route to fill the search",
     selectRoute:"Select route →",
-    notice:"Notice: Affiliate referrals currently apply to Flights and Hotels only. Car rentals, buses, and trains open as general search links without an active affiliate partnership; estimated prices, weather hints, and forecasts are for trip planning.",
+    notice:"Notice: Affiliate links are active for Flights (Aviasales) and Klook. Car rentals, buses, and trains open as general search links without an active affiliate partnership; estimated prices, weather hints, and forecasts are for trip planning.",
     footer:"Vayora · Choose your trip smartly",
     errEnterCity:"Please enter a city, province, or airport code.",
     errUnknownCity:"Please choose from suggestions or enter a 3-letter IATA code.",
@@ -636,6 +645,7 @@ const I18N = {
     targetTo:"Nereye: Varış ⇄", targetFrom:"Nereden: Kalkış ⇄",
     chip1B:"Daha fazla keşfet", chip1S:"Türkiye ve dünya", chip2S:"Akıllıca seç",
     tabFlight:"✈ Uçak", tabHotel:"⌂ Oteller", tabCar:"🚗 Araç Kiralama", tabTransit:"🚌 Otobüs ve Tren",
+    klookQuick:"🎟️ Klook Aktivite ve Fırsatlar",
     round:"Gidiş-Dönüş", oneway:"Tek Yön",
     fromLbl:"Nereden", toLbl:"Nereye",
     stripTitle:"Seçili tarih çevresindeki tahmini fiyatlar",
@@ -649,13 +659,13 @@ const I18N = {
     h1m:"1 Ay (30g)", h2m:"2 Ay (60g)",
     lblLow:"En düşük tahmin", lblAvg:"Ortalama fiyat", lblBest:"En uygun gün",
     searchFlights:"Uçuşları ara",
-    upsellTitle:(city)=>`${city} için otel konaklamasına ihtiyacınız var mı?`,
-    upsellDesc:(ci,co)=>`${ci} → ${co} tarihleri için en iyi otel fırsatlarını tek tıkla karşılaştırın.`,
-    upsellBtn:(city)=>`${city} otellerine göz at →`,
+    upsellTitle:(city)=>`${city} için konaklama ve aktivitelere göz atın`,
+    upsellDesc:(ci,co)=>`${ci} → ${co} tarihleri için Klook seçeneklerini tek tıkla açın.`,
+    upsellBtn:(city)=>`${city} için Klook'u aç →`,
     upsellFill:"Oteller sekmesinde düzenle",
     hotelCityLbl:"Şehir veya bölge", checkinLbl:"Giriş Tarihi", checkoutLbl:"Çıkış Tarihi", guestsLbl:"Yetişkinler",
     guestLabel:(n)=>`${n} Yetişkin`,
-    searchHotels:"Otel ara",
+    searchHotels:"Konaklama ve aktivite ara (Klook)",
     carPickupLbl:"Alış noktası (il, şehir veya havalimanı)",
     carDropoffLbl:"İade noktası (isteğe bağlı)",
     carDropoffPh:"Alış noktasıyla aynı",
@@ -670,7 +680,7 @@ const I18N = {
     searchTransit:"Otobüs ve tren ara",
     popSecH2:"Popüler güzergahlar", popSecP:"Aramayı doldurmak için rota seçin",
     selectRoute:"Rotayı seç →",
-    notice:"Uyarı: Ortaklık bağlantıları şu anda yalnızca Uçak ve Oteller bölümlerinde geçerlidir. Araç kiralama, otobüs ve tren bölümleri aktif bir ortaklık olmadan genel arama bağlantısı olarak açılır; tahmini fiyatlar, hava durumu ve tahminler planlama amaçlıdır.",
+    notice:"Uyarı: Ortaklık bağlantıları Uçuş (Aviasales) ve Klook için aktiftir. Araç kiralama, otobüs ve tren bölümleri aktif bir ortaklık olmadan genel arama bağlantısı olarak açılır; tahmini fiyatlar, hava durumu ve tahminler planlama amaçlıdır.",
     footer:"Vayora · Akıllıca seç",
     errEnterCity:"Lütfen il, şehir veya havalimanı kodu girin.",
     errUnknownCity:"Lütfen listeden seçin veya 3 harfli IATA kodu girin.",
@@ -694,6 +704,7 @@ const I18N = {
     targetTo:"Vers : Arrivée ⇄", targetFrom:"De : Départ ⇄",
     chip1B:"Explorer plus", chip1S:"Turquie et monde", chip2S:"Choisissez malin",
     tabFlight:"✈ Vols", tabHotel:"⌂ Hôtels", tabCar:"🚗 Voitures", tabTransit:"🚌 Bus et Trains",
+    klookQuick:"🎟️ Offres & Activités Klook",
     round:"Aller-retour", oneway:"Aller simple",
     fromLbl:"Départ de", toLbl:"Destination",
     stripTitle:"Tarifs estimés autour de la date choisie",
@@ -707,13 +718,13 @@ const I18N = {
     h1m:"1 Mois (30j)", h2m:"2 Mois (60j)",
     lblLow:"Prix le plus bas", lblAvg:"Prix moyen", lblBest:"Meilleur jour",
     searchFlights:"Rechercher des vols",
-    upsellTitle:(city)=>`Besoin d'un hôtel à ${city} ?`,
-    upsellDesc:(ci,co)=>`Comparez les meilleures offres d'hôtels du ${ci} au ${co} en un clic.`,
-    upsellBtn:(city)=>`Voir les hôtels à ${city} →`,
+    upsellTitle:(city)=>`Découvrez séjours et activités à ${city}`,
+    upsellDesc:(ci,co)=>`Ouvrez Klook pour ${ci} → ${co} en un clic.`,
+    upsellBtn:(city)=>`Ouvrir Klook (${city}) →`,
     upsellFill:"Modifier dans Hôtels",
     hotelCityLbl:"Ville ou destination", checkinLbl:"Arrivée", checkoutLbl:"Départ", guestsLbl:"Adultes",
     guestLabel:(n)=>n===1?"1 Adulte":`${n} Adultes`,
-    searchHotels:"Rechercher des hôtels",
+    searchHotels:"Rechercher séjours et activités (Klook)",
     carPickupLbl:"Lieu de prise en charge (province, ville ou aéroport)",
     carDropoffLbl:"Lieu de restitution (optionnel)",
     carDropoffPh:"Identique au départ",
@@ -728,7 +739,7 @@ const I18N = {
     searchTransit:"Rechercher bus et trains",
     popSecH2:"Itinéraires populaires", popSecP:"Sélectionnez un trajet pour remplir la recherche",
     selectRoute:"Choisir →",
-    notice:"Avis : Les liens d'affiliation s'appliquent actuellement uniquement aux Vols et aux Hôtels. La location de voitures, les bus et les trains ouvrent des liens de recherche génériques sans partenariat d'affiliation actif ; les estimations de prix, météo et prévisions sont indicatives.",
+    notice:"Avis : Les liens d'affiliation sont actifs pour les Vols (Aviasales) et Klook. La location de voitures, les bus et les trains ouvrent des liens de recherche génériques sans partenariat d'affiliation actif ; les estimations de prix, météo et prévisions sont indicatives.",
     footer:"Vayora · Choisissez malin",
     errEnterCity:"Veuillez saisir une ville, province ou code aéroport.",
     errUnknownCity:"Veuillez choisir une suggestion ou un code IATA.",
@@ -752,6 +763,7 @@ const I18N = {
     targetTo:"Куда: Назначение ⇄", targetFrom:"Откуда: Вылет ⇄",
     chip1B:"Больше идей", chip1S:"Турция и мир", chip2S:"Выбирайте с умом",
     tabFlight:"✈ Авиа", tabHotel:"⌂ Отели", tabCar:"🚗 Авто", tabTransit:"🚌 Автобусы и Поезда",
+    klookQuick:"🎟️ Активности и предложения Klook",
     round:"Туда и обратно", oneway:"В одну сторону",
     fromLbl:"Откуда", toLbl:"Куда",
     stripTitle:"Примерные цены рядом с выбранной датой",
@@ -765,13 +777,13 @@ const I18N = {
     h1m:"1 Месяц (30д)", h2m:"2 Месяца (60д)",
     lblLow:"Минимум", lblAvg:"Средняя цена", lblBest:"Лучший день",
     searchFlights:"Найти рейсы",
-    upsellTitle:(city)=>`Нужен отель в направлении: ${city}?`,
-    upsellDesc:(ci,co)=>`Сравните лучшие отели на даты ${ci} → ${co} в один клик.`,
-    upsellBtn:(city)=>`Смотреть отели (${city}) →`,
+    upsellTitle:(city)=>`Предложения и активности: ${city}`,
+    upsellDesc:(ci,co)=>`Откройте Klook для дат ${ci} → ${co} в один клик.`,
+    upsellBtn:(city)=>`Открыть Klook (${city}) →`,
     upsellFill:"Изменить во вкладке Отели",
     hotelCityLbl:"Город или направление", checkinLbl:"Заезд", checkoutLbl:"Выезд", guestsLbl:"Взрослые",
     guestLabel:(n)=>`${n} взр.`,
-    searchHotels:"Найти отели",
+    searchHotels:"Найти отели и активности (Klook)",
     carPickupLbl:"Место получения (провинция, город или аэропорт)",
     carDropoffLbl:"Место возврата (необязательно)",
     carDropoffPh:"Там же, где получение",
@@ -786,7 +798,7 @@ const I18N = {
     searchTransit:"Найти автобусы и поезда",
     popSecH2:"Популярные маршруты", popSecP:"Выберите маршрут для заполнения поиска",
     selectRoute:"Выбрать →",
-    notice:"Примечание: Партнёрские ссылки действуют только для разделов Авиабилетов и Отелей. Разделы аренды авто, автобусов и поездов открывают общие страницы поиска без активного партнёрства; оценки цен, погоды и прогнозы носят справочный характер.",
+    notice:"Примечание: Партнёрские ссылки активны для Авиабилетов (Aviasales) и Klook. Разделы аренды авто, автобусов и поездов открывают общие страницы поиска без активного партнёрства; оценки цен, погоды и прогнозы носят справочный характер.",
     footer:"Vayora · Выбирайте с умом",
     errEnterCity:"Введите город, провинцию или код аэропорта.",
     errUnknownCity:"Выберите вариант из списка или введите код IATA.",
@@ -810,6 +822,7 @@ const I18N = {
     targetTo:"到达：目的地 ⇄", targetFrom:"出发：始发地 ⇄",
     chip1B:"探索更多", chip1S:"土耳其与全球", chip2S:"智选旅程",
     tabFlight:"✈ 机票", tabHotel:"⌂ 酒店", tabCar:"🚗 租车", tabTransit:"🚌 大巴与火车",
+    klookQuick:"🎟️ Klook 活动与优惠",
     round:"往返", oneway:"单程",
     fromLbl:"出发地", toLbl:"目的地",
     stripTitle:"所选日期附近的预估票价",
@@ -823,13 +836,13 @@ const I18N = {
     h1m:"1个月(30天)", h2m:"2个月(60天)",
     lblLow:"最低预估", lblAvg:"平均价格", lblBest:"最佳出行日",
     searchFlights:"搜索航班",
-    upsellTitle:(city)=>`需要预订${city}的酒店住宿吗？`,
-    upsellDesc:(ci,co)=>`一键对比 ${ci} 至 ${co} 期间的优质酒店价格。`,
-    upsellBtn:(city)=>`浏览${city}酒店 →`,
+    upsellTitle:(city)=>`探索${city}的住宿与活动`,
+    upsellDesc:(ci,co)=>`一键打开 Klook 查看 ${ci} → ${co} 相关选择。`,
+    upsellBtn:(city)=>`打开 ${city} 的 Klook →`,
     upsellFill:"在酒店标签页修改",
     hotelCityLbl:"城市或目的地", checkinLbl:"入住日期", checkoutLbl:"退房日期", guestsLbl:"成人人数",
-    guestLabel:(n)=>`${n} 位成人`,
-    searchHotels:"搜索酒店",
+    guestLabel:(n)=>n===1?"1 位成人":`${n} 位成人`,
+    searchHotels:"搜索住宿与活动 (Klook)",
     carPickupLbl:"取车地点（省份、城市或机场）",
     carDropoffLbl:"还车地点（可选）",
     carDropoffPh:"同取车地点",
@@ -844,7 +857,7 @@ const I18N = {
     searchTransit:"搜索大巴与火车",
     popSecH2:"热门路线", popSecP:"点击路线快速填入搜索",
     selectRoute:"选择路线 →",
-    notice:"提示：联盟推广链接目前仅适用于机票与酒店板块；租车、大巴与火车板块为普通搜索跳转链接，暂无联盟合作，预估票价、天气与价格预测仅供参考。",
+    notice:"提示：联盟推广链接目前适用于机票（Aviasales）与 Klook；租车、大巴与火车板块为普通搜索跳转链接，暂无联盟合作，预估票价、天气与价格预测仅供参考。",
     footer:"Vayora · 智选旅程",
     errEnterCity:"请输入城市、省份或机场代码。",
     errUnknownCity:"请从建议中选择或输入3字母机场代码。",
@@ -994,6 +1007,7 @@ function applyLanguage(newLang, translateInputs = true){
   $("tab_hotel").textContent = t.tabHotel;
   $("tab_car").textContent = t.tabCar;
   $("tab_transit").textContent = t.tabTransit;
+  $("klookQuickBtn").textContent = t.klookQuick;
 
   $("i18n_round").textContent = t.round;
   $("i18n_oneway").textContent = t.oneway;
@@ -1071,6 +1085,10 @@ function applyLanguage(newLang, translateInputs = true){
   renderAllPricing();
 }
 
+function openKlookAffiliate(){
+  window.open(KLOOK_AFFILIATE_URL, "_blank", "noopener,noreferrer");
+}
+
 function showSmartHotelUpsell(toLoc, ci, co, adults){
   lastHotelSuggestion = { toLoc, ci, co, adults: Math.min(5, Math.max(1, parseInt(adults, 10) || 2)) };
   updateSmartHotelUpsellUI();
@@ -1091,12 +1109,8 @@ function hideSmartHotelUpsell(){
   $("smartHotelUpsell").classList.add("panel-hidden");
 }
 
-function openSuggestedHotels(){
-  if(!lastHotelSuggestion) return;
-  const { toLoc, ci, co, adults } = lastHotelSuggestion;
-  const destination = toLoc.en || toLoc.ar;
-  const url = `https://search.hotellook.com/hotels?destination=${encodeURIComponent(destination)}&checkIn=${encodeURIComponent(ci)}&checkOut=${encodeURIComponent(co)}&adults=${encodeURIComponent(adults)}&currency=${encodeURIComponent($("currency").value)}&marker=${encodeURIComponent(AFFILIATE_MARKER)}`;
-  window.open(url, "_blank", "noopener,noreferrer");
+function openSuggestedKlook(){
+  openKlookAffiliate();
 }
 
 function fillSuggestedHotelTab(){
@@ -1401,10 +1415,7 @@ function searchHotels(e){
  const city = $("hotelCity").value.trim(), ci = $("checkin").value, co = $("checkout").value;
  if(!city || !ci || !co) return;
  if(co <= ci){ alert(t.errCheckoutDate); return; }
- const matchLoc = findLocation(city, true);
- const destination = matchLoc ? matchLoc.en : city;
- const url = `https://search.hotellook.com/hotels?destination=${encodeURIComponent(destination)}&checkIn=${encodeURIComponent(ci)}&checkOut=${encodeURIComponent(co)}&adults=${encodeURIComponent($("guests").value)}&currency=${encodeURIComponent($("currency").value)}&marker=${encodeURIComponent(AFFILIATE_MARKER)}`;
- window.open(url, "_blank", "noopener,noreferrer");
+ openKlookAffiliate();
 }
 
 function searchCars(e){
