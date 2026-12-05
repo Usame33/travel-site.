@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#071426">
-<meta name="description" content="VAYORA | ڤايورا اختر رحلتك بذكاء — ابحث عن رحلات الطيران والفنادق وقارن خيارات السفر.">
+<meta name="description" content="VAYORA | ڤايورا اختر رحلتك بذكاء — رحلات الطيران، الفنادق، تأجير السيارات، والباصات والقطارات.">
 <title>VAYORA | ڤايورا — اختر رحلتك بذكاء</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -127,10 +127,10 @@ button,input,select{font:inherit}
 .chip-top{top:6px;right:0}
 .chip-bottom{bottom:6px;left:0}
 
-.search-card{position:relative;z-index:5;max-width:1120px;margin:-72px auto 0;padding:25px;background:var(--bg-surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow)}
+.search-card{position:relative;z-index:5;max-width:1160px;margin:-72px auto 0;padding:25px;background:var(--bg-surface);border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow)}
 .search-top-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-.tabs{display:flex;gap:8px;background:var(--bg-input);border:1px solid var(--border);padding:5px;border-radius:13px;flex:1;min-width:260px}
-.tab{flex:1;border:0;border-radius:10px;background:transparent;color:var(--text-muted);padding:10px;font-weight:800;cursor:pointer}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:8px;background:var(--bg-input);border:1px solid var(--border);padding:5px;border-radius:13px;flex:1;min-width:280px}
+.tab{border:0;border-radius:10px;background:transparent;color:var(--text-muted);padding:10px 8px;font-weight:800;font-size:13px;cursor:pointer;white-space:nowrap}
 .tab.active{background:linear-gradient(110deg,var(--emerald-dark),var(--emerald));color:#fff}
 
 .weather-pill{display:inline-flex;align-items:center;gap:8px;background:var(--bg-input);border:1px solid var(--border);border-radius:12px;padding:9px 14px;font-size:12px;font-weight:700}
@@ -169,6 +169,7 @@ button,input,select{font:inherit}
 
 .details{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:12px;margin-bottom:14px}
 .details.oneway{grid-template-columns:1fr 1.25fr}
+.details-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
 .pax-row{display:flex;gap:8px;align-items:center}
 .pax-custom-input{max-width:86px;border:1px solid var(--border)!important;border-radius:8px!important;padding:4px 8px!important;text-align:center}
 
@@ -193,7 +194,7 @@ button,input,select{font:inherit}
 .primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
 .panel-hidden{display:none!important}
 
-.content{max-width:1120px;margin:52px auto 64px;padding:0 18px}
+.content{max-width:1160px;margin:52px auto 64px;padding:0 18px}
 .section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:15px;gap:10px;flex-wrap:wrap}
 .section-head h2{font-size:20px;font-weight:800}
 .section-head p{font-size:12px;color:var(--text-muted)}
@@ -215,6 +216,8 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
   .hero-actions{justify-content:center}
   .hero-visual{min-height:330px;width:100%;max-width:480px;margin:auto}
   .search-card{margin:-62px 14px 0;padding:16px}
+  .tabs{grid-template-columns:repeat(2,1fr)}
+  .details-4{grid-template-columns:repeat(2,1fr)}
   .destinations{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:640px){
@@ -226,7 +229,7 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
   .popular-cities-grid{grid-template-columns:repeat(2,1fr)}
   .route-grid{grid-template-columns:1fr;gap:9px}
   .swap{left:22px;top:50%;transform:translate(-50%,-50%) rotate(90deg)}
-  .details,.details.oneway{grid-template-columns:1fr 1fr;gap:9px}
+  .details,.details.oneway,.details-4{grid-template-columns:1fr 1fr;gap:9px}
   .details .passengers,.details.oneway .passengers{grid-column:span 2}
   .forecast-summary{grid-template-columns:1fr}
   .destinations{grid-template-columns:1fr}
@@ -278,9 +281,9 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
    <div class="eyebrow"><span class="live-dot"></span><span id="i18n_eyebrow">ڤايورا اختر رحلتك بذكاء</span></div>
    <h1 id="i18n_hero_h1">العالم أقرب
 مما تتخيّل</h1>
-   <p id="i18n_hero_p">اكتشف وجهات جديدة، قارن خيارات السفر، وخطط لرحلتك القادمة بتجربة أكثر أناقة وسهولة.</p>
+   <p id="i18n_hero_p">طيران، فنادق، تأجير سيارات، وباصات وقطارات بين الولايات التركية ومختلف الدول في مكان واحد.</p>
    <div class="hero-actions">
-    <a href="#booking" class="hero-cta" id="i18n_hero_cta">ابدأ البحث عن رحلة ↙</a>
+    <a href="#booking" class="hero-cta" id="i18n_hero_cta">ابدأ البحث الآن ↙</a>
     <span class="hero-caption" id="i18n_hero_cap">ڤايورا اختر رحلتك بذكاء</span>
    </div>
   </div>
@@ -306,14 +309,14 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
 
     <div class="popular-cities-box panel-hidden" id="popularCitiesBox" onclick="event.stopPropagation()">
      <div class="popular-cities-head">
-      <span id="i18n_pop_title">المدن الأكثر طلباً في الطيران:</span>
+      <span id="i18n_pop_title">المدن والولايات الأكثر طلباً:</span>
       <button type="button" class="popular-target-btn" id="targetFieldBtn" onclick="switchPopularTarget()">إلى: الوجهة ⇄</button>
      </div>
      <div class="popular-cities-grid" id="popularCitiesGrid"></div>
     </div>
    </div>
 
-   <button class="floating-chip chip-top" type="button" onclick="exploreDestinations()"><span>✧</span><div><b id="i18n_chip1_b">اكتشف أكثر</b><small id="i18n_chip1_s">وجهات بلا حدود</small></div></button>
+   <button class="floating-chip chip-top" type="button" onclick="exploreDestinations()"><span>✧</span><div><b id="i18n_chip1_b">اكتشف أكثر</b><small id="i18n_chip1_s">تركيا والعالم</small></div></button>
    <button class="floating-chip chip-bottom" type="button" onclick="startYourWay()"><span>✈</span><div><b>VAYORA</b><small id="i18n_chip2_s">اختر رحلتك بذكاء</small></div></button>
   </div>
  </div>
@@ -321,9 +324,11 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
 
 <section class="search-card" id="booking">
  <div class="search-top-bar">
-  <div class="tabs">
-   <button type="button" class="tab active" id="flightTab" onclick="switchTab('flight')">✈ رحلات الطيران</button>
-   <button type="button" class="tab" id="hotelTab" onclick="switchTab('hotel')">⌂ الفنادق</button>
+  <div class="tabs" role="tablist">
+   <button type="button" class="tab active" id="tab_flight" onclick="switchTab('flight')">✈ الطيران</button>
+   <button type="button" class="tab" id="tab_hotel" onclick="switchTab('hotel')">⌂ الفنادق</button>
+   <button type="button" class="tab" id="tab_car" onclick="switchTab('car')">🚗 تأجير السيارات</button>
+   <button type="button" class="tab" id="tab_transit" onclick="switchTab('transit')">🚌 الباصات والقطارات</button>
   </div>
   <div class="weather-pill" id="weatherWidget">
    <span id="weatherIcon">☀️</span>
@@ -333,7 +338,8 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
   </div>
  </div>
 
- <form id="flightForm" autocomplete="off" onsubmit="searchFlights(event)">
+ <!-- 1. الطيران -->
+ <form id="form_flight" autocomplete="off" onsubmit="searchFlights(event)">
   <div class="trip-types">
    <label><input type="radio" name="trip" value="round" checked onchange="toggleReturn();renderAllPricing()"> <span id="i18n_round">ذهاب وعودة</span></label>
    <label><input type="radio" name="trip" value="oneway" onchange="toggleReturn();renderAllPricing()"> <span id="i18n_oneway">ذهاب فقط</span></label>
@@ -394,8 +400,13 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
   <button class="primary" type="submit" id="i18n_search_flights">ابحث عن الرحلات</button>
  </form>
 
- <form id="hotelForm" class="panel-hidden" onsubmit="searchHotels(event)">
-  <div class="field" style="margin-bottom:12px"><label for="hotelCity" id="i18n_hotel_city_lbl">المدينة أو الوجهة</label><input id="hotelCity" value="إسطنبول" required></div>
+ <!-- 2. الفنادق -->
+ <form id="form_hotel" class="panel-hidden" autocomplete="off" onsubmit="searchHotels(event)">
+  <div class="field" style="margin-bottom:12px">
+   <label for="hotelCity" id="i18n_hotel_city_lbl">المدينة أو الوجهة</label>
+   <input id="hotelCity" value="إسطنبول" required autocomplete="off">
+   <div class="suggest-dropdown panel-hidden" id="hotelSuggestions"></div>
+  </div>
   <div class="details">
    <div class="field"><label for="checkin" id="i18n_checkin_lbl">تسجيل الدخول</label><input type="date" id="checkin" required></div>
    <div class="field"><label for="checkout" id="i18n_checkout_lbl">تسجيل الخروج</label><input type="date" id="checkout" required></div>
@@ -403,17 +414,64 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
   </div>
   <button class="primary" type="submit" id="i18n_search_hotels">ابحث عن الفنادق</button>
  </form>
+
+ <!-- 3. تأجير السيارات -->
+ <form id="form_car" class="panel-hidden" autocomplete="off" onsubmit="searchCars(event)">
+  <div class="route-grid">
+   <div class="field">
+    <label for="carPickup" id="i18n_car_pickup_lbl">مكان الاستلام (ولاية أو مدينة أو مطار)</label>
+    <input id="carPickup" value="إسطنبول" required autocomplete="off">
+    <div class="suggest-dropdown panel-hidden" id="carPickupSuggestions"></div>
+   </div>
+   <div class="field">
+    <label for="carDropoff" id="i18n_car_dropoff_lbl">مكان التسليم (اختياري - نفس المكان)</label>
+    <input id="carDropoff" placeholder="نفس مكان الاستلام" autocomplete="off">
+    <div class="suggest-dropdown panel-hidden" id="carDropoffSuggestions"></div>
+   </div>
+  </div>
+  <div class="details-4">
+   <div class="field"><label for="carStartDate" id="i18n_car_start_lbl">تاريخ الاستلام</label><input type="date" id="carStartDate" required></div>
+   <div class="field"><label for="carStartTime" id="i18n_car_stime_lbl">وقت الاستلام</label><input type="time" id="carStartTime" value="10:00" required></div>
+   <div class="field"><label for="carEndDate" id="i18n_car_end_lbl">تاريخ التسليم</label><input type="date" id="carEndDate" required></div>
+   <div class="field"><label for="carEndTime" id="i18n_car_etime_lbl">وقت التسليم</label><input type="time" id="carEndTime" value="10:00" required></div>
+  </div>
+  <button class="primary" type="submit" id="i18n_search_cars">ابحث عن سيارات للإيجار</button>
+ </form>
+
+ <!-- 4. الباصات والقطارات (بين الولايات التركية وباقي الدول) -->
+ <form id="form_transit" class="panel-hidden" autocomplete="off" onsubmit="searchTransit(event)">
+  <div class="route-grid">
+   <div class="field">
+    <label for="transitFrom" id="i18n_tr_from_lbl">نقطة الانطلاق (ولاية تركية أو مدينة)</label>
+    <input id="transitFrom" value="إسطنبول" required autocomplete="off">
+    <div class="suggest-dropdown panel-hidden" id="transitFromSuggestions"></div>
+   </div>
+   <button class="swap" type="button" onclick="swapTransitCities()" aria-label="Swap transit cities">⇄</button>
+   <div class="field">
+    <label for="transitTo" id="i18n_tr_to_lbl">الوجهة (ولاية تركية أو دولة/مدينة)</label>
+    <input id="transitTo" value="أنقرة" required autocomplete="off">
+    <div class="suggest-dropdown panel-hidden" id="transitToSuggestions"></div>
+   </div>
+  </div>
+  <div class="details">
+   <div class="field"><label for="transitDate" id="i18n_tr_date_lbl">تاريخ الرحلة</label><input type="date" id="transitDate" required></div>
+   <div class="field"><label for="transitMode" id="i18n_tr_mode_lbl">وسيلة النقل</label><select id="transitMode"></select></div>
+   <div class="field passengers"><label for="transitPax" id="i18n_tr_pax_lbl">عدد الركاب</label><select id="transitPax"></select></div>
+  </div>
+  <button class="primary" type="submit" id="i18n_search_transit">ابحث عن الباصات والقطارات</button>
+ </form>
 </section>
 
 <main class="content">
- <div class="section-head"><h2 id="i18n_pop_sec_h2">وجهات يفضلها المسافرون</h2><p id="i18n_pop_sec_p">اختر وجهة لملء نموذج البحث</p></div>
+ <div class="section-head"><h2 id="i18n_pop_sec_h2">وجهات ومسارات شائعة</h2><p id="i18n_pop_sec_p">اختر مساراً لتعبئة البحث فوراً</p></div>
  <div class="destinations" id="destinationsGrid"></div>
- <div class="notice" id="i18n_notice">تنويه: البحث يحوّلك حالياً إلى مزوّد خارجي لعرض الخيارات. الأسعار التقديرية وتوقعات الطقس وتخمين الأسعار لأغراض تخطيط المسار، والأسعار النهائية والحجز يخضعان لمزوّد الحجز.</div>
+ <div class="notice" id="i18n_notice">تنويه: برامج الإحالة والعمولات مفعّلة حالياً في قسمي الطيران والفنادق فقط. أما أقسام تأجير السيارات والباصات والقطارات فتعمل كروابط بحث عامة دون شراكة إحالة حالية، وتخضع الأسعار التقديرية وتوقعات الطقس وتخمين الأسعار لأغراض التخطيط المسبق.</div>
 </main>
 <footer>© 2026 <b>VAYORA</b> · <span id="i18n_footer">ڤايورا اختر رحلتك بذكاء</span></footer>
 
 <script>
 const AFFILIATE_MARKER = "611981";
+const CAR_RENTAL_URL = "https://www.discovercars.com/";
 
 const I18N = {
   ar:{
@@ -422,19 +480,18 @@ const I18N = {
     themeSys:"🌓 تلقائي", themeDark:"🌙 داكن", themeLight:"☀️ فاتح",
     eyebrow:"ڤايورا اختر رحلتك بذكاء",
     heroH1:"العالم أقرب\nمما تتخيّل",
-    heroP:"اكتشف وجهات جديدة، قارن خيارات السفر، وخطط لرحلتك القادمة بتجربة أكثر أناقة وسهولة.",
-    heroCta:"ابدأ البحث عن رحلة ↙",
+    heroP:"طيران، فنادق، تأجير سيارات، وباصات وقطارات بين الولايات التركية ومختلف الدول في مكان واحد.",
+    heroCta:"ابدأ البحث الآن ↙",
     heroCap:"ڤايورا اختر رحلتك بذكاء",
     cardFrom:"من", cardTo:"إلى",
     cardTagLbl:"شعارنا", cardTagVal:"ڤايورا اختر رحلتك بذكاء",
     popOpen:"الوجهات الشائعة ▾", popClose:"إخفاء الوجهات ▴",
-    popTitle:"المدن الأكثر طلباً في الطيران:",
+    popTitle:"المدن والولايات الأكثر طلباً:",
     targetTo:"إلى: الوجهة ⇄", targetFrom:"من: الانطلاق ⇄",
-    chip1B:"اكتشف أكثر", chip1S:"وجهات بلا حدود", chip2S:"اختر رحلتك بذكاء",
-    tabFlights:"✈ رحلات الطيران", tabHotels:"⌂ الفنادق",
+    chip1B:"اكتشف أكثر", chip1S:"تركيا والعالم", chip2S:"اختر رحلتك بذكاء",
+    tabFlight:"✈ الطيران", tabHotel:"⌂ الفنادق", tabCar:"🚗 تأجير السيارات", tabTransit:"🚌 الباصات والقطارات",
     round:"ذهاب وعودة", oneway:"ذهاب فقط",
     fromLbl:"المغادرة من", toLbl:"الوجهة إلى",
-    fromPh:"اكتب أول حرف مثل: ب أو إ...", toPh:"اكتب أول حرف مثل: ب أو ل...",
     stripTitle:"أسعار تقريبية للأيام المجاورة للتاريخ المختار",
     departLbl:"تاريخ الذهاب", returnLbl:"تاريخ العودة", paxLbl:"المسافرون والدرجة",
     paxOpts:[
@@ -449,15 +506,27 @@ const I18N = {
     hotelCityLbl:"المدينة أو الوجهة", checkinLbl:"تسجيل الدخول", checkoutLbl:"تسجيل الخروج", guestsLbl:"عدد البالغين",
     guestLabel:(n)=>n===1?"1 بالغ":`${n} بالغين`,
     searchHotels:"ابحث عن الفنادق",
-    popSecH2:"وجهات يفضلها المسافرون", popSecP:"اختر وجهة لملء نموذج البحث",
+    carPickupLbl:"مكان الاستلام (ولاية، مدينة، أو مطار)",
+    carDropoffLbl:"مكان التسليم (اختياري)",
+    carDropoffPh:"نفس مكان الاستلام",
+    carStartLbl:"تاريخ الاستلام", carStartTimeLbl:"وقت الاستلام",
+    carEndLbl:"تاريخ التسليم", carEndTimeLbl:"وقت التسليم",
+    searchCars:"ابحث عن سيارات للإيجار",
+    trFromLbl:"نقطة الانطلاق (ولاية تركية أو مدينة)",
+    trToLbl:"الوجهة (ولاية تركية أو دولة/مدينة)",
+    trDateLbl:"تاريخ الرحلة", trModeLbl:"وسيلة النقل", trPaxLbl:"عدد الركاب",
+    trModes:[["all","باص وقطار معاً"],["bus","باصات فقط"],["train","قطارات فقط"]],
+    paxSimple:(n)=>n===1?"1 راكب":`${n} ركاب`,
+    searchTransit:"ابحث عن الباصات والقطارات",
+    popSecH2:"وجهات ومسارات شائعة", popSecP:"اختر مساراً لتعبئة البحث فوراً",
     selectRoute:"اختيار المسار ←",
-    notice:"تنويه: البحث يحوّلك حالياً إلى مزوّد خارجي لعرض الخيارات. الأسعار التقديرية وتوقعات الطقس وتخمين الأسعار لأغراض تخطيط المسار، والأسعار النهائية والحجز يخضعان لمزوّد الحجز.",
+    notice:"تنويه: برامج الإحالة والعمولات مفعّلة حالياً في قسمي الطيران والفنادق فقط. أما أقسام تأجير السيارات والباصات والقطارات فتعمل كروابط بحث عامة دون شراكة إحالة حالية، وتخضع الأسعار التقديرية وتوقعات الطقس وتخمين الأسعار لأغراض التخطيط المسبق.",
     footer:"ڤايورا اختر رحلتك بذكاء",
-    errEnterCity:"يرجى إدخال المدينة أو رمز المطار.",
-    errUnknownCity:"يرجى اختيار مدينة أو مطار من القائمة المقترحة أو رمز من 3 أحرف.",
-    errSameCity:"يرجى اختيار مدينتين مختلفتين.",
+    errEnterCity:"يرجى إدخال المدينة أو الولاية أو رمز المطار.",
+    errUnknownCity:"يرجى اختيار مدينة/ولاية من القائمة المقترحة أو رمز مطار من 3 أحرف.",
+    errSameCity:"يرجى اختيار نقطتين مختلفتين.",
     errReturnDate:"تاريخ العودة يجب أن يكون بعد تاريخ الذهاب.",
-    errCheckoutDate:"تاريخ تسجيل الخروج يجب أن يكون بعد تسجيل الدخول."
+    errCheckoutDate:"تاريخ النهاية يجب أن يكون بعد تاريخ البداية."
   },
   en:{
     dir:"ltr",
@@ -465,19 +534,18 @@ const I18N = {
     themeSys:"🌓 System", themeDark:"🌙 Dark", themeLight:"☀️ Light",
     eyebrow:"VAYORA · CHOOSE YOUR TRIP SMARTLY",
     heroH1:"The world is\ncloser than you think",
-    heroP:"Discover new destinations, compare travel options and plan your next journey with a smoother, more elegant experience.",
-    heroCta:"Find your flight ↙",
+    heroP:"Flights, hotels, car rentals, buses and trains across Turkish provinces and international routes in one place.",
+    heroCta:"Start searching ↙",
     heroCap:"Vayora · Choose your trip smartly",
     cardFrom:"FROM", cardTo:"TO",
     cardTagLbl:"OUR TAGLINE", cardTagVal:"Vayora · Choose Smartly",
     popOpen:"Popular hubs ▾", popClose:"Hide hubs ▴",
-    popTitle:"Most searched flight cities:",
+    popTitle:"Most searched cities & provinces:",
     targetTo:"To: Destination ⇄", targetFrom:"From: Origin ⇄",
-    chip1B:"Explore more", chip1S:"Beyond boundaries", chip2S:"Choose smartly",
-    tabFlights:"✈ Flights", tabHotels:"⌂ Hotels",
+    chip1B:"Explore more", chip1S:"Türkiye & beyond", chip2S:"Choose smartly",
+    tabFlight:"✈ Flights", tabHotel:"⌂ Hotels", tabCar:"🚗 Car Rental", tabTransit:"🚌 Buses & Trains",
     round:"Round trip", oneway:"One way",
     fromLbl:"From", toLbl:"To",
-    fromPh:"Type first letter like P, B, I...", toPh:"Type first letter like P, B, L...",
     stripTitle:"Estimated fares around selected date",
     departLbl:"Departure", returnLbl:"Return", paxLbl:"Travelers & class",
     paxOpts:[
@@ -492,15 +560,27 @@ const I18N = {
     hotelCityLbl:"City or destination", checkinLbl:"Check-in", checkoutLbl:"Check-out", guestsLbl:"Adults",
     guestLabel:(n)=>n===1?"1 Adult":`${n} Adults`,
     searchHotels:"Search hotels",
-    popSecH2:"Popular destinations", popSecP:"Choose a route to fill the search",
+    carPickupLbl:"Pick-up location (province, city or airport)",
+    carDropoffLbl:"Drop-off location (optional)",
+    carDropoffPh:"Same as pick-up",
+    carStartLbl:"Pick-up date", carStartTimeLbl:"Pick-up time",
+    carEndLbl:"Drop-off date", carEndTimeLbl:"Drop-off time",
+    searchCars:"Search rental cars",
+    trFromLbl:"Origin (Turkish province or city)",
+    trToLbl:"Destination (Turkish province or country/city)",
+    trDateLbl:"Travel date", trModeLbl:"Transport mode", trPaxLbl:"Passengers",
+    trModes:[["all","Bus & Train"],["bus","Buses only"],["train","Trains only"]],
+    paxSimple:(n)=>n===1?"1 Passenger":`${n} Passengers`,
+    searchTransit:"Search buses & trains",
+    popSecH2:"Popular routes", popSecP:"Select a route to fill the search",
     selectRoute:"Select route →",
-    notice:"Notice: Searches redirect to an external booking provider. Estimated fares, weather hints, and forecasts are for planning; final prices and bookings are controlled by the provider.",
+    notice:"Notice: Affiliate referrals currently apply to Flights and Hotels only. Car rentals, buses, and trains open as general search links without an active affiliate partnership; estimated prices, weather hints, and forecasts are for trip planning.",
     footer:"Vayora · Choose your trip smartly",
-    errEnterCity:"Please enter a city or airport code.",
-    errUnknownCity:"Please pick a city/airport from suggestions or a 3-letter IATA code.",
-    errSameCity:"Please select two different cities.",
+    errEnterCity:"Please enter a city, province, or airport code.",
+    errUnknownCity:"Please choose from suggestions or enter a 3-letter IATA code.",
+    errSameCity:"Please select two different locations.",
     errReturnDate:"Return date must be after departure date.",
-    errCheckoutDate:"Check-out date must be after check-in date."
+    errCheckoutDate:"End date must be after start date."
   },
   tr:{
     dir:"ltr",
@@ -508,19 +588,18 @@ const I18N = {
     themeSys:"🌓 Otomatik", themeDark:"🌙 Koyu", themeLight:"☀️ Açık",
     eyebrow:"VAYORA · YOLCULUĞUNU AKILLICA SEÇ",
     heroH1:"Dünya düşündüğünden\ndaha yakın",
-    heroP:"Yeni rotalar keşfedin, uçuş ve otel seçeneklerini karşılaştırın ve bir sonraki seyahatinizi kolayca planlayın.",
-    heroCta:"Uçuş ara ↙",
+    heroP:"Uçak, otel, araç kiralama ve Türkiye illeri ile yurt dışı şehirler arası otobüs ve tren aramaları tek yerde.",
+    heroCta:"Aramaya başla ↙",
     heroCap:"Vayora · Akıllıca seç",
     cardFrom:"NEREDEN", cardTo:"NEREYE",
     cardTagLbl:"SLOGANIMIZ", cardTagVal:"Vayora · Akıllı Seçim",
-    popOpen:"Popüler şehirler ▾", popClose:"Şehirleri gizle ▴",
-    popTitle:"En çok aranan uçuş şehirleri:",
+    popOpen:"Popüler yerler ▾", popClose:"Gizle ▴",
+    popTitle:"En çok aranan iller ve şehirler:",
     targetTo:"Nereye: Varış ⇄", targetFrom:"Nereden: Kalkış ⇄",
-    chip1B:"Daha fazla keşfet", chip1S:"Sınırsız rotalar", chip2S:"Akıllıca seç",
-    tabFlights:"✈ Uçak Bileti", tabHotels:"⌂ Oteller",
+    chip1B:"Daha fazla keşfet", chip1S:"Türkiye ve dünya", chip2S:"Akıllıca seç",
+    tabFlight:"✈ Uçak", tabHotel:"⌂ Oteller", tabCar:"🚗 Araç Kiralama", tabTransit:"🚌 Otobüs ve Tren",
     round:"Gidiş-Dönüş", oneway:"Tek Yön",
     fromLbl:"Nereden", toLbl:"Nereye",
-    fromPh:"İlk harfi yazın örn: İ, P, B...", toPh:"İlk harfi yazın örn: D, L, B...",
     stripTitle:"Seçili tarih çevresindeki tahmini fiyatlar",
     departLbl:"Gidiş Tarihi", returnLbl:"Dönüş Tarihi", paxLbl:"Yolcular ve sınıf",
     paxOpts:[
@@ -535,15 +614,27 @@ const I18N = {
     hotelCityLbl:"Şehir veya bölge", checkinLbl:"Giriş Tarihi", checkoutLbl:"Çıkış Tarihi", guestsLbl:"Yetişkinler",
     guestLabel:(n)=>`${n} Yetişkin`,
     searchHotels:"Otel ara",
-    popSecH2:"Popüler rotalar", popSecP:"Aramayı doldurmak için bir rota seçin",
+    carPickupLbl:"Alış noktası (il, şehir veya havalimanı)",
+    carDropoffLbl:"İade noktası (isteğe bağlı)",
+    carDropoffPh:"Alış noktasıyla aynı",
+    carStartLbl:"Alış tarihi", carStartTimeLbl:"Alış saati",
+    carEndLbl:"İade tarihi", carEndTimeLbl:"İade saati",
+    searchCars:"Kiralık araç ara",
+    trFromLbl:"Kalkış (Türkiye ili veya şehir)",
+    trToLbl:"Varış (Türkiye ili veya ülke/şehir)",
+    trDateLbl:"Yolculuk tarihi", trModeLbl:"Ulaşım türü", trPaxLbl:"Yolcu sayısı",
+    trModes:[["all","Otobüs ve Tren"],["bus","Sadece Otobüs"],["train","Sadece Tren"]],
+    paxSimple:(n)=>`${n} Yolcu`,
+    searchTransit:"Otobüs ve tren ara",
+    popSecH2:"Popüler güzergahlar", popSecP:"Aramayı doldurmak için rota seçin",
     selectRoute:"Rotayı seç →",
-    notice:"Uyarı: Aramalar harici sağlayıcıya yönlendirir. Tahmini fiyatlar, hava durumu ve fiyat tahminleri planlama amaçlıdır; nihai fiyat ve rezervasyon sağlayıcıya aittir.",
+    notice:"Uyarı: Ortaklık bağlantıları şu anda yalnızca Uçak ve Oteller bölümlerinde geçerlidir. Araç kiralama, otobüs ve tren bölümleri aktif bir ortaklık olmadan genel arama bağlantısı olarak açılır; tahmini fiyatlar, hava durumu ve tahminler planlama amaçlıdır.",
     footer:"Vayora · Akıllıca seç",
-    errEnterCity:"Lütfen şehir veya havalimanı kodu girin.",
+    errEnterCity:"Lütfen il, şehir veya havalimanı kodu girin.",
     errUnknownCity:"Lütfen listeden seçin veya 3 harfli IATA kodu girin.",
-    errSameCity:"Lütfen iki farklı şehir seçin.",
+    errSameCity:"Lütfen iki farklı nokta seçin.",
     errReturnDate:"Dönüş tarihi gidiş tarihinden sonra olmalıdır.",
-    errCheckoutDate:"Çıkış tarihi giriş tarihinden sonra olmalıdır."
+    errCheckoutDate:"Bitiş tarihi başlangıç tarihinden sonra olmalıdır."
   },
   fr:{
     dir:"ltr",
@@ -551,19 +642,18 @@ const I18N = {
     themeSys:"🌓 Auto", themeDark:"🌙 Sombre", themeLight:"☀️ Clair",
     eyebrow:"VAYORA · VOYAGEZ PLUS INTELLIGEMMENT",
     heroH1:"Le monde est plus\nproche que vous pensez",
-    heroP:"Découvrez de nouvelles destinations, comparez les options de voyage et planifiez votre prochain séjour en toute simplicité.",
-    heroCta:"Rechercher un vol ↙",
+    heroP:"Vols, hôtels, location de voitures, bus et trains entre les provinces turques et l'international.",
+    heroCta:"Commencer la recherche ↙",
     heroCap:"Vayora · Choisissez malin",
     cardFrom:"DE", cardTo:"VERS",
     cardTagLbl:"NOTRE DEVISE", cardTagVal:"Vayora · Choisissez Malin",
     popOpen:"Destinations phares ▾", popClose:"Masquer ▴",
-    popTitle:"Villes les plus recherchées :",
+    popTitle:"Villes et provinces populaires :",
     targetTo:"Vers : Arrivée ⇄", targetFrom:"De : Départ ⇄",
-    chip1B:"Explorer plus", chip1S:"Sans frontières", chip2S:"Choisissez malin",
-    tabFlights:"✈ Vols", tabHotels:"⌂ Hôtels",
+    chip1B:"Explorer plus", chip1S:"Turquie et monde", chip2S:"Choisissez malin",
+    tabFlight:"✈ Vols", tabHotel:"⌂ Hôtels", tabCar:"🚗 Voitures", tabTransit:"🚌 Bus et Trains",
     round:"Aller-retour", oneway:"Aller simple",
     fromLbl:"Départ de", toLbl:"Destination",
-    fromPh:"Tapez une lettre ex. P, B, L...", toPh:"Tapez une lettre ex. D, P, M...",
     stripTitle:"Tarifs estimés autour de la date choisie",
     departLbl:"Départ", returnLbl:"Retour", paxLbl:"Voyageurs et classe",
     paxOpts:[
@@ -578,15 +668,27 @@ const I18N = {
     hotelCityLbl:"Ville ou destination", checkinLbl:"Arrivée", checkoutLbl:"Départ", guestsLbl:"Adultes",
     guestLabel:(n)=>n===1?"1 Adulte":`${n} Adultes`,
     searchHotels:"Rechercher des hôtels",
-    popSecH2:"Destinations populaires", popSecP:"Choisissez un itinéraire pour remplir la recherche",
-    selectRoute:"Choisir l'itinéraire →",
-    notice:"Avis : Les recherches redirigent vers un fournisseur externe. Les estimations de prix, météo et prévisions sont indicatives ; les tarifs finaux dépendent du fournisseur.",
+    carPickupLbl:"Lieu de prise en charge (province, ville ou aéroport)",
+    carDropoffLbl:"Lieu de restitution (optionnel)",
+    carDropoffPh:"Identique au départ",
+    carStartLbl:"Date de retrait", carStartTimeLbl:"Heure de retrait",
+    carEndLbl:"Date de retour", carEndTimeLbl:"Heure de retour",
+    searchCars:"Rechercher une voiture",
+    trFromLbl:"Départ (province turque ou ville)",
+    trToLbl:"Arrivée (province turque ou pays/ville)",
+    trDateLbl:"Date du trajet", trModeLbl:"Mode de transport", trPaxLbl:"Passagers",
+    trModes:[["all","Bus et Train"],["bus","Bus uniquement"],["train","Trains uniquement"]],
+    paxSimple:(n)=>n===1?"1 Passager":`${n} Passagers`,
+    searchTransit:"Rechercher bus et trains",
+    popSecH2:"Itinéraires populaires", popSecP:"Sélectionnez un trajet pour remplir la recherche",
+    selectRoute:"Choisir →",
+    notice:"Avis : Les liens d'affiliation s'appliquent actuellement uniquement aux Vols et aux Hôtels. La location de voitures, les bus et les trains ouvrent des liens de recherche génériques sans partenariat d'affiliation actif ; les estimations de prix, météo et prévisions sont indicatives.",
     footer:"Vayora · Choisissez malin",
-    errEnterCity:"Veuillez saisir une ville ou un code aéroport.",
-    errUnknownCity:"Veuillez choisir une suggestion ou un code IATA à 3 lettres.",
-    errSameCity:"Veuillez sélectionner deux villes différentes.",
+    errEnterCity:"Veuillez saisir une ville, province ou code aéroport.",
+    errUnknownCity:"Veuillez choisir une suggestion ou un code IATA.",
+    errSameCity:"Veuillez sélectionner deux lieux différents.",
     errReturnDate:"La date de retour doit être après le départ.",
-    errCheckoutDate:"La date de départ doit être après l'arrivée."
+    errCheckoutDate:"La date de fin doit être après la date de début."
   },
   ru:{
     dir:"ltr",
@@ -594,19 +696,18 @@ const I18N = {
     themeSys:"🌓 Авто", themeDark:"🌙 Тёмная", themeLight:"☀️ Светлая",
     eyebrow:"VAYORA · ПУТЕШЕСТВУЙТЕ С УМОМ",
     heroH1:"Мир ближе,\nчем кажется",
-    heroP:"Открывайте новые направления, сравнивайте варианты перелётов и отелей и планируйте поездки с комфортом.",
-    heroCta:"Найти рейс ↙",
+    heroP:"Авиабилеты, отели, аренда авто, автобусы и поезда между провинциями Турции и другими странами.",
+    heroCta:"Начать поиск ↙",
     heroCap:"Vayora · Выбирайте с умом",
     cardFrom:"ОТКУДА", cardTo:"КУДА",
     cardTagLbl:"НАШ ДЕВИЗ", cardTagVal:"Vayora · Умный выбор",
-    popOpen:"Популярные города ▾", popClose:"Скрыть города ▴",
-    popTitle:"Популярные направления авиаперелётов:",
+    popOpen:"Популярные места ▾", popClose:"Скрыть ▴",
+    popTitle:"Популярные города и провинции:",
     targetTo:"Куда: Назначение ⇄", targetFrom:"Откуда: Вылет ⇄",
-    chip1B:"Больше идей", chip1S:"Без границ", chip2S:"Выбирайте с умом",
-    tabFlights:"✈ Авиабилеты", tabHotels:"⌂ Отели",
+    chip1B:"Больше идей", chip1S:"Турция и мир", chip2S:"Выбирайте с умом",
+    tabFlight:"✈ Авиа", tabHotel:"⌂ Отели", tabCar:"🚗 Авто", tabTransit:"🚌 Автобусы и Поезда",
     round:"Туда и обратно", oneway:"В одну сторону",
     fromLbl:"Откуда", toLbl:"Куда",
-    fromPh:"Введите первую букву, напр. Б, П, Л...", toPh:"Введите первую букву, напр. Д, Л, Б...",
     stripTitle:"Примерные цены рядом с выбранной датой",
     departLbl:"Туда", returnLbl:"Обратно", paxLbl:"Пассажиры и класс",
     paxOpts:[
@@ -621,15 +722,27 @@ const I18N = {
     hotelCityLbl:"Город или направление", checkinLbl:"Заезд", checkoutLbl:"Выезд", guestsLbl:"Взрослые",
     guestLabel:(n)=>`${n} взр.`,
     searchHotels:"Найти отели",
-    popSecH2:"Популярные направления", popSecP:"Выберите маршрут для заполнения поиска",
-    selectRoute:"Выбрать маршрут →",
-    notice:"Примечание: Поиск перенаправляет на внешний сервис бронирования. Оценки цен, погоды и прогнозы носят справочный характер; финальные цены определяет провайдер.",
+    carPickupLbl:"Место получения (провинция, город или аэропорт)",
+    carDropoffLbl:"Место возврата (необязательно)",
+    carDropoffPh:"Там же, где получение",
+    carStartLbl:"Дата получения", carStartTimeLbl:"Время получения",
+    carEndLbl:"Дата возврата", carEndTimeLbl:"Время возврата",
+    searchCars:"Найти авто в аренду",
+    trFromLbl:"Откуда (провинция Турции или город)",
+    trToLbl:"Куда (провинция Турции или страна/город)",
+    trDateLbl:"Дата поездки", trModeLbl:"Вид транспорта", trPaxLbl:"Пассажиры",
+    trModes:[["all","Автобус и Поезд"],["bus","Только Автобусы"],["train","Только Поезда"]],
+    paxSimple:(n)=>`${n} пасс.`,
+    searchTransit:"Найти автобусы и поезда",
+    popSecH2:"Популярные маршруты", popSecP:"Выберите маршрут для заполнения поиска",
+    selectRoute:"Выбрать →",
+    notice:"Примечание: Партнёрские ссылки действуют только для разделов Авиабилетов и Отелей. Разделы аренды авто, автобусов и поездов открывают общие страницы поиска без активного партнёрства; оценки цен, погоды и прогнозы носят справочный характер.",
     footer:"Vayora · Выбирайте с умом",
-    errEnterCity:"Введите город или код аэропорта.",
-    errUnknownCity:"Выберите город из списка или введите 3-буквенный код IATA.",
-    errSameCity:"Выберите два разных города.",
-    errReturnDate:"Дата обратного вылета должна быть позже даты вылета.",
-    errCheckoutDate:"Дата выезда должна быть позже даты заезда."
+    errEnterCity:"Введите город, провинцию или код аэропорта.",
+    errUnknownCity:"Выберите вариант из списка или введите код IATA.",
+    errSameCity:"Выберите две разные точки.",
+    errReturnDate:"Дата возврата должна быть позже даты вылета.",
+    errCheckoutDate:"Дата окончания должна быть позже даты начала."
   },
   zh:{
     dir:"ltr",
@@ -637,19 +750,18 @@ const I18N = {
     themeSys:"🌓 自动", themeDark:"🌙 深色", themeLight:"☀️ 浅色",
     eyebrow:"VAYORA · 智选您的每一程",
     heroH1:"世界比你想象的\n更近一步",
-    heroP:"探索精彩目的地，轻松对比航班与酒店选择，以更优雅便捷的方式规划下一次旅行。",
-    heroCta:"搜索航班 ↙",
+    heroP:"集机票、酒店、租车以及土耳其各省与各国之间的大巴与火车查询于一体。",
+    heroCta:"开始搜索 ↙",
     heroCap:"Vayora · 智选旅程",
     cardFrom:"出发", cardTo:"到达",
     cardTagLbl:"品牌标语", cardTagVal:"Vayora · 智选旅程",
-    popOpen:"热门城市 ▾", popClose:"收起城市 ▴",
-    popTitle:"热门机票目的地：",
+    popOpen:"热门城市 ▾", popClose:"收起 ▴",
+    popTitle:"热门城市与土耳其省份：",
     targetTo:"到达：目的地 ⇄", targetFrom:"出发：始发地 ⇄",
-    chip1B:"探索更多", chip1S:"畅游世界", chip2S:"智选旅程",
-    tabFlights:"✈ 机票", tabHotels:"⌂ 酒店",
+    chip1B:"探索更多", chip1S:"土耳其与全球", chip2S:"智选旅程",
+    tabFlight:"✈ 机票", tabHotel:"⌂ 酒店", tabCar:"🚗 租车", tabTransit:"🚌 大巴与火车",
     round:"往返", oneway:"单程",
     fromLbl:"出发地", toLbl:"目的地",
-    fromPh:"输入首字母如 B、P、L...", toPh:"输入首字母如 D、B、L...",
     stripTitle:"所选日期附近的预估票价",
     departLbl:"出发日期", returnLbl:"返程日期", paxLbl:"旅客与舱位",
     paxOpts:[
@@ -664,34 +776,56 @@ const I18N = {
     hotelCityLbl:"城市或目的地", checkinLbl:"入住日期", checkoutLbl:"退房日期", guestsLbl:"成人人数",
     guestLabel:(n)=>`${n} 位成人`,
     searchHotels:"搜索酒店",
-    popSecH2:"热门航线推荐", popSecP:"点击航线快速填入搜索框",
-    selectRoute:"选择航线 →",
-    notice:"提示：搜索将跳转至外部预订平台。预估票价、天气参考与价格预测仅作规划参考，最终价格与预订由预订平台决定。",
+    carPickupLbl:"取车地点（省份、城市或机场）",
+    carDropoffLbl:"还车地点（可选）",
+    carDropoffPh:"同取车地点",
+    carStartLbl:"取车日期", carStartTimeLbl:"取车时间",
+    carEndLbl:"还车日期", carEndTimeLbl:"还车时间",
+    searchCars:"搜索租车",
+    trFromLbl:"出发地（土耳其省份或城市）",
+    trToLbl:"目的地（土耳其省份或国家/城市）",
+    trDateLbl:"出行日期", trModeLbl:"交通方式", trPaxLbl:"乘客人数",
+    trModes:[["all","大巴与火车"],["bus","仅大巴"],["train","仅火车"]],
+    paxSimple:(n)=>`${n} 位乘客`,
+    searchTransit:"搜索大巴与火车",
+    popSecH2:"热门路线", popSecP:"点击路线快速填入搜索",
+    selectRoute:"选择路线 →",
+    notice:"提示：联盟推广链接目前仅适用于机票与酒店板块；租车、大巴与火车板块为普通搜索跳转链接，暂无联盟合作，预估票价、天气与价格预测仅供参考。",
     footer:"Vayora · 智选旅程",
-    errEnterCity:"请输入城市或机场三字码。",
-    errUnknownCity:"请从建议列表选择或输入3字母机场代码。",
-    errSameCity:"请选择两个不同的城市。",
+    errEnterCity:"请输入城市、省份或机场代码。",
+    errUnknownCity:"请从建议中选择或输入3字母机场代码。",
+    errSameCity:"请选择两个不同的地点。",
     errReturnDate:"返程日期必须晚于出发日期。",
-    errCheckoutDate:"退房日期必须晚于入住日期。"
+    errCheckoutDate:"结束日期必须晚于开始日期。"
   }
 };
 
-const AIRPORTS = [
-  {code:"IST",ar:"إسطنبول",en:"Istanbul",tr:"İstanbul",fr:"Istanbul",ru:"Стамбул",zh:"伊斯坦布尔",airportAr:"مطار إسطنبول الدولي",airportEn:"Istanbul Airport",temp:12,icon:"🌥️",w:{ar:"غائم جزئياً",en:"Partly Cloudy",tr:"Parçalı Bulutlu",fr:"Partiellement nuageux",ru:"Переменная облачность",zh:"局部多云"},base:115},
-  {code:"DXB",ar:"دبي",en:"Dubai",tr:"Dubai",fr:"Dubaï",ru:"Дубай",zh:"迪拜",airportAr:"مطار دبي الدولي",airportEn:"Dubai International",temp:27,icon:"☀️",w:{ar:"مشمس دافئ",en:"Sunny & Warm",tr:"Güneşli ve Ilık",fr:"Ensoleillé et doux",ru:"Солнечно и тепло",zh:"晴朗温暖"},base:145},
-  {code:"BKK",ar:"بانكوك",en:"Bangkok",tr:"Bangkok",fr:"Bangkok",ru:"Бангкок",zh:"曼谷",airportAr:"مطار سوفارنابومي",airportEn:"Suvarnabhumi",temp:31,icon:"🌤️",w:{ar:"دافئ استوائي",en:"Warm & Bright",tr:"Ilık ve Açık",fr:"Chaud et lumineux",ru:"Тёпло и ясно",zh:"温暖晴朗"},base:230},
-  {code:"MAD",ar:"مدريد",en:"Madrid",tr:"Madrid",fr:"Madrid",ru:"Мадрид",zh:"马德里",airportAr:"مطار مدريد باراخاس",airportEn:"Madrid Barajas",temp:11,icon:"☀️",w:{ar:"صحو منعش",en:"Crisp & Clear",tr:"Açık ve Ferah",fr:"Clair et frais",ru:"Ясно и свежо",zh:"晴朗清爽"},base:155},
-  {code:"MAN",ar:"مانشستر",en:"Manchester",tr:"Manchester",fr:"Manchester",ru:"Манчестер",zh:"曼彻斯特",airportAr:"مطار مانشستر الدولي",airportEn:"Manchester Airport",temp:8,icon:"🌧️",w:{ar:"زخات خفيفة",en:"Light Showers",tr:"Hafif Yağmurlu",fr:"Averses légères",ru:"Небольшой дождь",zh:"小雨"},base:150},
-  {code:"LON",ar:"لندن",en:"London",tr:"Londra",fr:"Londres",ru:"Лондон",zh:"伦敦",airportAr:"مطار لندن هيثرو",airportEn:"London Heathrow",temp:9,icon:"🌥️",w:{ar:"غائم بارد",en:"Cool & Cloudy",tr:"Serin ve Bulutlu",fr:"Frais et nuageux",ru:"Прохладно и облачно",zh:"凉爽多云"},base:160},
-  {code:"PAR",ar:"باريس",en:"Paris",tr:"Paris",fr:"Paris",ru:"Париж",zh:"巴黎",airportAr:"مطار باريس شارل ديغول",airportEn:"Paris Charles de Gaulle",temp:10,icon:"⛅",w:{ar:"غائم جزئياً",en:"Partly Cloudy",tr:"Parçalı Bulutlu",fr:"Partiellement nuageux",ru:"Переменная облачность",zh:"局部多云"},base:152},
-  {code:"CAI",ar:"القاهرة",en:"Cairo",tr:"Kahire",fr:"Le Caire",ru:"Каир",zh:"开罗",airportAr:"مطار القاهرة الدولي",airportEn:"Cairo International",temp:21,icon:"☀️",w:{ar:"معتدل مشمس",en:"Mild & Sunny",tr:"Ilık ve Güneşli",fr:"Doux et ensoleillé",ru:"Мягко и солнечно",zh:"温和晴朗"},base:125},
-  {code:"RUH",ar:"الرياض",en:"Riyadh",tr:"Riyad",fr:"Riyad",ru:"Эр-Рияд",zh:"利雅得",airportAr:"مطار الملك خالد الدولي",airportEn:"King Khalid Intl",temp:22,icon:"☀️",w:{ar:"صحو معتدل",en:"Clear & Mild",tr:"Açık ve Ilık",fr:"Clair et doux",ru:"Ясно и тепло",zh:"晴朗温和"},base:135},
-  {code:"DAM",ar:"دمشق",en:"Damascus",tr:"Şam",fr:"Damas",ru:"Дамаск",zh:"大马士革",airportAr:"مطار دمشق الدولي",airportEn:"Damascus International",temp:16,icon:"🌤️",w:{ar:"صحو معتدل",en:"Mild & Clear",tr:"Ilık ve Açık",fr:"Doux et clair",ru:"Ясно и мягко",zh:"晴朗温和"},base:132},
-  {code:"BER",ar:"برلين",en:"Berlin",tr:"Berlin",fr:"Berlin",ru:"Берлин",zh:"柏林",airportAr:"مطار برلين براندنبورغ",airportEn:"Berlin Brandenburg",temp:6,icon:"🌥️",w:{ar:"بارد غائم",en:"Chilly & Cloudy",tr:"Soğuk ve Bulutlu",fr:"Frais et couvert",ru:"Прохладно и пасмурно",zh:"寒冷多云"},base:148},
-  {code:"ROM",ar:"روما",en:"Rome",tr:"Roma",fr:"Rome",ru:"Рим",zh:"罗马",airportAr:"مطار روما فيوميتشينو",airportEn:"Rome Fiumicino",temp:14,icon:"🌤️",w:{ar:"معتدل مشمس",en:"Mild & Sunny",tr:"Ilık ve Güneşli",fr:"Doux et ensoleillé",ru:"Солнечно и мягко",zh:"温和晴朗"},base:138}
+/* قاعدة بيانات الولايات التركية والمدن الدولية */
+const LOCATIONS = [
+  {code:"IST",trSlug:"istanbul",ar:"إسطنبول",en:"Istanbul",tr:"İstanbul",fr:"Istanbul",ru:"Стамбул",zh:"伊斯坦布尔",subAr:"ولاية ومطار إسطنبول",subEn:"Turkish Province & Airport",temp:12,icon:"🌥️",w:{ar:"غائم جزئياً",en:"Partly Cloudy",tr:"Parçalı Bulutlu",fr:"Partiellement nuageux",ru:"Переменная облачность",zh:"局部多云"},base:115,isTurkey:true},
+  {code:"ANK",trSlug:"ankara",ar:"أنقرة",en:"Ankara",tr:"Ankara",fr:"Ankara",ru:"Анкара",zh:"安卡拉",subAr:"العاصمة وولاية أنقرة",subEn:"Turkish Capital & Province",temp:7,icon:"⛅",w:{ar:"بارد صحو",en:"Cool & Clear",tr:"Serin ve Açık",fr:"Frais et clair",ru:"Прохладно и ясно",zh:"凉爽晴朗"},base:85,isTurkey:true},
+  {code:"AYT",trSlug:"antalya",ar:"أنطاليا",en:"Antalya",tr:"Antalya",fr:"Antalya",ru:"Анталья",zh:"安塔利亚",subAr:"ولاية أنطاليا الساحلية",subEn:"Turkish Riviera Province",temp:17,icon:"☀️",w:{ar:"مشمس متوسطي",en:"Mediterranean Sun",tr:"Güneşli",fr:"Ensoleillé",ru:"Солнечно",zh:"地中海晴朗"},base:92,isTurkey:true},
+  {code:"ADB",trSlug:"izmir",ar:"إزمير",en:"Izmir",tr:"İzmir",fr:"Izmir",ru:"Измир",zh:"伊兹密尔",subAr:"ولاية إزمير - بحر إيجة",subEn:"Aegean Province",temp:15,icon:"🌤️",w:{ar:"معتدل مشمس",en:"Mild & Sunny",tr:"Ilık ve Güneşli",fr:"Doux et ensoleillé",ru:"Мягко и солнечно",zh:"温和晴朗"},base:88,isTurkey:true},
+  {code:"TZX",trSlug:"trabzon",ar:"طرابزون",en:"Trabzon",tr:"Trabzon",fr:"Trabzon",ru:"Трабзон",zh:"特拉布宗",subAr:"ولاية طرابزون - البحر الأسود",subEn:"Black Sea Province",temp:11,icon:"🌧️",w:{ar:"غائم مع أمطار خفيفة",en:"Cloudy & Light Rain",tr:"Bulutlu ve Hafif Yağmurlu",fr:"Nuageux et pluie légère",ru:"Облачно, небольшой дождь",zh:"多云有小雨"},base:95,isTurkey:true},
+  {code:"BUR",trSlug:"bursa",ar:"بورصة",en:"Bursa",tr:"Bursa",fr:"Bursa",ru:"Бурса",zh:"布尔萨",subAr:"ولاية بورصة",subEn:"Turkish Province",temp:10,icon:"🌥️",w:{ar:"غائم جزئياً",en:"Partly Cloudy",tr:"Parçalı Bulutlu",fr:"Partiellement nuageux",ru:"Переменная облачность",zh:"局部多云"},base:65,isTurkey:true},
+  {code:"KNY",trSlug:"konya",ar:"قونية",en:"Konya",tr:"Konya",fr:"Konya",ru:"Конья",zh:"科尼亚",subAr:"ولاية قونية",subEn:"Turkish Province",temp:6,icon:"⛅",w:{ar:"صحو بارد",en:"Clear & Cold",tr:"Açık ve Soğuk",fr:"Clair et froid",ru:"Ясно и прохладно",zh:"晴朗偏冷"},base:60,isTurkey:true},
+  {code:"GZT",trSlug:"gaziantep",ar:"غازي عنتاب",en:"Gaziantep",tr:"Gaziantep",fr:"Gaziantep",ru:"Газиантеп",zh:"加济安泰普",subAr:"ولاية غازي عنتاب",subEn:"Turkish Province",temp:11,icon:"☀️",w:{ar:"صحو معتدل",en:"Clear & Mild",tr:"Açık ve Ilık",fr:"Clair et doux",ru:"Ясно и мягко",zh:"晴朗温和"},base:75,isTurkey:true},
+  {code:"Mers",trSlug:"mersin",ar:"مرسين",en:"Mersin",tr:"Mersin",fr:"Mersin",ru:"Мерсин",zh:"梅尔辛",subAr:"ولاية مرسين الساحلية",subEn:"Mediterranean Province",temp:18,icon:"☀️",w:{ar:"مشمس دافئ",en:"Sunny & Warm",tr:"Güneşli ve Ilık",fr:"Ensoleillé et doux",ru:"Солнечно и тепло",zh:"晴朗温暖"},base:70,isTurkey:true},
+  {code:"ESK",trSlug:"eskisehir",ar:"إسكي شهير",en:"Eskisehir",tr:"Eskişehir",fr:"Eskişehir",ru:"Эскишехир",zh:"埃斯基谢希尔",subAr:"ولاية إسكي شهير",subEn:"Turkish Province",temp:6,icon:"🌥️",w:{ar:"بارد غائم",en:"Chilly & Cloudy",tr:"Soğuk ve Bulutlu",fr:"Frais et nuageux",ru:"Прохладно и облачно",zh:"凉爽多云"},base:62,isTurkey:true},
+
+  {code:"DXB",trSlug:"dubai",ar:"دبي",en:"Dubai",tr:"Dubai",fr:"Dubaï",ru:"Дубай",zh:"迪拜",subAr:"الإمارات العربية المتحدة",subEn:"United Arab Emirates",temp:27,icon:"☀️",w:{ar:"مشمس دافئ",en:"Sunny & Warm",tr:"Güneşli ve Ilık",fr:"Ensoleillé et doux",ru:"Солнечно и тепло",zh:"晴朗温暖"},base:145,isTurkey:false},
+  {code:"BKK",trSlug:"bangkok",ar:"بانكوك",en:"Bangkok",tr:"Bangkok",fr:"Bangkok",ru:"Бангкок",zh:"曼谷",subAr:"تايلاند",subEn:"Thailand",temp:31,icon:"🌤️",w:{ar:"دافئ استوائي",en:"Warm & Bright",tr:"Ilık ve Açık",fr:"Chaud et lumineux",ru:"Тёпло и ясно",zh:"温暖晴朗"},base:230,isTurkey:false},
+  {code:"MAD",trSlug:"madrid",ar:"مدريد",en:"Madrid",tr:"Madrid",fr:"Madrid",ru:"Мадрид",zh:"马德里",subAr:"إسبانيا",subEn:"Spain",temp:11,icon:"☀️",w:{ar:"صحو منعش",en:"Crisp & Clear",tr:"Açık ve Ferah",fr:"Clair et frais",ru:"Ясно и свежо",zh:"晴朗清爽"},base:155,isTurkey:false},
+  {code:"MAN",trSlug:"manchester",ar:"مانشستر",en:"Manchester",tr:"Manchester",fr:"Manchester",ru:"Манчестер",zh:"曼彻斯特",subAr:"المملكة المتحدة",subEn:"United Kingdom",temp:8,icon:"🌧️",w:{ar:"زخات خفيفة",en:"Light Showers",tr:"Hafif Yağmurlu",fr:"Averses légères",ru:"Небольшой дождь",zh:"小雨"},base:150,isTurkey:false},
+  {code:"LON",trSlug:"london",ar:"لندن",en:"London",tr:"Londra",fr:"Londres",ru:"Лондон",zh:"伦敦",subAr:"المملكة المتحدة",subEn:"United Kingdom",temp:9,icon:"🌥️",w:{ar:"غائم بارد",en:"Cool & Cloudy",tr:"Serin ve Bulutlu",fr:"Frais et nuageux",ru:"Прохладно и облачно",zh:"凉爽多云"},base:160,isTurkey:false},
+  {code:"PAR",trSlug:"paris",ar:"باريس",en:"Paris",tr:"Paris",fr:"Paris",ru:"Париж",zh:"巴黎",subAr:"فرنسا",subEn:"France",temp:10,icon:"⛅",w:{ar:"غائم جزئياً",en:"Partly Cloudy",tr:"Parçalı Bulutlu",fr:"Partiellement nuageux",ru:"Переменная облачность",zh:"局部多云"},base:152,isTurkey:false},
+  {code:"CAI",trSlug:"cairo",ar:"القاهرة",en:"Cairo",tr:"Kahire",fr:"Le Caire",ru:"Каир",zh:"开罗",subAr:"مصر",subEn:"Egypt",temp:21,icon:"☀️",w:{ar:"معتدل مشمس",en:"Mild & Sunny",tr:"Ilık ve Güneşli",fr:"Doux et ensoleillé",ru:"Мягко и солнечно",zh:"温和晴朗"},base:125,isTurkey:false},
+  {code:"RUH",trSlug:"riyadh",ar:"الرياض",en:"Riyadh",tr:"Riyad",fr:"Riyad",ru:"Эр-Рияд",zh:"利雅得",subAr:"المملكة العربية السعودية",subEn:"Saudi Arabia",temp:22,icon:"☀️",w:{ar:"صحو معتدل",en:"Clear & Mild",tr:"Açık ve Ilık",fr:"Clair et doux",ru:"Ясно и тепло",zh:"晴朗温和"},base:135,isTurkey:false},
+  {code:"DAM",trSlug:"damascus",ar:"دمشق",en:"Damascus",tr:"Şam",fr:"Damas",ru:"Дамаск",zh:"大马士革",subAr:"سوريا",subEn:"Syria",temp:16,icon:"🌤️",w:{ar:"صحو معتدل",en:"Mild & Clear",tr:"Ilık ve Açık",fr:"Doux et clair",ru:"Ясно и мягко",zh:"晴朗温和"},base:132,isTurkey:false},
+  {code:"SOF",trSlug:"sofia",ar:"صوفيا",en:"Sofia",tr:"Sofya",fr:"Sofia",ru:"София",zh:"索非亚",subAr:"بلغاريا",subEn:"Bulgaria",temp:5,icon:"🌥️",w:{ar:"غائم بارد",en:"Chilly & Cloudy",tr:"Soğuk ve Bulutlu",fr:"Frais et couvert",ru:"Прохладно и пасмурно",zh:"寒冷多云"},base:95,isTurkey:false}
 ];
 
-const POPULAR_CODES = ["DXB","BKK","MAD","MAN","LON","PAR","IST","CAI","RUH"];
+const POPULAR_CODES = ["DXB","BKK","MAD","MAN","LON","PAR","IST","ANK","AYT"];
 const FX = {USD:{sym:"$",r:1},TRY:{sym:"₺",r:35},EUR:{sym:"€",r:.92},SAR:{sym:"SAR ",r:3.75},AED:{sym:"AED ",r:3.67}};
 
 const $ = id => document.getElementById(id);
@@ -699,33 +833,34 @@ let lang = localStorage.getItem("vayora_lang") || "ar";
 let forecastMonths = 1;
 let popularTarget = "destination";
 
-function cityName(ap, l = lang){ return ap[l] || ap.en || ap.ar; }
-function weatherText(ap, l = lang){ return (ap.w && (ap.w[l] || ap.w.en || ap.w.ar)) || ""; }
+function locName(loc, l = lang){ return loc[l] || loc.en || loc.ar; }
+function locSub(loc){ return lang==="ar" ? loc.subAr : loc.subEn; }
+function weatherText(loc, l = lang){ return (loc.w && (loc.w[l] || loc.w.en || loc.w.ar)) || ""; }
 function norm(s){
   return (s||"").trim().toLowerCase()
     .replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
     .replace(/\s+/g," ");
 }
 
-function findAirport(val, silent=false){
+function findLocation(val, silent=false){
   const t = I18N[lang];
   const q = norm(val);
   if(!q){ if(!silent) alert(t.errEnterCity); return null; }
   const codeMatch = q.match(/\(([a-z]{3})\)/) || (/^[a-z]{3}$/.test(q) ? [null,q] : null);
   if(codeMatch){
-    const hit = AIRPORTS.find(a=>a.code.toLowerCase()===codeMatch[1]);
+    const hit = LOCATIONS.find(a=>a.code.toLowerCase()===codeMatch[1]);
     if(hit) return hit;
   }
-  const fields = ["ar","en","tr","fr","ru","zh"];
-  const exact = AIRPORTS.find(a=>fields.some(f=>norm(a[f])===q) || a.code.toLowerCase()===q);
+  const fields = ["ar","en","tr","fr","ru","zh","trSlug"];
+  const exact = LOCATIONS.find(a=>fields.some(f=>norm(a[f])===q) || a.code.toLowerCase()===q);
   if(exact) return exact;
-  const prefix = AIRPORTS.find(a=>fields.some(f=>norm(a[f]).startsWith(q)) || a.code.toLowerCase().startsWith(q));
+  const prefix = LOCATIONS.find(a=>fields.some(f=>norm(a[f]).startsWith(q)) || a.code.toLowerCase().startsWith(q));
   if(prefix) return prefix;
-  const includes = AIRPORTS.find(a=>fields.some(f=>norm(a[f]).includes(q)) || norm(a.airportAr).includes(q) || norm(a.airportEn).includes(q));
+  const includes = LOCATIONS.find(a=>fields.some(f=>norm(a[f]).includes(q)) || norm(a.subAr).includes(q) || norm(a.subEn).includes(q));
   if(includes) return includes;
   if(/^[a-z]{3}$/i.test(val.trim())){
     const up = val.trim().toUpperCase();
-    return {code:up,ar:up,en:up,tr:up,fr:up,ru:up,zh:up,airportAr:up,airportEn:up,temp:18,icon:"✈️",w:{ar:"معتدل",en:"Mild"},base:145};
+    return {code:up,trSlug:up.toLowerCase(),ar:up,en:up,tr:up,fr:up,ru:up,zh:up,subAr:up,subEn:up,temp:18,icon:"✈️",w:{ar:"معتدل",en:"Mild"},base:145,isTurkey:false};
   }
   if(!silent) alert(t.errUnknownCity);
   return null;
@@ -733,25 +868,25 @@ function findAirport(val, silent=false){
 
 function getMatchesByFirstOrQuery(raw){
   const q = norm(raw);
-  const fields = ["ar","en","tr","fr","ru","zh"];
-  if(!q) return AIRPORTS.slice(0,7);
-  const starts = AIRPORTS.filter(a => fields.some(f=>norm(a[f]).startsWith(q)) || a.code.toLowerCase().startsWith(q));
-  const contains = AIRPORTS.filter(a => !starts.includes(a) && (fields.some(f=>norm(a[f]).includes(q)) || norm(a.airportAr).includes(q) || norm(a.airportEn).includes(q)));
+  const fields = ["ar","en","tr","fr","ru","zh","trSlug"];
+  if(!q) return LOCATIONS.slice(0,8);
+  const starts = LOCATIONS.filter(a => fields.some(f=>norm(a[f]).startsWith(q)) || a.code.toLowerCase().startsWith(q));
+  const contains = LOCATIONS.filter(a => !starts.includes(a) && (fields.some(f=>norm(a[f]).includes(q)) || norm(a.subAr).includes(q) || norm(a.subEn).includes(q)));
   return [...starts, ...contains].slice(0,8);
 }
 
 function bindAutocomplete(inputId, listId){
   const inp = $(inputId), box = $(listId);
+  if(!inp || !box) return;
   const render = () => {
     const matches = getMatchesByFirstOrQuery(inp.value);
     if(!matches.length){ box.classList.add("panel-hidden"); return; }
     box.innerHTML = "";
     matches.forEach(a => {
-      const cName = cityName(a);
-      const subLbl = lang==="ar" ? a.airportAr : a.airportEn;
+      const cName = locName(a);
       const div = document.createElement("div");
       div.className = "suggest-item";
-      div.innerHTML = `<div><div class="suggest-main">${cName}</div><div class="suggest-sub">${subLbl}</div></div><span class="suggest-code">${a.code}</span>`;
+      div.innerHTML = `<div><div class="suggest-main">${cName}</div><div class="suggest-sub">${locSub(a)}</div></div><span class="suggest-code">${a.code}</span>`;
       div.onmousedown = e => {
         e.preventDefault();
         inp.value = cName;
@@ -800,14 +935,15 @@ function applyLanguage(newLang, translateInputs = true){
   $("i18n_chip1_s").textContent = t.chip1S;
   $("i18n_chip2_s").textContent = t.chip2S;
 
-  $("flightTab").textContent = t.tabFlights;
-  $("hotelTab").textContent = t.tabHotels;
+  $("tab_flight").textContent = t.tabFlight;
+  $("tab_hotel").textContent = t.tabHotel;
+  $("tab_car").textContent = t.tabCar;
+  $("tab_transit").textContent = t.tabTransit;
+
   $("i18n_round").textContent = t.round;
   $("i18n_oneway").textContent = t.oneway;
   $("i18n_from_lbl").textContent = t.fromLbl;
   $("i18n_to_lbl").textContent = t.toLbl;
-  $("origin").placeholder = t.fromPh;
-  $("destination").placeholder = t.toPh;
 
   $("i18n_strip_title").textContent = t.stripTitle;
   $("i18n_depart_lbl").textContent = t.departLbl;
@@ -829,11 +965,32 @@ function applyLanguage(newLang, translateInputs = true){
   $("i18n_checkin_lbl").textContent = t.checkinLbl;
   $("i18n_checkout_lbl").textContent = t.checkoutLbl;
   $("i18n_guests_lbl").textContent = t.guestsLbl;
-
   const curGuests = parseInt($("guests").value, 10) || 2;
   $("guests").innerHTML = [1,2,3,4,5].map(n=>`<option value="${n}">${t.guestLabel(n)}</option>`).join("");
   $("guests").value = String(curGuests);
   $("i18n_search_hotels").textContent = t.searchHotels;
+
+  $("i18n_car_pickup_lbl").textContent = t.carPickupLbl;
+  $("i18n_car_dropoff_lbl").textContent = t.carDropoffLbl;
+  $("carDropoff").placeholder = t.carDropoffPh;
+  $("i18n_car_start_lbl").textContent = t.carStartLbl;
+  $("i18n_car_stime_lbl").textContent = t.carStartTimeLbl;
+  $("i18n_car_end_lbl").textContent = t.carEndLbl;
+  $("i18n_car_etime_lbl").textContent = t.carEndTimeLbl;
+  $("i18n_search_cars").textContent = t.searchCars;
+
+  $("i18n_tr_from_lbl").textContent = t.trFromLbl;
+  $("i18n_tr_to_lbl").textContent = t.trToLbl;
+  $("i18n_tr_date_lbl").textContent = t.trDateLbl;
+  $("i18n_tr_mode_lbl").textContent = t.trModeLbl;
+  $("i18n_tr_pax_lbl").textContent = t.trPaxLbl;
+  const curMode = $("transitMode").value || "all";
+  $("transitMode").innerHTML = t.trModes.map(([v,lbl])=>`<option value="${v}">${lbl}</option>`).join("");
+  $("transitMode").value = curMode;
+  const curTrPax = parseInt($("transitPax").value, 10) || 1;
+  $("transitPax").innerHTML = [1,2,3,4,5,6].map(n=>`<option value="${n}">${t.paxSimple(n)}</option>`).join("");
+  $("transitPax").value = String(curTrPax);
+  $("i18n_search_transit").textContent = t.searchTransit;
 
   $("i18n_pop_sec_h2").textContent = t.popSecH2;
   $("i18n_pop_sec_p").textContent = t.popSecP;
@@ -841,12 +998,13 @@ function applyLanguage(newLang, translateInputs = true){
   $("i18n_footer").textContent = t.footer;
 
   if(translateInputs && prevLang !== lang){
-    const fAp = findAirport($("origin").value, true);
-    const tAp = findAirport($("destination").value, true);
-    const hAp = findAirport($("hotelCity").value, true);
-    if(fAp) $("origin").value = cityName(fAp);
-    if(tAp) $("destination").value = cityName(tAp);
-    if(hAp) $("hotelCity").value = cityName(hAp);
+    ["origin","destination","hotelCity","carPickup","transitFrom","transitTo"].forEach(id=>{
+      const el = $(id);
+      if(el && el.value.trim()){
+        const loc = findLocation(el.value, true);
+        if(loc) el.value = locName(loc);
+      }
+    });
   }
 
   renderPopularCitiesGrid();
@@ -857,22 +1015,32 @@ function applyLanguage(newLang, translateInputs = true){
 function renderDestinationsCards(){
   const t = I18N[lang];
   const routes = [
-    ["IST","DXB"],
-    ["IST","BKK"],
-    ["IST","LON"],
-    ["IST","PAR"]
+    {from:"IST",to:"DXB",mode:"flight"},
+    {from:"IST",to:"ANK",mode:"transit"},
+    {from:"IST",to:"AYT",mode:"transit"},
+    {from:"IST",to:"PAR",mode:"flight"}
   ];
   const grid = $("destinationsGrid");
   grid.innerHTML = "";
-  routes.forEach(([fCode,tCode])=>{
-    const fAp = AIRPORTS.find(a=>a.code===fCode);
-    const tAp = AIRPORTS.find(a=>a.code===tCode);
-    const fLbl = cityName(fAp), tLbl = cityName(tAp);
+  routes.forEach(r=>{
+    const fLoc = LOCATIONS.find(a=>a.code===r.from);
+    const tLoc = LOCATIONS.find(a=>a.code===r.to);
+    const fLbl = locName(fLoc), tLbl = locName(tLoc);
+    const modeTag = r.mode==="transit" ? (lang==="ar"?"باص وقطار":"Bus & Train") : (lang==="ar"?"طيران":"Flight");
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "destination";
-    btn.onclick = () => quickFill(fLbl, tLbl);
-    btn.innerHTML = `<strong>${fLbl} ⇄ ${tLbl}</strong><span>${fCode} → ${tCode} · ${weatherText(tAp)} (${tAp.temp}°C)</span><em>${t.selectRoute}</em>`;
+    btn.onclick = () => {
+      if(r.mode==="transit"){
+        $("transitFrom").value = fLbl;
+        $("transitTo").value = tLbl;
+        switchTab("transit");
+        $("booking").scrollIntoView({behavior:"smooth",block:"center"});
+      } else {
+        quickFill(fLbl, tLbl);
+      }
+    };
+    btn.innerHTML = `<strong>${fLbl} ⇄ ${tLbl}</strong><span>${modeTag} · ${weatherText(tLoc)} (${tLoc.temp}°C)</span><em>${t.selectRoute}</em>`;
     grid.appendChild(btn);
   });
 }
@@ -894,12 +1062,12 @@ function renderPopularCitiesGrid(){
   const grid = $("popularCitiesGrid");
   grid.innerHTML = "";
   POPULAR_CODES.forEach(code => {
-    const ap = AIRPORTS.find(x=>x.code===code) || {code,ar:code,en:code};
-    const lbl = cityName(ap);
+    const loc = LOCATIONS.find(x=>x.code===code) || {code,ar:code,en:code};
+    const lbl = locName(loc);
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "pop-city-btn";
-    btn.innerHTML = `<strong>${lbl}</strong><span>${ap.code}</span>`;
+    btn.innerHTML = `<strong>${lbl}</strong><span>${loc.code}</span>`;
     btn.onclick = () => {
       if(popularTarget==="destination") $("destination").value = lbl;
       else $("origin").value = lbl;
@@ -911,18 +1079,18 @@ function renderPopularCitiesGrid(){
 }
 
 function updateHeroCardAndWeather(){
-  const fromAp = findAirport($("origin").value, true) || AIRPORTS[0];
-  const toAp = findAirport($("destination").value, true) || AIRPORTS[1];
-  $("cardFromCode").textContent = fromAp.code;
-  $("cardFromName").textContent = cityName(fromAp);
-  $("cardToCode").textContent = toAp.code;
-  $("cardToName").textContent = cityName(toAp);
-  $("routeIndicator").textContent = `${fromAp.code} → ${toAp.code}`;
+  const fromLoc = findLocation($("origin").value, true) || LOCATIONS[0];
+  const toLoc = findLocation($("destination").value, true) || LOCATIONS[10];
+  $("cardFromCode").textContent = fromLoc.code;
+  $("cardFromName").textContent = locName(fromLoc);
+  $("cardToCode").textContent = toLoc.code;
+  $("cardToName").textContent = locName(toLoc);
+  $("routeIndicator").textContent = `${fromLoc.code} → ${toLoc.code}`;
 
-  $("weatherIcon").textContent = toAp.icon || "⛅";
-  $("weatherCityLabel").textContent = cityName(toAp);
-  $("weatherTemp").textContent = `${toAp.temp ?? 20}°C`;
-  $("weatherDesc").textContent = weatherText(toAp);
+  $("weatherIcon").textContent = toLoc.icon || "⛅";
+  $("weatherCityLabel").textContent = locName(toLoc);
+  $("weatherTemp").textContent = `${toLoc.temp ?? 20}°C`;
+  $("weatherDesc").textContent = weatherText(toLoc);
 }
 
 function dateISO(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`;}
@@ -943,6 +1111,10 @@ function initDates(){
  $("return").value=addDays(14);$("return").min=$("depart").value;
  $("checkin").value=addDays(7);$("checkin").min=addDays(0);
  $("checkout").value=addDays(14);$("checkout").min=$("checkin").value;
+ $("carStartDate").value=addDays(7);$("carStartDate").min=addDays(0);
+ $("carEndDate").value=addDays(10);$("carEndDate").min=$("carStartDate").value;
+ $("transitDate").value=addDays(3);$("transitDate").min=addDays(0);
+
  $("depart").addEventListener("change",()=>{
    if(!$("depart").value)return;
    $("return").min=$("depart").value;
@@ -954,13 +1126,18 @@ function initDates(){
    $("checkout").min=addDate($("checkin").value,1);
    if($("checkout").value<=$("checkin").value)$("checkout").value=addDate($("checkin").value,1);
  });
+ $("carStartDate").addEventListener("change",()=>{
+   if(!$("carStartDate").value)return;
+   $("carEndDate").min=$("carStartDate").value;
+   if($("carEndDate").value<$("carStartDate").value)$("carEndDate").value=addDate($("carStartDate").value,1);
+ });
 }
 
 function getRouteBaseUsd(){
- const fromAp = findAirport($("origin").value, true) || AIRPORTS[0];
- const toAp = findAirport($("destination").value, true) || AIRPORTS[1];
+ const fromLoc = findLocation($("origin").value, true) || LOCATIONS[0];
+ const toLoc = findLocation($("destination").value, true) || LOCATIONS[10];
  const isRound = document.querySelector('input[name="trip"]:checked').value==="round";
- const avgBase = ((fromAp.base||130) + (toAp.base||140)) / 2;
+ const avgBase = ((fromLoc.base||130) + (toLoc.base||140)) / 2;
  return avgBase * (isRound ? 1.45 : 1);
 }
 
@@ -972,12 +1149,12 @@ function estimateDayPriceUsd(dateObj, seedNum, baseUsd){
 
 function renderDateStrip(){
  const strip = $("dateStrip");
- const fromAp = findAirport($("origin").value, true) || AIRPORTS[0];
- const toAp = findAirport($("destination").value, true) || AIRPORTS[1];
+ const fromLoc = findLocation($("origin").value, true) || LOCATIONS[0];
+ const toLoc = findLocation($("destination").value, true) || LOCATIONS[10];
  const center = new Date(($("depart").value||addDays(7))+"T12:00:00");
  const cur = FX[$("currency").value] || FX.USD;
  const baseUsd = getRouteBaseUsd();
- const seed = (fromAp.code + toAp.code).split("").reduce((a,c)=>a+c.charCodeAt(0),0);
+ const seed = (fromLoc.code + toLoc.code).split("").reduce((a,c)=>a+c.charCodeAt(0),0);
  const days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
  const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 
@@ -1009,11 +1186,11 @@ function setForecastMonths(monthsCount){
 
 function renderForecastBox(){
  const t = I18N[lang];
- const fromAp = findAirport($("origin").value, true) || AIRPORTS[0];
- const toAp = findAirport($("destination").value, true) || AIRPORTS[1];
+ const fromLoc = findLocation($("origin").value, true) || LOCATIONS[0];
+ const toLoc = findLocation($("destination").value, true) || LOCATIONS[10];
  const cur = FX[$("currency").value] || FX.USD;
  const baseUsd = getRouteBaseUsd();
- const seed = (fromAp.code + toAp.code).split("").reduce((a,c)=>a+c.charCodeAt(0),0);
+ const seed = (fromLoc.code + toLoc.code).split("").reduce((a,c)=>a+c.charCodeAt(0),0);
  const totalDays = forecastMonths === 2 ? 60 : 30;
  const start = new Date();
  start.setDate(start.getDate() + 1);
@@ -1071,19 +1248,22 @@ function toggleCustomPax(){
  $("paxCustom").classList.toggle("panel-hidden", !isCustom);
  if(isCustom) $("paxCustom").focus();
 }
+
 function switchTab(which){
- const flight = which==="flight";
- $("flightForm").classList.toggle("panel-hidden", !flight);
- $("hotelForm").classList.toggle("panel-hidden", flight);
- $("flightTab").classList.toggle("active", flight);
- $("hotelTab").classList.toggle("active", !flight);
+ ["flight","hotel","car","transit"].forEach(k=>{
+   const active = k === which;
+   $("form_" + k).classList.toggle("panel-hidden", !active);
+   $("tab_" + k).classList.toggle("active", active);
+ });
 }
+
 function toggleReturn(){
  const one = document.querySelector('input[name="trip"]:checked').value==="oneway";
  $("returnWrap").classList.toggle("panel-hidden", one);
  $("flightDetails").classList.toggle("oneway", one);
  $("return").required = !one;
 }
+
 function swapCities(){
  const a = $("origin").value;
  $("origin").value = $("destination").value;
@@ -1091,19 +1271,25 @@ function swapCities(){
  renderAllPricing();
 }
 
+function swapTransitCities(){
+ const a = $("transitFrom").value;
+ $("transitFrom").value = $("transitTo").value;
+ $("transitTo").value = a;
+}
+
 function searchFlights(e){
  e.preventDefault();
  const t = I18N[lang];
- const fromAp = findAirport($("origin").value), toAp = findAirport($("destination").value);
- if(!fromAp || !toAp) return;
- if(fromAp.code === toAp.code){ alert(t.errSameCity); return; }
+ const fromLoc = findLocation($("origin").value), toLoc = findLocation($("destination").value);
+ if(!fromLoc || !toLoc) return;
+ if(fromLoc.code === toLoc.code){ alert(t.errSameCity); return; }
  const dep = $("depart").value, trip = document.querySelector('input[name="trip"]:checked').value, ret = $("return").value;
  if(!dep) return;
  if(trip==="round" && (!ret || ret<=dep)){ alert(t.errReturnDate); return; }
  const [rawPax, cls] = $("pax").value.split("-");
  const adults = rawPax==="custom" ? Math.max(1, parseInt($("paxCustom").value, 10)||6) : rawPax;
  const fmt = s => s.slice(8,10) + s.slice(5,7);
- const code = `${fromAp.code}${fmt(dep)}${toAp.code}${trip==="round"?fmt(ret):""}${cls==="C"?"c":""}${adults}`;
+ const code = `${fromLoc.code}${fmt(dep)}${toLoc.code}${trip==="round"?fmt(ret):""}${cls==="C"?"c":""}${adults}`;
  const url = `https://www.aviasales.com/search/${code}?marker=${encodeURIComponent(AFFILIATE_MARKER)}&currency=${encodeURIComponent($("currency").value)}`;
  window.open(url, "_blank", "noopener,noreferrer");
 }
@@ -1114,10 +1300,54 @@ function searchHotels(e){
  const city = $("hotelCity").value.trim(), ci = $("checkin").value, co = $("checkout").value;
  if(!city || !ci || !co) return;
  if(co <= ci){ alert(t.errCheckoutDate); return; }
- const matchAp = findAirport(city, true);
- const destination = matchAp ? matchAp.en : city;
+ const matchLoc = findLocation(city, true);
+ const destination = matchLoc ? matchLoc.en : city;
  const url = `https://search.hotellook.com/hotels?destination=${encodeURIComponent(destination)}&checkIn=${encodeURIComponent(ci)}&checkOut=${encodeURIComponent(co)}&adults=${encodeURIComponent($("guests").value)}&currency=${encodeURIComponent($("currency").value)}&marker=${encodeURIComponent(AFFILIATE_MARKER)}`;
  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+function searchCars(e){
+ e.preventDefault();
+ const t = I18N[lang];
+ const pickupLoc = findLocation($("carPickup").value);
+ if(!pickupLoc) return;
+ const dropRaw = $("carDropoff").value.trim();
+ const dropLoc = dropRaw ? findLocation(dropRaw, true) : pickupLoc;
+ const sDate = $("carStartDate").value, eDate = $("carEndDate").value;
+ if(!sDate || !eDate) return;
+ if(eDate < sDate){ alert(t.errCheckoutDate); return; }
+
+ const params = new URLSearchParams({
+   pickup: pickupLoc.en,
+   dropoff: (dropLoc ? dropLoc.en : dropRaw || pickupLoc.en),
+   pickupDate: sDate,
+   pickupTime: $("carStartTime").value || "10:00",
+   dropoffDate: eDate,
+   dropoffTime: $("carEndTime").value || "10:00",
+   currency: $("currency").value
+ });
+ window.open(`${CAR_RENTAL_URL}?${params.toString()}`, "_blank", "noopener,noreferrer");
+}
+
+function searchTransit(e){
+ e.preventDefault();
+ const t = I18N[lang];
+ const fromLoc = findLocation($("transitFrom").value), toLoc = findLocation($("transitTo").value);
+ if(!fromLoc || !toLoc) return;
+ if(fromLoc.code === toLoc.code){ alert(t.errSameCity); return; }
+ const tDate = $("transitDate").value;
+ if(!tDate) return;
+
+ const mode = $("transitMode").value;
+ const pax = $("transitPax").value;
+
+ if(fromLoc.isTurkey && toLoc.isTurkey && mode !== "train"){
+   const obiletUrl = `https://www.obilet.com/seferler/${encodeURIComponent(fromLoc.trSlug)}-${encodeURIComponent(toLoc.trSlug)}/${encodeURIComponent(tDate)}`;
+   window.open(obiletUrl, "_blank", "noopener,noreferrer");
+ } else {
+   const go12Url = `https://12go.co/en/travel/${encodeURIComponent(fromLoc.en.toLowerCase())}/${encodeURIComponent(toLoc.en.toLowerCase())}?date=${encodeURIComponent(tDate)}&people=${encodeURIComponent(pax)}`;
+   window.open(go12Url, "_blank", "noopener,noreferrer");
+ }
 }
 
 function quickFill(from, to){
@@ -1136,6 +1366,12 @@ $("langSelect").addEventListener("change", e => applyLanguage(e.target.value, tr
 
 bindAutocomplete("origin", "originSuggestions");
 bindAutocomplete("destination", "destSuggestions");
+bindAutocomplete("hotelCity", "hotelSuggestions");
+bindAutocomplete("carPickup", "carPickupSuggestions");
+bindAutocomplete("carDropoff", "carDropoffSuggestions");
+bindAutocomplete("transitFrom", "transitFromSuggestions");
+bindAutocomplete("transitTo", "transitToSuggestions");
+
 initTheme();
 initDates();
 toggleReturn();
