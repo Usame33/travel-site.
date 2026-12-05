@@ -24,9 +24,10 @@
       --bg-elevated: #1e293b;
       --bg-input: #0b1120;
       --primary: #38bdf8;
+      --active-blue: #1d8cf8;
+      --price-green: #4ade80;
       --primary-glow: rgba(56, 189, 248, 0.25);
       --accent: #f59e0b;
-      --accent-hover: #d97706;
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
       --border: rgba(148, 163, 184, 0.16);
@@ -140,18 +141,12 @@
       font-size: 0.85rem;
       cursor: pointer;
       outline: none;
-      transition: border-color 0.2s;
-    }
-
-    select.control-select:focus {
-      border-color: var(--border-focus);
     }
 
     /* Hero Section */
     .hero {
-      padding: 54px 20px 88px;
+      padding: 50px 20px 84px;
       text-align: center;
-      position: relative;
     }
 
     .hero-badge {
@@ -188,7 +183,7 @@
     /* Search Card */
     .search-wrapper {
       max-width: 1060px;
-      margin: -54px auto 40px;
+      margin: -52px auto 40px;
       padding: 0 16px;
       width: 100%;
     }
@@ -219,10 +214,6 @@
       font-size: 0.95rem;
       cursor: pointer;
       transition: all 0.2s;
-    }
-
-    .tab-btn:hover {
-      color: var(--text-main);
     }
 
     .tab-btn.active {
@@ -270,7 +261,7 @@
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
     }
 
-    /* نافذة خيارات نوع الرحلة البارزة بجوار التاريخ */
+    /* نافذة خيارات نوع الرحلة */
     .trip-type-box {
       background: rgba(56, 189, 248, 0.06);
       border: 1.5px solid rgba(56, 189, 248, 0.35);
@@ -310,6 +301,94 @@
       text-align: center;
       font-weight: 700;
       border-color: var(--accent);
+    }
+
+    /* شريط الأسعار اليومي التفاعلي المطابق للتصميم المطلوب */
+    .date-prices-wrapper {
+      margin-top: 18px;
+    }
+
+    .date-prices-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .date-strip {
+      background: #141821;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 20px;
+      padding: 6px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .date-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .date-pill {
+      flex: 1 0 112px;
+      padding: 11px 14px;
+      border-radius: 15px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .date-pill:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      inset-inline-end: -3px;
+      top: 22%;
+      height: 56%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .date-pill.active::after {
+      display: none;
+    }
+
+    .date-pill:hover:not(.active) {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .date-pill .day-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #a1a1aa;
+      direction: ltr;
+    }
+
+    .date-pill .day-price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--price-green);
+      direction: ltr;
+    }
+
+    .date-pill.active {
+      background: var(--active-blue);
+      box-shadow: 0 6px 20px rgba(29, 140, 248, 0.4);
+    }
+
+    .date-pill.active .day-label,
+    .date-pill.active .day-price {
+      color: #ffffff;
     }
 
     .submit-btn {
@@ -526,6 +605,15 @@
           </div>
         </div>
 
+        <!-- شريط الأسعار حسب الأيام المجاورة -->
+        <div class="date-prices-wrapper">
+          <div class="date-prices-header">
+            <span data-i18n="flexDatesTitle">اختر اليوم الأوفر لرحلتك (أسعار تقديرية):</span>
+            <span id="routeBadge">IST → DXB</span>
+          </div>
+          <div class="date-strip" id="datePriceStrip"></div>
+        </div>
+
         <button type="submit" class="submit-btn" data-i18n="searchFlightsBtn">بحث عن أرخص الرحلات</button>
       </form>
 
@@ -591,6 +679,7 @@
         returnLabel: "تاريخ الإياب",
         passengersLabel: "المسافرون",
         moreThan5: "أكثر من 5 (يدوي)",
+        flexDatesTitle: "اختر اليوم الأوفر لرحلتك (أسعار تقديرية):",
         searchFlightsBtn: "بحث عن أرخص الرحلات",
         cityLabel: "الوجهة أو المدينة",
         checkinLabel: "تاريخ الوصول",
@@ -617,6 +706,7 @@
         returnLabel: "Return",
         passengersLabel: "Passengers",
         moreThan5: "More than 5 (Manual)",
+        flexDatesTitle: "Select the best day for your trip (estimated fares):",
         searchFlightsBtn: "Search Best Flights",
         cityLabel: "Destination or City",
         checkinLabel: "Check-in",
@@ -643,6 +733,7 @@
         returnLabel: "Dönüş Tarihi",
         passengersLabel: "Yolcular",
         moreThan5: "5'ten fazla (Manuel)",
+        flexDatesTitle: "Yolculuğunuz için en uygun günü seçin (tahmini fiyatlar):",
         searchFlightsBtn: "En Ucuz Uçuşları Ara",
         cityLabel: "Şehir veya Bölge",
         checkinLabel: "Giriş Tarihi",
@@ -671,7 +762,6 @@
       { city: { ar: "لندن", en: "London", tr: "Londra" }, code: "LON", baseUsd: 165 }
     ];
 
-    // ضبط التواريخ الافتراضية
     const today = new Date();
     const departDefault = new Date(today);
     departDefault.setDate(today.getDate() + 7);
@@ -681,17 +771,86 @@
     const departStr = departDefault.toISOString().split("T")[0];
     const returnStr = returnDefault.toISOString().split("T")[0];
 
-    document.getElementById("flightDate").value = departStr;
-    document.getElementById("flightReturnDate").value = returnStr;
+    const flightDateInput = document.getElementById("flightDate");
+    const flightReturnDateInput = document.getElementById("flightReturnDate");
+
+    flightDateInput.value = departStr;
+    flightReturnDateInput.value = returnStr;
     document.getElementById("hotelCheckin").value = departStr;
     document.getElementById("hotelCheckout").value = returnStr;
 
-    // التحكم في نوع الرحلة (ذهاب وإياب / ذهاب فقط)
     let isRoundTrip = true;
+    let currentLang = "ar";
+    let currentCurrency = "USD";
+
+    // توليد شريط الأسعار اليومي التفاعلي حول التاريخ المختار
+    function getBaseRoutePrice(fromCode, toCode) {
+      const found = destinations.find(d => d.code === toCode);
+      if (found) return found.baseUsd;
+      const hash = (fromCode + toCode).split("").reduce((acc, c) => acc + c.charCodeAt(0), 0);
+      return 95 + (hash % 85);
+    }
+
+    function renderDatePriceStrip() {
+      const strip = document.getElementById("datePriceStrip");
+      const from = document.getElementById("flightFrom").value.trim().toUpperCase().slice(0, 3) || "IST";
+      const to = document.getElementById("flightTo").value.trim().toUpperCase().slice(0, 3) || "DXB";
+      document.getElementById("routeBadge").textContent = `${from} → ${to}`;
+
+      const selectedVal = flightDateInput.value || departStr;
+      const centerDate = new Date(selectedVal + "T12:00:00");
+      const baseUsd = getBaseRoutePrice(from, to) * (isRoundTrip ? 1.45 : 1);
+      const cur = rates[currentCurrency];
+
+      // معاملات تغير السعر حسب أيام الأسبوع لتبدو واقعية
+      const dayModifiers = [0.92, 0.88, 1.0, 1.14, 0.84, 1.05, 0.96];
+      const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+      strip.innerHTML = "";
+
+      for (let offset = -2; offset <= 4; offset++) {
+        const d = new Date(centerDate);
+        d.setDate(centerDate.getDate() + offset);
+        const isoDate = d.toISOString().split("T")[0];
+
+        const modIndex = (d.getDay() + d.getDate()) % dayModifiers.length;
+        const estUsd = Math.round(baseUsd * dayModifiers[modIndex]);
+        const convertedPrice = Math.round(estUsd * cur.rate);
+
+        const labelText = `${dayNames[d.getDay()]}, ${monthNames[d.getMonth()]} ${d.getDate()}`;
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.className = "date-pill" + (offset === 0 ? " active" : "");
+        pill.innerHTML = `
+          <span class="day-label">${labelText}</span>
+          <span class="day-price">${cur.symbol}${convertedPrice}</span>
+        `;
+
+        pill.addEventListener("click", () => {
+          flightDateInput.value = isoDate;
+          // تحديث تاريخ الإياب تلقائياً إذا أصبح قبل تاريخ الذهاب
+          if (isRoundTrip && flightReturnDateInput.value <= isoDate) {
+            const nextRet = new Date(d);
+            nextRet.setDate(d.getDate() + 5);
+            flightReturnDateInput.value = nextRet.toISOString().split("T")[0];
+          }
+          renderDatePriceStrip();
+        });
+
+        strip.appendChild(pill);
+      }
+    }
+
+    // مستمعات التحديث الفوري للشريط
+    flightDateInput.addEventListener("change", renderDatePriceStrip);
+    document.getElementById("flightFrom").addEventListener("input", renderDatePriceStrip);
+    document.getElementById("flightTo").addEventListener("input", renderDatePriceStrip);
+
+    // نوع الرحلة
     const btnRoundTrip = document.getElementById("btnRoundTrip");
     const btnOneWay = document.getElementById("btnOneWay");
     const returnDateField = document.getElementById("returnDateField");
-    const flightReturnDateInput = document.getElementById("flightReturnDate");
 
     btnRoundTrip.addEventListener("click", () => {
       isRoundTrip = true;
@@ -699,6 +858,7 @@
       btnOneWay.classList.remove("active");
       returnDateField.classList.remove("hidden");
       flightReturnDateInput.required = true;
+      renderDatePriceStrip();
     });
 
     btnOneWay.addEventListener("click", () => {
@@ -707,9 +867,10 @@
       btnRoundTrip.classList.remove("active");
       returnDateField.classList.add("hidden");
       flightReturnDateInput.required = false;
+      renderDatePriceStrip();
     });
 
-    // التحكم في عدد المسافرين (1-5 أو إدخال يدوي لأكثر من 5)
+    // عدد المسافرين (1-5 أو إدخال يدوي)
     const passengersSelect = document.getElementById("flightPassengersSelect");
     const passengersCustom = document.getElementById("flightPassengersCustom");
 
@@ -724,7 +885,7 @@
       }
     });
 
-    // التبديل بين الطيران والفنادق
+    // التبويبات
     const tabFlights = document.getElementById("tabFlights");
     const tabHotels = document.getElementById("tabHotels");
     const flightsForm = document.getElementById("flightsForm");
@@ -743,9 +904,6 @@
       hotelsForm.classList.remove("hidden");
       flightsForm.classList.add("hidden");
     });
-
-    let currentLang = "ar";
-    let currentCurrency = "USD";
 
     function renderDestinations() {
       const grid = document.getElementById("destinationsGrid");
@@ -790,6 +948,7 @@
     document.getElementById("currencySelect").addEventListener("change", (e) => {
       currentCurrency = e.target.value;
       renderDestinations();
+      renderDatePriceStrip();
     });
 
     function formatDDMM(dateStr) {
@@ -797,12 +956,11 @@
       return parts.length === 3 ? `${parts[2]}${parts[1]}` : "1501";
     }
 
-    // إرسال نموذج البحث عن الرحلات إلى Aviasales
     flightsForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const from = document.getElementById("flightFrom").value.trim().toUpperCase().slice(0, 3) || "IST";
       const to = document.getElementById("flightTo").value.trim().toUpperCase().slice(0, 3) || "DXB";
-      const departDDMM = formatDDMM(document.getElementById("flightDate").value);
+      const departDDMM = formatDDMM(flightDateInput.value);
 
       let passengers = passengersSelect.value;
       if (passengers === "custom") {
@@ -820,7 +978,6 @@
       window.location.href = url;
     });
 
-    // إرسال نموذج البحث عن الفنادق
     hotelsForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const city = encodeURIComponent(document.getElementById("hotelCity").value.trim());
@@ -833,6 +990,7 @@
     });
 
     renderDestinations();
+    renderDatePriceStrip();
   </script>
 </body>
 </html>
