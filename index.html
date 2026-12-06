@@ -129,7 +129,6 @@ button,input,select{font:inherit;font-size:.82rem}
 
 .search-card{position:relative;z-index:5;max-width:1140px;margin:-54px auto 0;padding:16px;background:var(--bg-surface);border:1px solid var(--border);border-radius:18px;box-shadow:var(--shadow)}
 
-/* شريط التبويبات: الطيران + مستطيل Klook بجانبه + الفنادق */
 .search-top-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px}
 .tabs-row{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;flex:1;min-width:260px}
 .flight-klook-pair{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg-input);border:1px solid var(--border);padding:4px;border-radius:10px}
@@ -150,7 +149,6 @@ button,input,select{font:inherit;font-size:.82rem}
 .geo-btn{background:var(--bg-elevated);color:var(--emerald);border:1px solid color-mix(in srgb,var(--emerald) 35%,transparent);border-radius:7px;padding:3px 8px;font-size:.66rem;font-weight:800;cursor:pointer}
 .geo-btn:hover{background:var(--emerald-soft)}
 
-/* مستطيلان مدمجان فقط للبحث */
 .route-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;margin-bottom:10px}
 .field{background:var(--bg-input);border:1px solid var(--border);border-radius:11px;padding:7px 10px;min-width:0;position:relative;transition:.2s}
 .field:focus-within{border-color:var(--emerald);box-shadow:0 0 0 2px var(--emerald-soft)}
@@ -230,7 +228,6 @@ html[dir="ltr"] .destination{text-align:left}
 footer{background:#050f1d;border-top:1px solid #1c344a;color:#8fa5b8;text-align:center;padding:15px 12px;font-size:.7rem}
 footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
 
-/* أيقونة واتساب متحركة */
 @keyframes waFloat{
   0%,100%{transform:translateY(0) scale(1)}
   50%{transform:translateY(-5px) scale(1.04)}
@@ -258,7 +255,6 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
 }
 .whatsapp-float svg{width:24px;height:24px;fill:currentColor}
 
-/* مربع إحصائيات الزوار الخاص بالمالك فقط */
 .owner-stats-box{
   position:fixed;
   bottom:18px;
@@ -410,7 +406,6 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
   </div>
  </div>
 
- <!-- 1. الطيران (مستطيلان مدمجان: المغادرة من / الوجهة إلى) -->
  <form id="form_flight" autocomplete="off" onsubmit="searchFlights(event)">
   <div class="trip-types">
    <div class="trip-types-left">
@@ -493,7 +488,6 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
   </div>
  </form>
 
- <!-- 2. الفنادق -->
  <form id="form_hotel" class="panel-hidden" autocomplete="off" onsubmit="searchHotels(event)">
   <div class="field" style="margin-bottom:10px">
    <label for="hotelCity" id="i18n_hotel_city_lbl">المدينة أو الوجهة</label>
@@ -516,14 +510,12 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
 
 <footer>© 2026 <b>VAYORA</b> · <span id="i18n_footer">ڤايورا اختر رحلتك بذكاء</span></footer>
 
-<!-- أيقونة واتساب متحركة -->
 <a href="https://wa.me/9y6t?s=t" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="WhatsApp" title="WhatsApp">
  <svg viewBox="0 0 32 32" aria-hidden="true">
   <path d="M16 3C8.82 3 3 8.82 3 16c0 2.3.6 4.54 1.74 6.52L3 29l6.67-1.72A12.92 12.92 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.58 18.47c-.32.9-1.85 1.72-2.58 1.83-.67.1-1.52.14-2.46-.16-.57-.18-1.3-.42-2.24-.82-3.94-1.7-6.51-5.68-6.71-5.95-.2-.26-1.6-2.13-1.6-4.06 0-1.93 1.01-2.88 1.37-3.27.36-.39.78-.49 1.04-.49.26 0 .52 0 .75.01.24.01.56-.09.88.67.32.78 1.1 2.68 1.2 2.88.1.2.16.43.03.69-.13.26-.2.43-.39.66-.2.23-.41.52-.59.7-.2.2-.4.41-.17.81.23.39 1.02 1.68 2.19 2.72 1.5 1.34 2.77 1.76 3.16 1.96.39.2.62.16.85-.1.23-.26.98-1.14 1.24-1.53.26-.39.52-.33.88-.2.36.13 2.28 1.08 2.67 1.27.39.2.65.29.75.46.1.16.1.95-.22 1.85z"/>
  </svg>
 </a>
 
-<!-- مربع إحصائيات الزوار (يظهر للمالك فقط) -->
 <aside class="owner-stats-box panel-hidden" id="ownerStatsBox" aria-live="polite">
  <div class="owner-stats-head">
   <span>إحصائيات الزوار (خاص بك)</span>
@@ -539,21 +531,18 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
 <script>
 const AFFILIATE_MARKER = "611981";
 const KLOOK_AFFILIATE_URL = "https://klook.tpk.ro/rcsF8Ubp";
+const GLOBAL_AIRPORTS_JSON_URL = "https://raw.githubusercontent.com/mwgg/Airports/master/airports.json";
+const GLOBAL_CACHE_KEY = "vayora_global_airports_v1";
+const GLOBAL_CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
 
 const I18N = {
   ar:{
-    dir:"rtl",
-    logoSub:"ڤايورا اختر رحلتك بذكاء",
-    themeSys:"🌓 تلقائي", themeDark:"🌙 داكن", themeLight:"☀️ فاتح",
-    eyebrow:"ڤايورا اختر رحلتك بذكاء",
-    heroH1:"العالم أقرب\nمما تتخيّل",
+    dir:"rtl", logoSub:"ڤايورا اختر رحلتك بذكاء", themeSys:"🌓 تلقائي", themeDark:"🌙 داكن", themeLight:"☀️ فاتح",
+    eyebrow:"ڤايورا اختر رحلتك بذكاء", heroH1:"العالم أقرب\nمما تتخيّل",
     heroP:"طيران، فنادق، وأنشطة وعروض Klook بين دول العالم ومختلف الوجهات في مكان واحد.",
-    heroCta:"ابدأ البحث الآن ↙",
-    heroCap:"ڤايورا اختر رحلتك بذكاء",
-    cardFrom:"من", cardTo:"إلى",
-    cardTagLbl:"شعارنا", cardTagVal:"ڤايورا اختر رحلتك بذكاء",
-    popOpen:"الوجهات الشائعة ▾", popClose:"إخفاء الوجهات ▴",
-    popTitle:"المدن والمطارات الأكثر طلباً:",
+    heroCta:"ابدأ البحث الآن ↙", heroCap:"ڤايورا اختر رحلتك بذكاء",
+    cardFrom:"من", cardTo:"إلى", cardTagLbl:"شعارنا", cardTagVal:"ڤايورا اختر رحلتك بذكاء",
+    popOpen:"الوجهات الشائعة ▾", popClose:"إخفاء الوجهات ▴", popTitle:"المدن والمطارات الأكثر طلباً:",
     targetTo:"إلى: الوجهة ⇄", targetFrom:"من: الانطلاق ⇄",
     chip1B:"اكتشف أكثر", chip1S:"جميع الدول", chip2S:"اختر رحلتك بذكاء",
     tabFlight:"✈ الطيران", klookQuick:"🎟️ عروض Klook", tabHotel:"⌂ الفنادق",
@@ -574,18 +563,14 @@ const I18N = {
       ["1-C","1 مسافر · أعمال"],["2-C","2 مسافرين · أعمال"]
     ],
     fTitle1:"تخمين الأسعار خلال شهر (30 يوماً)", fTitle2:"تخمين الأسعار خلال شهرين (60 يوماً)",
-    h1m:"شهر (30 يوم)", h2m:"شهرين (60 يوم)",
-    lblLow:"أقل سعر متوقع", lblAvg:"متوسط السعر", lblBest:"أفضل يوم للحجز",
+    h1m:"شهر (30 يوم)", h2m:"شهرين (60 يوم)", lblLow:"أقل سعر متوقع", lblAvg:"متوسط السعر", lblBest:"أفضل يوم للحجز",
     searchFlights:"ابحث عن الرحلات",
     upsellTitle:(city)=>`استكشف عروض الإقامة والأنشطة في ${city}`,
     upsellDesc:(ci,co)=>`افتح Klook لتصفح الخيارات والأنشطة المتاحة (${ci} ← ${co}) بضغطة واحدة.`,
-    upsellBtn:(city)=>`تصفح Klook لوجهة ${city} ←`,
-    upsellFill:"تعديل في تبويب الفنادق",
+    upsellBtn:(city)=>`تصفح Klook لوجهة ${city} ←`, upsellFill:"تعديل في تبويب الفنادق",
     hotelCityLbl:"المدينة أو الوجهة", checkinLbl:"تسجيل الدخول", checkoutLbl:"تسجيل الخروج", guestsLbl:"عدد البالغين",
-    guestLabel:(n)=>n===1?"1 بالغ":`${n} بالغين`,
-    searchHotels:"ابحث عن الفنادق والأنشطة (Klook)",
-    popSecH2:"وجهات ومسارات شائعة", popSecP:"اختر مساراً لتعبئة البحث فوراً",
-    selectRoute:"اختيار المسار ←",
+    guestLabel:(n)=>n===1?"1 بالغ":`${n} بالغين`, searchHotels:"ابحث عن الفنادق والأنشطة (Klook)",
+    popSecH2:"وجهات ومسارات شائعة", popSecP:"اختر مساراً لتعبئة البحث فوراً", selectRoute:"اختيار المسار ←",
     footer:"ڤايورا اختر رحلتك بذكاء",
     errEnterCity:"يرجى إدخال الدولة أو المدينة أو رمز المطار.",
     errUnknownCity:"يرجى اختيار مطار/مدينة من القائمة أو رمز مطار من 3 أحرف.",
@@ -594,18 +579,12 @@ const I18N = {
     errCheckoutDate:"تاريخ المغادرة يجب أن يكون بعد تاريخ الوصول."
   },
   en:{
-    dir:"ltr",
-    logoSub:"Vayora · Choose Smartly",
-    themeSys:"🌓 System", themeDark:"🌙 Dark", themeLight:"☀️ Light",
-    eyebrow:"VAYORA · CHOOSE YOUR TRIP SMARTLY",
-    heroH1:"The world is\ncloser than you think",
+    dir:"ltr", logoSub:"Vayora · Choose Smartly", themeSys:"🌓 System", themeDark:"🌙 Dark", themeLight:"☀️ Light",
+    eyebrow:"VAYORA · CHOOSE YOUR TRIP SMARTLY", heroH1:"The world is\ncloser than you think",
     heroP:"Flights, hotels, and Klook activities & deals across world countries in one place.",
-    heroCta:"Start searching ↙",
-    heroCap:"Vayora · Choose your trip smartly",
-    cardFrom:"FROM", cardTo:"TO",
-    cardTagLbl:"OUR TAGLINE", cardTagVal:"Vayora · Choose Smartly",
-    popOpen:"Popular hubs ▾", popClose:"Hide hubs ▴",
-    popTitle:"Most searched cities & airports:",
+    heroCta:"Start searching ↙", heroCap:"Vayora · Choose your trip smartly",
+    cardFrom:"FROM", cardTo:"TO", cardTagLbl:"OUR TAGLINE", cardTagVal:"Vayora · Choose Smartly",
+    popOpen:"Popular hubs ▾", popClose:"Hide hubs ▴", popTitle:"Most searched cities & airports:",
     targetTo:"To: Destination ⇄", targetFrom:"From: Origin ⇄",
     chip1B:"Explore more", chip1S:"All countries", chip2S:"Choose smartly",
     tabFlight:"✈ Flights", klookQuick:"🎟️ Klook Deals", tabHotel:"⌂ Hotels",
@@ -616,28 +595,22 @@ const I18N = {
     geoBtn:"📍 Nearest Airport",
     fromLbl:"From (nearest airport or search any country)",
     toLbl:"To (pick a country to see its airports or search)",
-    airportsOfCountry:(cn)=>`Airports in ${cn}:`,
-    allWorldHeader:"World countries & airports:",
-    stripTitle:"Estimated fares around selected date",
-    departLbl:"Departure", returnLbl:"Return", paxLbl:"Travelers & class",
+    airportsOfCountry:(cn)=>`Airports in ${cn}:`, allWorldHeader:"World countries & airports:",
+    stripTitle:"Estimated fares around selected date", departLbl:"Departure", returnLbl:"Return", paxLbl:"Travelers & class",
     paxOpts:[
       ["1-Y","1 Traveler · Economy"],["2-Y","2 Travelers · Economy"],["3-Y","3 Travelers · Economy"],
       ["4-Y","4 Travelers · Economy"],["5-Y","5 Travelers · Economy"],["custom-Y","5+ (Custom) · Economy"],
       ["1-C","1 Traveler · Business"],["2-C","2 Travelers · Business"]
     ],
     fTitle1:"1-Month Price Forecast (30 days)", fTitle2:"2-Month Price Forecast (60 days)",
-    h1m:"1 Month (30d)", h2m:"2 Months (60d)",
-    lblLow:"Lowest forecast", lblAvg:"Average price", lblBest:"Best day to fly",
+    h1m:"1 Month (30d)", h2m:"2 Months (60d)", lblLow:"Lowest forecast", lblAvg:"Average price", lblBest:"Best day to fly",
     searchFlights:"Search flights",
     upsellTitle:(city)=>`Explore stays & activities in ${city}`,
     upsellDesc:(ci,co)=>`Open Klook for ${ci} → ${co} travel options in one click.`,
-    upsellBtn:(city)=>`Open Klook for ${city} →`,
-    upsellFill:"Edit in Hotels tab",
+    upsellBtn:(city)=>`Open Klook for ${city} →`, upsellFill:"Edit in Hotels tab",
     hotelCityLbl:"City or destination", checkinLbl:"Check-in", checkoutLbl:"Check-out", guestsLbl:"Adults",
-    guestLabel:(n)=>n===1?"1 Adult":`${n} Adults`,
-    searchHotels:"Search stays & activities (Klook)",
-    popSecH2:"Popular routes", popSecP:"Select a route to fill the search",
-    selectRoute:"Select route →",
+    guestLabel:(n)=>n===1?"1 Adult":`${n} Adults`, searchHotels:"Search stays & activities (Klook)",
+    popSecH2:"Popular routes", popSecP:"Select a route to fill the search", selectRoute:"Select route →",
     footer:"Vayora · Choose your trip smartly",
     errEnterCity:"Please enter a country, city, or IATA code.",
     errUnknownCity:"Please choose from suggestions or enter a 3-letter IATA code.",
@@ -646,18 +619,12 @@ const I18N = {
     errCheckoutDate:"Check-out date must be after check-in date."
   },
   tr:{
-    dir:"ltr",
-    logoSub:"Vayora · Akıllı Seçim",
-    themeSys:"🌓 Otomatik", themeDark:"🌙 Koyu", themeLight:"☀️ Açık",
-    eyebrow:"VAYORA · YOLCULUĞUNU AKILLICA SEÇ",
-    heroH1:"Dünya düşündüğünden\ndaha yakın",
+    dir:"ltr", logoSub:"Vayora · Akıllı Seçim", themeSys:"🌓 Otomatik", themeDark:"🌙 Koyu", themeLight:"☀️ Açık",
+    eyebrow:"VAYORA · YOLCULUĞUNU AKILLICA SEÇ", heroH1:"Dünya düşündüğünden\ndaha yakın",
     heroP:"Dünya ülkeleri arasında uçak, otel ve Klook aktivite ve fırsatları tek yerde.",
-    heroCta:"Aramaya başla ↙",
-    heroCap:"Vayora · Akıllıca seç",
-    cardFrom:"NEREDEN", cardTo:"NEREYE",
-    cardTagLbl:"SLOGANIMIZ", cardTagVal:"Vayora · Akıllı Seçim",
-    popOpen:"Popüler yerler ▾", popClose:"Gizle ▴",
-    popTitle:"En çok aranan şehirler ve havalimanları:",
+    heroCta:"Aramaya başla ↙", heroCap:"Vayora · Akıllıca seç",
+    cardFrom:"NEREDEN", cardTo:"NEREYE", cardTagLbl:"SLOGANIMIZ", cardTagVal:"Vayora · Akıllı Seçim",
+    popOpen:"Popüler yerler ▾", popClose:"Gizle ▴", popTitle:"En çok aranan şehirler ve havalimanları:",
     targetTo:"Nereye: Varış ⇄", targetFrom:"Nereden: Kalkış ⇄",
     chip1B:"Daha fazla keşfet", chip1S:"Tüm ülkeler", chip2S:"Akıllıca seç",
     tabFlight:"✈ Uçak", klookQuick:"🎟️ Klook Fırsatları", tabHotel:"⌂ Oteller",
@@ -668,28 +635,22 @@ const I18N = {
     geoBtn:"📍 En Yakın Havalimanı",
     fromLbl:"Nereden (en yakın havalimanı veya ülke ara)",
     toLbl:"Nereye (havalimanları için ülke seçin veya ara)",
-    airportsOfCountry:(cn)=>`${cn} havalimanları:`,
-    allWorldHeader:"Dünya ülkeleri ve havalimanları:",
-    stripTitle:"Seçili tarih çevresindeki tahmini fiyatlar",
-    departLbl:"Gidiş Tarihi", returnLbl:"Dönüş Tarihi", paxLbl:"Yolcular ve sınıf",
+    airportsOfCountry:(cn)=>`${cn} havalimanları:`, allWorldHeader:"Dünya ülkeleri ve havalimanları:",
+    stripTitle:"Seçili tarih çevresindeki tahmini fiyatlar", departLbl:"Gidiş Tarihi", returnLbl:"Dönüş Tarihi", paxLbl:"Yolcular ve sınıf",
     paxOpts:[
       ["1-Y","1 Yolcu · Ekonomi"],["2-Y","2 Yolcu · Ekonomi"],["3-Y","3 Yolcu · Ekonomi"],
       ["4-Y","4 Yolcu · Ekonomi"],["5-Y","5 Yolcu · Ekonomi"],["custom-Y","5+ (Manuel) · Ekonomi"],
       ["1-C","1 Yolcu · Business"],["2-C","2 Yolcu · Business"]
     ],
     fTitle1:"1 Aylık Fiyat Tahmini (30 gün)", fTitle2:"2 Aylık Fiyat Tahmini (60 gün)",
-    h1m:"1 Ay (30g)", h2m:"2 Ay (60g)",
-    lblLow:"En düşük tahmin", lblAvg:"Ortalama fiyat", lblBest:"En uygun gün",
+    h1m:"1 Ay (30g)", h2m:"2 Ay (60g)", lblLow:"En düşük tahmin", lblAvg:"Ortalama fiyat", lblBest:"En uygun gün",
     searchFlights:"Uçuşları ara",
     upsellTitle:(city)=>`${city} için konaklama ve aktivitelere göz atın`,
     upsellDesc:(ci,co)=>`${ci} → ${co} tarihleri için Klook seçeneklerini tek tıkla açın.`,
-    upsellBtn:(city)=>`${city} için Klook'u aç →`,
-    upsellFill:"Oteller sekmesinde düzenle",
+    upsellBtn:(city)=>`${city} için Klook'u aç →`, upsellFill:"Oteller sekmesinde düzenle",
     hotelCityLbl:"Şehir veya bölge", checkinLbl:"Giriş Tarihi", checkoutLbl:"Çıkış Tarihi", guestsLbl:"Yetişkinler",
-    guestLabel:(n)=>`${n} Yetişkin`,
-    searchHotels:"Konaklama ve aktivite ara (Klook)",
-    popSecH2:"Popüler güzergahlar", popSecP:"Aramayı doldurmak için rota seçin",
-    selectRoute:"Rotayı seç →",
+    guestLabel:(n)=>`${n} Yetişkin`, searchHotels:"Konaklama ve aktivite ara (Klook)",
+    popSecH2:"Popüler güzergahlar", popSecP:"Aramayı doldurmak için rota seçin", selectRoute:"Rotayı seç →",
     footer:"Vayora · Akıllıca seç",
     errEnterCity:"Lütfen ülke, şehir veya IATA kodu girin.",
     errUnknownCity:"Lütfen listeden seçin veya 3 harfli IATA kodu girin.",
@@ -728,8 +689,8 @@ const I18N = {
     upsellBtn:(city)=>`Ouvrir Klook (${city}) →`, upsellFill:"Modifier dans Hôtels",
     hotelCityLbl:"Ville ou destination", checkinLbl:"Arrivée", checkoutLbl:"Départ", guestsLbl:"Adultes",
     guestLabel:(n)=>n===1?"1 Adulte":`${n} Adultes`, searchHotels:"Rechercher séjours et activités (Klook)",
-    popSecH2:"Itinéraires populaires", popSecP:"Sélectionnez un trajet pour remplir la recherche",
-    selectRoute:"Choisir →", footer:"Vayora · Choisissez malin",
+    popSecH2:"Itinéraires populaires", popSecP:"Sélectionnez un trajet pour remplir la recherche", selectRoute:"Choisir →",
+    footer:"Vayora · Choisissez malin",
     errEnterCity:"Veuillez saisir un pays, une ville ou un code IATA.",
     errUnknownCity:"Veuillez choisir une suggestion ou un code IATA.",
     errSameCity:"Veuillez sélectionner deux aéroports différents.",
@@ -767,8 +728,8 @@ const I18N = {
     upsellBtn:(city)=>`Открыть Klook (${city}) →`, upsellFill:"Изменить во вкладке Отели",
     hotelCityLbl:"Город или направление", checkinLbl:"Заезд", checkoutLbl:"Выезд", guestsLbl:"Взрослые",
     guestLabel:(n)=>`${n} взр.`, searchHotels:"Найти отели и активности (Klook)",
-    popSecH2:"Популярные маршруты", popSecP:"Выберите маршрут для заполнения поиска",
-    selectRoute:"Выбрать →", footer:"Vayora · Выбирайте с умом",
+    popSecH2:"Популярные маршруты", popSecP:"Выберите маршрут для заполнения поиска", selectRoute:"Выбрать →",
+    footer:"Vayora · Выбирайте с умом",
     errEnterCity:"Введите страну, город или код IATA.",
     errUnknownCity:"Выберите вариант из списка или введите код IATA.",
     errSameCity:"Выберите два разных аэропорта.",
@@ -806,8 +767,8 @@ const I18N = {
     upsellBtn:(city)=>`打开 ${city} 的 Klook →`, upsellFill:"在酒店标签页修改",
     hotelCityLbl:"城市或目的地", checkinLbl:"入住日期", checkoutLbl:"退房日期", guestsLbl:"成人人数",
     guestLabel:(n)=>n===1?"1 位成人":`${n} 位成人`, searchHotels:"搜索住宿与活动 (Klook)",
-    popSecH2:"热门路线", popSecP:"点击路线快速填入搜索",
-    selectRoute:"选择路线 →", footer:"Vayora · 智选旅程",
+    popSecH2:"热门路线", popSecP:"点击路线快速填入搜索", selectRoute:"选择路线 →",
+    footer:"Vayora · 智选旅程",
     errEnterCity:"请输入国家、城市或三字机场代码。",
     errUnknownCity:"请从建议中选择或输入3字母机场代码。",
     errSameCity:"请选择两个不同的机场。",
@@ -816,252 +777,106 @@ const I18N = {
   }
 };
 
-/* الدول الأساسية بمطارات متعددة + قائمة عالمية واسعة تغطي أكثر من 140 دولة */
 const WORLD_COUNTRIES = [
   { cc:"TR", ar:"تركيا", en:"Turkey", tr:"Türkiye", fr:"Turquie", ru:"Турция", zh:"土耳其", airports:[
-    {code:"IST", lat:41.2753, lon:28.7519, ar:"مطار إسطنبول", en:"Istanbul Airport", tr:"İstanbul Havalimanı", fr:"Aéroport d'Istanbul", ru:"Аэропорт Стамбул", zh:"伊斯坦布尔机场", cityAr:"إسطنبول", cityEn:"Istanbul", temp:12, icon:"🌥️", w:{ar:"غائم جزئياً",en:"Partly Cloudy",tr:"Parçalı Bulutlu",fr:"Partiellement nuageux",ru:"Переменная облачность",zh:"局部多云"}, base:115},
-    {code:"SAW", lat:40.8986, lon:29.3092, ar:"مطار صبيحة كوكجن", en:"Sabiha Gökçen", tr:"Sabiha Gökçen", fr:"Sabiha Gökçen", ru:"Сабиха Гёкчен", zh:"萨比哈机场", cityAr:"إسطنبول", cityEn:"Istanbul", temp:12, icon:"🌥️", w:{ar:"غائم جزئياً",en:"Partly Cloudy",tr:"Parçalı Bulutlu",fr:"Partiellement nuageux",ru:"Переменная облачность",zh:"局部多云"}, base:105},
-    {code:"ESB", lat:40.1281, lon:32.9951, ar:"مطار إيسنبوغا (أنقرة)", en:"Ankara Esenboğa", tr:"Ankara Esenboğa", fr:"Ankara Esenboğa", ru:"Эсенбога Анкара", zh:"安卡拉机场", cityAr:"أنقرة", cityEn:"Ankara", temp:7, icon:"⛅", w:{ar:"بارد صحو",en:"Cool & Clear",tr:"Serin ve Açık",fr:"Frais et clair",ru:"Прохладно и ясно",zh:"凉爽晴朗"}, base:85},
-    {code:"AYT", lat:36.8987, lon:30.8005, ar:"مطار أنطاليا", en:"Antalya Airport", tr:"Antalya Havalimanı", fr:"Aéroport d'Antalya", ru:"Аэропорт Анталья", zh:"安塔利亚机场", cityAr:"أنطاليا", cityEn:"Antalya", temp:17, icon:"☀️", w:{ar:"مشمس",en:"Sunny",tr:"Güneşli",fr:"Ensoleillé",ru:"Солнечно",zh:"晴朗"}, base:92},
-    {code:"ADB", lat:38.2924, lon:27.1570, ar:"مطار عدنان مندريس (إزمير)", en:"Izmir Adnan Menderes", tr:"İzmir Adnan Menderes", fr:"Aéroport d'Izmir", ru:"Аэропорт Измир", zh:"伊兹密尔机场", cityAr:"إزمير", cityEn:"Izmir", temp:15, icon:"🌤️", w:{ar:"معتدل",en:"Mild",tr:"Ilık",fr:"Doux",ru:"Мягко",zh:"温和"}, base:88},
-    {code:"TZX", lat:40.9951, lon:39.7897, ar:"مطار طرابزون", en:"Trabzon Airport", tr:"Trabzon Havalimanı", fr:"Aéroport de Trabzon", ru:"Аэропорт Трабзон", zh:"特拉布宗机场", cityAr:"طرابزون", cityEn:"Trabzon", temp:11, icon:"🌧️", w:{ar:"غائم",en:"Cloudy",tr:"Bulutlu",fr:"Nuageux",ru:"Облачно",zh:"多云"}, base:95}
+    {code:"IST", lat:41.2753, lon:28.7519, ar:"مطار إسطنبول", en:"Istanbul Airport", tr:"İstanbul Havalimanı", fr:"Aéroport d'Istanbul", ru:"Аэропорт Стамбул", zh:"伊斯坦布尔机场", cityAr:"إسطنبول", cityEn:"Istanbul", temp:12, icon:"🌥️", w:{ar:"غائم جزئياً",en:"Partly Cloudy"}, base:115},
+    {code:"SAW", lat:40.8986, lon:29.3092, ar:"مطار صبيحة كوكجن", en:"Sabiha Gökçen", tr:"Sabiha Gökçen", fr:"Sabiha Gökçen", ru:"Сабиха Гёкчен", zh:"萨比哈机场", cityAr:"إسطنبول", cityEn:"Istanbul", temp:12, icon:"🌥️", w:{ar:"غائم جزئياً",en:"Partly Cloudy"}, base:105},
+    {code:"ESB", lat:40.1281, lon:32.9951, ar:"مطار إيسنبوغا (أنقرة)", en:"Ankara Esenboğa", tr:"Ankara Esenboğa", fr:"Ankara Esenboğa", ru:"Эсенбога Анкара", zh:"安卡拉机场", cityAr:"أنقرة", cityEn:"Ankara", temp:7, icon:"⛅", w:{ar:"بارد صحو",en:"Cool & Clear"}, base:85},
+    {code:"AYT", lat:36.8987, lon:30.8005, ar:"مطار أنطاليا", en:"Antalya Airport", tr:"Antalya Havalimanı", fr:"Aéroport d'Antalya", ru:"Аэропорт Анталья", zh:"安塔利亚机场", cityAr:"أنطاليا", cityEn:"Antalya", temp:17, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:92},
+    {code:"ADB", lat:38.2924, lon:27.1570, ar:"مطار عدنان مندريس (إزمير)", en:"Izmir Adnan Menderes", tr:"İzmir Adnan Menderes", fr:"Aéroport d'Izmir", ru:"Аэропорт Измир", zh:"伊兹密尔机场", cityAr:"إزمير", cityEn:"Izmir", temp:15, icon:"🌤️", w:{ar:"معتدل",en:"Mild"}, base:88},
+    {code:"TZX", lat:40.9951, lon:39.7897, ar:"مطار طرابزون", en:"Trabzon Airport", tr:"Trabzon Havalimanı", fr:"Aéroport de Trabzon", ru:"Аэропорт Трабзон", zh:"特拉布宗机场", cityAr:"طرابزون", cityEn:"Trabzon", temp:11, icon:"🌧️", w:{ar:"غائم",en:"Cloudy"}, base:95}
   ]},
   { cc:"AE", ar:"الإمارات", en:"United Arab Emirates", tr:"Birleşik Arap Emirlikleri", fr:"Émirats arabes unis", ru:"ОАЭ", zh:"阿联酋", airports:[
-    {code:"DXB", lat:25.2532, lon:55.3657, ar:"مطار دبي الدولي", en:"Dubai International", tr:"Dubai Havalimanı", fr:"Aéroport de Dubaï", ru:"Аэропорт Дубай", zh:"迪拜国际机场", cityAr:"دبي", cityEn:"Dubai", temp:27, icon:"☀️", w:{ar:"مشمس دافئ",en:"Sunny & Warm",tr:"Güneşli ve Ilık",fr:"Ensoleillé",ru:"Солнечно",zh:"晴朗温暖"}, base:145},
-    {code:"AUH", lat:24.4330, lon:54.6511, ar:"مطار أبوظبي الدولي", en:"Abu Dhabi International", tr:"Abu Dabi Havalimanı", fr:"Aéroport d'Abou Dabi", ru:"Аэропорт Абу-Даби", zh:"阿布扎比机场", cityAr:"أبوظبي", cityEn:"Abu Dhabi", temp:26, icon:"☀️", w:{ar:"مشمس",en:"Sunny",tr:"Güneşli",fr:"Ensoleillé",ru:"Солнечно",zh:"晴朗"}, base:140},
-    {code:"SHJ", lat:25.3286, lon:55.5172, ar:"مطار الشارقة الدولي", en:"Sharjah International", tr:"Şarjah Havalimanı", fr:"Aéroport de Charjah", ru:"Аэропорт Шарджа", zh:"沙迦机场", cityAr:"الشارقة", cityEn:"Sharjah", temp:27, icon:"☀️", w:{ar:"مشمس",en:"Sunny",tr:"Güneşli",fr:"Ensoleillé",ru:"Солнечно",zh:"晴朗"}, base:125}
+    {code:"DXB", lat:25.2532, lon:55.3657, ar:"مطار دبي الدولي", en:"Dubai International", tr:"Dubai Havalimanı", fr:"Aéroport de Dubaï", ru:"Аэропорт Дубай", zh:"迪拜国际机场", cityAr:"دبي", cityEn:"Dubai", temp:27, icon:"☀️", w:{ar:"مشمس دافئ",en:"Sunny & Warm"}, base:145},
+    {code:"AUH", lat:24.4330, lon:54.6511, ar:"مطار أبوظبي الدولي", en:"Abu Dhabi International", tr:"Abu Dabi Havalimanı", fr:"Aéroport d'Abou Dabi", ru:"Аэропорт Абу-Даби", zh:"阿布扎比机场", cityAr:"أبوظبي", cityEn:"Abu Dhabi", temp:26, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:140},
+    {code:"SHJ", lat:25.3286, lon:55.5172, ar:"مطار الشارقة الدولي", en:"Sharjah International", tr:"Şarjah Havalimanı", fr:"Aéroport de Charjah", ru:"Аэропорт Шарджа", zh:"沙迦机场", cityAr:"الشارقة", cityEn:"Sharjah", temp:27, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:125}
   ]},
   { cc:"SA", ar:"السعودية", en:"Saudi Arabia", tr:"Suudi Arabistan", fr:"Arabie saoudite", ru:"Саудовская Аравия", zh:"沙特阿拉伯", airports:[
-    {code:"RUH", lat:24.9576, lon:46.6988, ar:"مطار الملك خالد (الرياض)", en:"Riyadh King Khalid", tr:"Riyad Kral Halid", fr:"Aéroport de Riyad", ru:"Аэропорт Эр-Рияд", zh:"利雅得机场", cityAr:"الرياض", cityEn:"Riyadh", temp:22, icon:"☀️", w:{ar:"صحو",en:"Clear",tr:"Açık",fr:"Clair",ru:"Ясно",zh:"晴朗"}, base:135},
-    {code:"JED", lat:21.6796, lon:39.1565, ar:"مطار الملك عبدالعزيز (جدة)", en:"Jeddah King Abdulaziz", tr:"Cidde Kral Abdülaziz", fr:"Aéroport de Djeddah", ru:"Аэропорт Джидда", zh:"吉达机场", cityAr:"جدة", cityEn:"Jeddah", temp:28, icon:"☀️", w:{ar:"مشمس",en:"Sunny",tr:"Güneşli",fr:"Ensoleillé",ru:"Солнечно",zh:"晴朗"}, base:130},
-    {code:"MED", lat:24.5534, lon:39.7051, ar:"مطار المدينة المنورة", en:"Madinah Airport", tr:"Medine Havalimanı", fr:"Aéroport de Médine", ru:"Аэропорт Медина", zh:"麦地那机场", cityAr:"المدينة", cityEn:"Madinah", temp:24, icon:"🌤️", w:{ar:"معتدل",en:"Mild",tr:"Ilık",fr:"Doux",ru:"Мягко",zh:"温和"}, base:132},
-    {code:"DMM", lat:26.4712, lon:49.7979, ar:"مطار الملك فهد (الدمام)", en:"Dammam King Fahd", tr:"Dammam Kral Fahd", fr:"Aéroport de Dammam", ru:"Аэропорт Даммам", zh:"达曼机场", cityAr:"الدمام", cityEn:"Dammam", temp:21, icon:"☀️", w:{ar:"مشمس",en:"Sunny",tr:"Güneşli",fr:"Ensoleillé",ru:"Солнечно",zh:"晴朗"}, base:138}
+    {code:"RUH", lat:24.9576, lon:46.6988, ar:"مطار الملك خالد (الرياض)", en:"Riyadh King Khalid", tr:"Riyad Kral Halid", fr:"Aéroport de Riyad", ru:"Аэропорт Эр-Рияд", zh:"利雅得机场", cityAr:"الرياض", cityEn:"Riyadh", temp:22, icon:"☀️", w:{ar:"صحو",en:"Clear"}, base:135},
+    {code:"JED", lat:21.6796, lon:39.1565, ar:"مطار الملك عبدالعزيز (جدة)", en:"Jeddah King Abdulaziz", tr:"Cidde Kral Abdülaziz", fr:"Aéroport de Djeddah", ru:"Аэропорт Джидда", zh:"吉达机场", cityAr:"جدة", cityEn:"Jeddah", temp:28, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:130},
+    {code:"MED", lat:24.5534, lon:39.7051, ar:"مطار المدينة المنورة", en:"Madinah Airport", tr:"Medine Havalimanı", fr:"Aéroport de Médine", ru:"Аэропорт Медина", zh:"麦地那机场", cityAr:"المدينة", cityEn:"Madinah", temp:24, icon:"🌤️", w:{ar:"معتدل",en:"Mild"}, base:132},
+    {code:"DMM", lat:26.4712, lon:49.7979, ar:"مطار الملك فهد (الدمام)", en:"Dammam King Fahd", tr:"Dammam Kral Fahd", fr:"Aéroport de Dammam", ru:"Аэропорт Даммам", zh:"达曼机场", cityAr:"الدمام", cityEn:"Dammam", temp:21, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:138}
+  ]},
+  { cc:"PK", ar:"باكستان", en:"Pakistan", tr:"Pakistan", fr:"Pakistan", ru:"Пакистан", zh:"巴基斯坦", airports:[
+    {code:"LHE", lat:31.5216, lon:74.4036, ar:"مطار علامة إقبال الدولي (لاهور)", en:"Lahore Allama Iqbal International", tr:"Lahor Havalimanı", fr:"Aéroport de Lahore", ru:"Аэропорт Лахор", zh:"拉合尔机场", cityAr:"لاهور", cityEn:"Lahore", temp:21, icon:"☀️", w:{ar:"صحو",en:"Clear"}, base:165},
+    {code:"KHI", lat:24.9065, lon:67.1609, ar:"مطار جناح الدولي (كراتشي)", en:"Karachi Jinnah International", tr:"Karaçi Havalimanı", fr:"Aéroport de Karachi", ru:"Аэропорт Карачи", zh:"卡拉奇机场", cityAr:"كراتشي", cityEn:"Karachi", temp:26, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:165},
+    {code:"ISB", lat:33.5607, lon:72.8526, ar:"مطار إسلام آباد الدولي", en:"Islamabad International", tr:"İslamabad Havalimanı", fr:"Aéroport d'Islamabad", ru:"Аэропорт Исламабад", zh:"伊斯兰堡机场", cityAr:"إسلام آباد", cityEn:"Islamabad", temp:18, icon:"🌤️", w:{ar:"معتدل",en:"Mild"}, base:160}
   ]},
   { cc:"EG", ar:"مصر", en:"Egypt", tr:"Mısır", fr:"Égypte", ru:"Египет", zh:"埃及", airports:[
-    {code:"CAI", lat:30.1219, lon:31.4056, ar:"مطار القاهرة الدولي", en:"Cairo International", tr:"Kahire Havalimanı", fr:"Aéroport du Caire", ru:"Аэропорт Каир", zh:"开罗机场", cityAr:"القاهرة", cityEn:"Cairo", temp:21, icon:"☀️", w:{ar:"مشمس",en:"Sunny",tr:"Güneşli",fr:"Ensoleillé",ru:"Солнечно",zh:"晴朗"}, base:125},
-    {code:"HRG", lat:27.1783, lon:33.7994, ar:"مطار الغردقة الدولي", en:"Hurghada International", tr:"Hurgada Havalimanı", fr:"Aéroport d'Hourghada", ru:"Аэропорт Хургада", zh:"赫尔格达机场", cityAr:"الغردقة", cityEn:"Hurghada", temp:24, icon:"☀️", w:{ar:"مشمس",en:"Sunny",tr:"Güneşli",fr:"Ensoleillé",ru:"Солнечно",zh:"晴朗"}, base:135},
-    {code:"SSH", lat:27.9773, lon:34.3950, ar:"مطار شرم الشيخ الدولي", en:"Sharm El Sheikh", tr:"Şarm El Şeyh", fr:"Charm el-Cheikh", ru:"Шарм-эль-Шейх", zh:"沙姆沙伊赫机场", cityAr:"شرم الشيخ", cityEn:"Sharm El Sheikh", temp:25, icon:"☀️", w:{ar:"مشمس",en:"Sunny",tr:"Güneşli",fr:"Ensoleillé",ru:"Солнечно",zh:"晴朗"}, base:140}
+    {code:"CAI", lat:30.1219, lon:31.4056, ar:"مطار القاهرة الدولي", en:"Cairo International", tr:"Kahire Havalimanı", fr:"Aéroport du Caire", ru:"Аэропорт Каир", zh:"开罗机场", cityAr:"القاهرة", cityEn:"Cairo", temp:21, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:125},
+    {code:"HRG", lat:27.1783, lon:33.7994, ar:"مطار الغردقة الدولي", en:"Hurghada International", tr:"Hurgada Havalimanı", fr:"Aéroport d'Hourghada", ru:"Аэропорт Хургада", zh:"赫尔格达机场", cityAr:"الغردقة", cityEn:"Hurghada", temp:24, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:135},
+    {code:"SSH", lat:27.9773, lon:34.3950, ar:"مطار شرم الشيخ الدولي", en:"Sharm El Sheikh", tr:"Şarm El Şeyh", fr:"Charm el-Cheikh", ru:"Шарм-эль-Шейх", zh:"沙姆沙伊赫机场", cityAr:"شرم الشيخ", cityEn:"Sharm El Sheikh", temp:25, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:140}
   ]},
   { cc:"GB", ar:"المملكة المتحدة", en:"United Kingdom", tr:"Birleşik Krallık", fr:"Royaume-Uni", ru:"Великобритания", zh:"英国", airports:[
-    {code:"LHR", lat:51.4700, lon:-0.4543, ar:"مطار هيثرو (لندن)", en:"London Heathrow", tr:"Londra Heathrow", fr:"Londres Heathrow", ru:"Лондон Хитроу", zh:"伦敦希思罗机场", cityAr:"لندن", cityEn:"London", temp:9, icon:"🌥️", w:{ar:"غائم",en:"Cloudy",tr:"Bulutlu",fr:"Nuageux",ru:"Облачно",zh:"多云"}, base:160},
-    {code:"MAN", lat:53.3537, lon:-2.2750, ar:"مطار مانشستر", en:"Manchester Airport", tr:"Manchester Havalimanı", fr:"Aéroport de Manchester", ru:"Аэропорт Манчестер", zh:"曼彻斯特机场", cityAr:"مانشستر", cityEn:"Manchester", temp:8, icon:"🌧️", w:{ar:"ممطر",en:"Rainy",tr:"Yağmurlu",fr:"Pluvieux",ru:"Дождливо",zh:"有雨"}, base:150},
-    {code:"EDI", lat:55.9508, lon:-3.3615, ar:"مطار إدنبرة", en:"Edinburgh Airport", tr:"Edinburgh Havalimanı", fr:"Aéroport d'Édimbourg", ru:"Аэропорт Эдинбург", zh:"爱丁堡机场", cityAr:"إدنبرة", cityEn:"Edinburgh", temp:7, icon:"⛅", w:{ar:"بارد",en:"Cold",tr:"Soğuk",fr:"Froid",ru:"Холодно",zh:"寒冷"}, base:158}
+    {code:"LHR", lat:51.4700, lon:-0.4543, ar:"مطار هيثرو (لندن)", en:"London Heathrow", tr:"Londra Heathrow", fr:"Londres Heathrow", ru:"Лондон Хитроу", zh:"伦敦希思罗机场", cityAr:"لندن", cityEn:"London", temp:9, icon:"🌥️", w:{ar:"غائم",en:"Cloudy"}, base:160},
+    {code:"MAN", lat:53.3537, lon:-2.2750, ar:"مطار مانشستر", en:"Manchester Airport", tr:"Manchester Havalimanı", fr:"Aéroport de Manchester", ru:"Аэропорт Манчестер", zh:"曼彻斯特机场", cityAr:"مانشستر", cityEn:"Manchester", temp:8, icon:"🌧️", w:{ar:"ممطر",en:"Rainy"}, base:150}
   ]},
   { cc:"FR", ar:"فرنسا", en:"France", tr:"Fransa", fr:"France", ru:"Франция", zh:"法国", airports:[
-    {code:"CDG", lat:49.0097, lon:2.5479, ar:"مطار شارل ديغول (باريس)", en:"Paris Charles de Gaulle", tr:"Paris Charles de Gaulle", fr:"Paris Charles-de-Gaulle", ru:"Париж Шарль-де-Голль", zh:"巴黎戴高乐机场", cityAr:"باريس", cityEn:"Paris", temp:10, icon:"⛅", w:{ar:"غائم جزئياً",en:"Partly Cloudy",tr:"Parçalı Bulutlu",fr:"Partiellement nuageux",ru:"Переменная облачность",zh:"局部多云"}, base:152},
-    {code:"NCE", lat:43.6584, lon:7.2159, ar:"مطار نيس كوت دازور", en:"Nice Côte d'Azur", tr:"Nice Havalimanı", fr:"Aéroport de Nice", ru:"Аэропорт Ницца", zh:"尼斯机场", cityAr:"نيس", cityEn:"Nice", temp:13, icon:"☀️", w:{ar:"صحو",en:"Clear",tr:"Açık",fr:"Clair",ru:"Ясно",zh:"晴朗"}, base:145},
-    {code:"LYS", lat:45.7256, lon:5.0811, ar:"مطار ليون سانت إكزوبيري", en:"Lyon Saint-Exupéry", tr:"Lyon Havalimanı", fr:"Aéroport de Lyon", ru:"Аэропорт Лион", zh:"里昂机场", cityAr:"ليون", cityEn:"Lyon", temp:9, icon:"🌥️", w:{ar:"غائم",en:"Cloudy",tr:"Bulutlu",fr:"Nuageux",ru:"Облачно",zh:"多云"}, base:148}
+    {code:"CDG", lat:49.0097, lon:2.5479, ar:"مطار شارل ديغول (باريس)", en:"Paris Charles de Gaulle", tr:"Paris Charles de Gaulle", fr:"Paris Charles-de-Gaulle", ru:"Париж Шарль-де-Голль", zh:"巴黎戴高乐机场", cityAr:"باريس", cityEn:"Paris", temp:10, icon:"⛅", w:{ar:"غائم جزئياً",en:"Partly Cloudy"}, base:152},
+    {code:"NCE", lat:43.6584, lon:7.2159, ar:"مطار نيس كوت دازور", en:"Nice Côte d'Azur", tr:"Nice Havalimanı", fr:"Aéroport de Nice", ru:"Аэропорт Ницца", zh:"尼斯机场", cityAr:"نيس", cityEn:"Nice", temp:13, icon:"☀️", w:{ar:"صحو",en:"Clear"}, base:145}
   ]},
   { cc:"DE", ar:"ألمانيا", en:"Germany", tr:"Almanya", fr:"Allemagne", ru:"Германия", zh:"德国", airports:[
-    {code:"FRA", lat:50.0379, lon:8.5622, ar:"مطار فرانكفورت", en:"Frankfurt Airport", tr:"Frankfurt Havalimanı", fr:"Aéroport de Francfort", ru:"Аэропорт Франкфурт", zh:"法兰克福机场", cityAr:"فرانكفورت", cityEn:"Frankfurt", temp:7, icon:"🌥️", w:{ar:"غائم",en:"Cloudy",tr:"Bulutlu",fr:"Nuageux",ru:"Облачно",zh:"多云"}, base:148},
-    {code:"BER", lat:52.3667, lon:13.5033, ar:"مطار برلين براندنبورغ", en:"Berlin Brandenburg", tr:"Berlin Havalimanı", fr:"Aéroport de Berlin", ru:"Аэропорт Берлин", zh:"柏林机场", cityAr:"برلين", cityEn:"Berlin", temp:5, icon:"⛅", w:{ar:"بارد",en:"Cold",tr:"Soğuk",fr:"Froid",ru:"Холодно",zh:"寒冷"}, base:142},
-    {code:"MUC", lat:48.3537, lon:11.7750, ar:"مطار ميونخ الدولي", en:"Munich Airport", tr:"Münih Havalimanı", fr:"Aéroport de Munich", ru:"Аэропорт Мюнхен", zh:"慕尼黑机场", cityAr:"ميونخ", cityEn:"Munich", temp:6, icon:"⛅", w:{ar:"بارد",en:"Cold",tr:"Soğuk",fr:"Froid",ru:"Холодно",zh:"寒冷"}, base:146}
-  ]},
-  { cc:"ES", ar:"إسبانيا", en:"Spain", tr:"İspanya", fr:"Espagne", ru:"Испания", zh:"西班牙", airports:[
-    {code:"MAD", lat:40.4983, lon:-3.5676, ar:"مطار مدريد باراخاس", en:"Madrid Barajas", tr:"Madrid Barajas", fr:"Madrid Barajas", ru:"Мадрид Барахас", zh:"马德里机场", cityAr:"مدريد", cityEn:"Madrid", temp:11, icon:"☀️", w:{ar:"صحو",en:"Clear",tr:"Açık",fr:"Clair",ru:"Ясно",zh:"晴朗"}, base:155},
-    {code:"BCN", lat:41.2974, lon:2.0833, ar:"مطار برشلونة", en:"Barcelona El Prat", tr:"Barselona El Prat", fr:"Barcelone El Prat", ru:"Барселона Эль-Прат", zh:"巴塞罗那机场", cityAr:"برشلونة", cityEn:"Barcelona", temp:14, icon:"🌤️", w:{ar:"معتدل",en:"Mild",tr:"Ilık",fr:"Doux",ru:"Мягко",zh:"温和"}, base:146}
-  ]},
-  { cc:"IT", ar:"إيطاليا", en:"Italy", tr:"İtalya", fr:"Italie", ru:"Италия", zh:"意大利", airports:[
-    {code:"FCO", lat:41.8003, lon:12.2389, ar:"مطار روما فيوميتشينو", en:"Rome Fiumicino", tr:"Roma Fiumicino", fr:"Rome Fiumicino", ru:"Рим Фьюмичино", zh:"罗马机场", cityAr:"روما", cityEn:"Rome", temp:13, icon:"☀️", w:{ar:"صحو",en:"Clear",tr:"Açık",fr:"Clair",ru:"Ясно",zh:"晴朗"}, base:138},
-    {code:"MXP", lat:45.6306, lon:8.7281, ar:"مطار ميلانو مالبينسا", en:"Milan Malpensa", tr:"Milano Malpensa", fr:"Milan Malpensa", ru:"Милан Мальпенса", zh:"米兰机场", cityAr:"ميلانو", cityEn:"Milan", temp:9, icon:"🌥️", w:{ar:"غائم",en:"Cloudy",tr:"Bulutlu",fr:"Nuageux",ru:"Облачно",zh:"多云"}, base:132}
+    {code:"FRA", lat:50.0379, lon:8.5622, ar:"مطار فرانكفورت", en:"Frankfurt Airport", tr:"Frankfurt Havalimanı", fr:"Aéroport de Francfort", ru:"Аэропорт Франкфурт", zh:"法兰克福机场", cityAr:"فرانكفورت", cityEn:"Frankfurt", temp:7, icon:"🌥️", w:{ar:"غائم",en:"Cloudy"}, base:148},
+    {code:"BER", lat:52.3667, lon:13.5033, ar:"مطار برلين براندنبورغ", en:"Berlin Brandenburg", tr:"Berlin Havalimanı", fr:"Aéroport de Berlin", ru:"Аэропорт Берлин", zh:"柏林机场", cityAr:"برلين", cityEn:"Berlin", temp:5, icon:"⛅", w:{ar:"بارد",en:"Cold"}, base:142}
   ]},
   { cc:"US", ar:"الولايات المتحدة", en:"United States", tr:"ABD", fr:"États-Unis", ru:"США", zh:"美国", airports:[
-    {code:"JFK", lat:40.6413, lon:-73.7781, ar:"مطار جون كينيدي (نيويورك)", en:"New York JFK", tr:"New York JFK", fr:"New York JFK", ru:"Нью-Йорк Кеннеди", zh:"纽约肯尼迪机场", cityAr:"نيويورك", cityEn:"New York", temp:6, icon:"⛅", w:{ar:"بارد صحو",en:"Cool & Clear",tr:"Serin",fr:"Frais",ru:"Прохладно",zh:"凉爽"}, base:360},
-    {code:"LAX", lat:33.9416, lon:-118.4085, ar:"مطار لوس أنجلوس", en:"Los Angeles LAX", tr:"Los Angeles LAX", fr:"Los Angeles LAX", ru:"Лос-Анджелес", zh:"洛杉矶机场", cityAr:"لوس أنجلوس", cityEn:"Los Angeles", temp:19, icon:"☀️", w:{ar:"مشمس",en:"Sunny",tr:"Güneşli",fr:"Ensoleillé",ru:"Солнечно",zh:"晴朗"}, base:410},
-    {code:"ORD", lat:41.9742, lon:-87.9073, ar:"مطار أوهير (شيكاغو)", en:"Chicago O'Hare", tr:"Chicago O'Hare", fr:"Chicago O'Hare", ru:"Чикаго О'Хара", zh:"芝加哥奥黑尔机场", cityAr:"شيكاغو", cityEn:"Chicago", temp:4, icon:"⛅", w:{ar:"بارد",en:"Cold",tr:"Soğuk",fr:"Froid",ru:"Холодно",zh:"寒冷"}, base:375}
-  ]},
-  { cc:"TH", ar:"تايلاند", en:"Thailand", tr:"Tayland", fr:"Thaïlande", ru:"Таиланд", zh:"泰国", airports:[
-    {code:"BKK", lat:13.6900, lon:100.7501, ar:"مطار سوفارنابومي (بانكوك)", en:"Bangkok Suvarnabhumi", tr:"Bangkok Havalimanı", fr:"Aéroport de Bangkok", ru:"Аэропорт Бангкок", zh:"曼谷机场", cityAr:"بانكوك", cityEn:"Bangkok", temp:31, icon:"🌤️", w:{ar:"دافئ",en:"Warm",tr:"Ilık",fr:"Chaud",ru:"Тепло",zh:"温暖"}, base:230},
-    {code:"HKT", lat:8.1132, lon:98.3169, ar:"مطار بوكيت الدولي", en:"Phuket International", tr:"Phuket Havalimanı", fr:"Aéroport de Phuket", ru:"Аэропорт Пхукет", zh:"普吉岛机场", cityAr:"بوكيت", cityEn:"Phuket", temp:30, icon:"☀️", w:{ar:"مشمس",en:"Sunny",tr:"Güneşli",fr:"Ensoleillé",ru:"Солнечно",zh:"晴朗"}, base:245}
-  ]},
-  { cc:"CN", ar:"الصين", en:"China", tr:"Çin", fr:"Chine", ru:"Китай", zh:"中国", airports:[
-    {code:"PEK", lat:40.0799, lon:116.6031, ar:"مطار بكين العاصمة الدولي", en:"Beijing Capital", tr:"Pekin Havalimanı", fr:"Aéroport de Pékin", ru:"Аэропорт Пекин", zh:"北京首都机场", cityAr:"بكين", cityEn:"Beijing", temp:3, icon:"⛅", w:{ar:"صحو بارد",en:"Crisp & Cold",tr:"Serin",fr:"Frais",ru:"Прохладно",zh:"晴冷"}, base:290},
-    {code:"PVG", lat:31.1443, lon:121.8083, ar:"مطار شنغهاي بودونغ", en:"Shanghai Pudong", tr:"Şanghay Pudong", fr:"Shanghai Pudong", ru:"Шанхай Пудун", zh:"上海浦东机场", cityAr:"شنغهاي", cityEn:"Shanghai", temp:10, icon:"🌤️", w:{ar:"معتدل",en:"Mild",tr:"Ilık",fr:"Doux",ru:"Мягко",zh:"温和"}, base:280},
-    {code:"CAN", lat:23.3924, lon:113.2988, ar:"مطار غوانزو بايون", en:"Guangzhou Baiyun", tr:"Guangzhou Havalimanı", fr:"Canton Baiyun", ru:"Гуанчжоу Байюнь", zh:"广州白云机场", cityAr:"غوانزو", cityEn:"Guangzhou", temp:18, icon:"🌤️", w:{ar:"معتدل",en:"Mild",tr:"Ilık",fr:"Doux",ru:"Мягко",zh:"温和"}, base:275}
+    {code:"JFK", lat:40.6413, lon:-73.7781, ar:"مطار جون كينيدي (نيويورك)", en:"New York JFK", tr:"New York JFK", fr:"New York JFK", ru:"Нью-Йорк Кеннеди", zh:"纽约肯尼迪机场", cityAr:"نيويورك", cityEn:"New York", temp:6, icon:"⛅", w:{ar:"بارد صحو",en:"Cool & Clear"}, base:360},
+    {code:"LAX", lat:33.9416, lon:-118.4085, ar:"مطار لوس أنجلوس", en:"Los Angeles LAX", tr:"Los Angeles LAX", fr:"Los Angeles LAX", ru:"Лос-Анджелес", zh:"洛杉矶机场", cityAr:"لوس أنجلوس", cityEn:"Los Angeles", temp:19, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:410}
   ]}
 ];
 
-/* أكثر من 130 دولة إضافية حول العالم مع مطاراتها الرئيسية */
 const EXTRA_WORLD_COUNTRIES = [
-  ["AF","أفغانستان","Afghanistan","Afganistan","Afghanistan","Афганистан","阿富汗","KBL","مطار كابل الدولي","Kabul International",34.5659,69.2123],
-  ["AL","ألبانيا","Albania","Arnavutluk","Albanie","Албания","阿尔巴尼亚","TIA","مطار تيرانا الدولي","Tirana International",41.4147,19.7206],
   ["DZ","الجزائر","Algeria","Cezayir","Algérie","Алжир","阿尔及利亚","ALG","مطار هواري بومدين (الجزائر)","Algiers Houari Boumediene",36.6910,3.2154],
-  ["AD","أندورا","Andorra","Andorra","Andorre","Андорра","安道尔","BCN","مطار برشلونة القريب","Barcelona El Prat",41.2974,2.0833],
-  ["AO","أنغولا","Angola","Angola","Angola","Ангола","安哥拉","LAD","مطار كواترو دي فيفيرو (لواندا)","Luanda Quatro de Fevereiro",-8.8584,13.2312],
   ["AR","الأرجنتين","Argentina","Arjantin","Argentine","Аргентина","阿根廷","EZE","مطار إيزيزا (بوينس آيرس)","Buenos Aires Ezeiza",-34.8222,-58.5358],
-  ["AM","أرمينيا","Armenia","Ermenistan","Arménie","Армения","亚美尼亚","EVN","مطار زفارتنوتس (يريفان)","Yerevan Zvartnots",40.1473,44.3959],
   ["AU","أستراليا","Australia","Avustralya","Australie","Австралия","澳大利亚","SYD","مطار سيدني الدولي","Sydney Kingsford Smith",-33.9399,151.1753],
   ["AT","النمسا","Austria","Avusturya","Autriche","Австрия","奥地利","VIE","مطار فيينا الدولي","Vienna International",48.1103,16.5697],
   ["AZ","أذربيجان","Azerbaijan","Azerbaycan","Azerbaïdjan","Азербайджан","阿塞拜疆","GYD","مطار حيدر علييف (باكو)","Baku Heydar Aliyev",40.4675,50.0467],
-  ["BS","الباهاماس","Bahamas","Bahamalar","Bahamas","Багамы","巴哈马","NAS","مطار ليندن بيندلينغ (ناسو)","Nassau Lynden Pindling",25.0390,-77.4662],
   ["BH","البحرين","Bahrain","Bahreyn","Bahreïn","Бахрейн","巴林","BAH","مطار البحرين الدولي","Bahrain International",26.2708,50.6336],
-  ["BD","بنغلاديش","Bangladesh","Bangladeş","Bangladesh","Бангладеш","孟加拉国","DAC","مطار شاه جلال (دكا)","Dhaka Hazrat Shahjalal",23.8433,90.3978],
-  ["BY","بيلاروسيا","Belarus","Belarus","Biélorussie","Беларусь","白俄罗斯","MSQ","مطار مينسك الوطني","Minsk National",53.8825,28.0307],
   ["BE","بلجيكا","Belgium","Belçika","Belgique","Бельгия","比利时","BRU","مطار بروكسل الدولي","Brussels Airport",50.9014,4.4844],
-  ["BZ","بليز","Belize","Belize","Belize","Белиз","伯利兹","BZE","مطار فيليب غولدسون (بليز)","Belize Philip S. W. Goldson",17.5391,-88.3082],
-  ["BJ","بنين","Benin","Benin","Bénin","Бенин","贝宁","COO","مطار كوتونو كادجيهون","Cotonou Cadjehoun",6.3572,2.3844],
-  ["BT","بوتان","Bhutan","Butan","Bhoutan","Бутан","不丹","PBH","مطار بارو الدولي","Paro International",27.4032,89.4246],
-  ["BO","بوليفيا","Bolivia","Bolivya","Bolivie","Боливия","玻利维亚","VVI","مطار فيرو فيرو (سانتا كروز)","Santa Cruz Viru Viru",-17.6448,-63.1354],
-  ["BA","البوسنة والهرسك","Bosnia and Herzegovina","Bosna Hersek","Bosnie-Herzégovine","Босния и Герцеговина","波黑","SJJ","مطار سراييفو الدولي","Sarajevo International",43.8246,18.3315],
-  ["BW","بوتسوانا","Botswana","Botsvana","Botswana","Ботсвана","博茨瓦纳","GBE","مطار سير سيريتسي خاما (غابورون)","Gaborone Sir Seretse Khama",-24.5552,25.9182],
   ["BR","البرازيل","Brazil","Brezilya","Brésil","Бразилия","巴西","GRU","مطار ساو باولو غوارولوس","São Paulo Guarulhos",-23.4356,-46.4731],
-  ["BN","بروناي","Brunei","Brunei","Brunei","Бруней","文莱","BWN","مطار بروناي الدولي","Brunei International",4.9442,114.9283],
-  ["BG","بلغاريا","Bulgaria","Bulgaristan","Bulgarie","Болгария","保加利亚","SOF","مطار صوفيا الدولي","Sofia Airport",42.6952,23.4062],
-  ["BF","بوركينا فاسو","Burkina Faso","Burkina Faso","Burkina Faso","Буркина-Фасо","布基纳法索","OUA","مطار واغادوغو","Ouagadougou Airport",12.3532,-1.5124],
-  ["BI","بوروندي","Burundi","Burundi","Burundi","Бурунди","布隆迪","BJM","مطار بوجومبورا الدولي","Bujumbura International",-3.3240,29.3185],
-  ["KH","كمبوديا","Cambodia","Kamboçya","Cambodge","Камбоджа","柬埔寨","PNH","مطار بنوم بنه الدولي","Phnom Penh International",11.5466,104.8441],
-  ["CM","الكاميرون","Cameroon","Kamerun","Cameroun","Камерун","喀麦隆","DLA","مطار دوالا الدولي","Douala International",4.0114,9.7195],
   ["CA","كندا","Canada","Kanada","Canada","Канада","加拿大","YYZ","مطار تورونتو بيرسون","Toronto Pearson",43.6777,-79.6248],
-  ["CV","الرأس الأخضر","Cape Verde","Yeşil Burun","Cap-Vert","Кабо-Верде","佛得角","SID","مطار أميلكار كابرال (سال)","Amílcar Cabral International",16.7414,-22.9494],
-  ["CF","أفريقيا الوسطى","Central African Republic","Orta Afrika Cum.","République centrafricaine","ЦАР","中非","BGF","مطار بانغي مبوكو","Bangui M'Poko",4.3985,18.5188],
-  ["TD","تشاد","Chad","Çad","Tchad","Чад","乍得","NDJ","مطار نجامينا الدولي","N'Djamena International",12.1337,15.0340],
-  ["CL","تشيلي","Chile","Şili","Chili","Чили","智利","SCL","مطار أرتورو ميرينو (سانتياغو)","Santiago Arturo Merino",-33.3930,-70.7858],
-  ["CO","كولومبيا","Colombia","Kolombiya","Colombie","Колумбия","哥伦比亚","BOG","مطار إلدورادو (بوغوتا)","Bogotá El Dorado",4.7016,-74.1469],
-  ["KM","جزر القمر","Comoros","Komorlar","Comores","Коморы","科摩罗","HAH","مطار الأمير سعيد إبراهيم (موروني)","Moroni Prince Said Ibrahim",-11.5336,43.2719],
-  ["CG","الكونغو","Congo","Kongo","Congo","Республика Конго","刚果","BZV","مطار مايا مايا (برازافيل)","Brazzaville Maya-Maya",-4.2517,15.2530],
-  ["CD","الكونغو الديمقراطية","DR Congo","Kongo DC","RD Congo","ДР Конго","刚果民主共和国","FIH","مطار نجيلي (كينشاسا)","Kinshasa N'djili",-4.3857,15.4446],
-  ["CR","كوستاريكا","Costa Rica","Kosta Rika","Costa Rica","Коста-Рика","哥斯达黎加","SJO","مطار خوان سانتاماريا (سان خوسيه)","San José Juan Santamaría",9.9939,-84.2088],
-  ["CI","ساحل العاج","Côte d'Ivoire","Fildişi Sahili","Côte d'Ivoire","Кот-д'Ивуар","科特迪瓦","ABJ","مطار فيليكس هوفويت بوانيي (أبيدجان)","Abidjan Félix-Houphouët-Boigny",5.2614,-3.9263],
-  ["HR","كرواتيا","Croatia","Hırvatistan","Croatie","Хорватия","克罗地亚","ZAG","مطار زغرب فرانيو تودمان","Zagreb Franjo Tuđman",45.7429,16.0688],
-  ["CU","كوبا","Cuba","Küba","Cuba","Куба","古巴","HAV","مطار خوسيه مارتي (هافانا)","Havana José Martí",22.9892,-82.4091],
-  ["CY","قبرص","Cyprus","Kıbrıs","Chypre","Кипр","塞浦路斯","LCA","مطار لارنكا الدولي","Larnaca International",34.8751,33.6249],
-  ["CZ","التشيك","Czechia","Çekya","Tchéquie","Чехия","捷克","PRG","مطار فاكلاف هافيل (براغ)","Prague Václav Havel",50.1008,14.2600],
+  ["CN","الصين","China","Çin","Chine","Китай","中国","PEK","مطار بكين العاصمة الدولي","Beijing Capital",40.0799,116.6031],
   ["DK","الدنمارك","Denmark","Danimarka","Danemark","Дания","丹麦","CPH","مطار كوبنهاغن الدولي","Copenhagen Airport",55.6180,12.6508],
-  ["DJ","جيبوتي","Djibouti","Cibuti","Djibouti","Джибути","吉布提","JIB","مطار جيبوتي أمبولي","Djibouti-Ambouli",11.5473,43.1595],
-  ["DO","جمهورية الدومينيكان","Dominican Republic","Dominik Cum.","République dominicaine","Доминикана","多米尼加","SDQ","مطار لاس أمريكاس (سانتو دومينغو)","Santo Domingo Las Américas",18.4297,-69.6689],
-  ["EC","الإكوادور","Ecuador","Ekvador","Équateur","Эквадор","厄瓜多尔","UIO","مطار ماريسكال سوكري (كيتو)","Quito Mariscal Sucre",-0.1292,-78.3575],
-  ["SV","السلفادور","El Salvador","El Salvador","Salvador","Сальвадор","萨尔瓦多","SAL","مطار السلفادور الدولي","El Salvador International",13.4409,-89.0557],
-  ["GQ","غينيا الاستوائية","Equatorial Guinea","Ekvator Ginesi","Guinée équatoriale","Экваториальная Гвинея","赤道几内亚","SSG","مطار مالابو الدولي","Malabo International",3.7558,8.7087],
-  ["ER","إريتريا","Eritrea","Eritre","Érythrée","Эритрея","厄立特里亚","ASM","مطار أسمرة الدولي","Asmara International",15.2919,38.9107],
-  ["EE","إستونيا","Estonia","Estonya","Estonie","Эстония","爱沙尼亚","TLL","مطار تالين الدولي","Tallinn Airport",59.4133,24.8328],
-  ["SZ","إسواتيني","Eswatini","Esvatini","Eswatini","Эсватини","斯威士兰","SHO","مطار الملك مسواتي الثالث","King Mswati III International",-26.3586,31.7169],
-  ["ET","إثيوبيا","Ethiopia","Etiyopya","Éthiopie","Эфиопия","埃塞俄比亚","ADD","مطار بولي الدولي (أديس أبابا)","Addis Ababa Bole",8.9779,38.7993],
-  ["FJ","فيجي","Fiji","Fiji","Fidji","Фиджи","斐济","NAN","مطار نادي الدولي","Nadi International",-17.7554,177.4431],
   ["FI","فنلندا","Finland","Finlandiya","Finlande","Финляндия","芬兰","HEL","مطار هلسنكي فانتا","Helsinki-Vantaa",60.3172,24.9633],
-  ["GA","الغابون","Gabon","Gabon","Gabon","Габон","加蓬","LBV","مطار ليون مبا (ليبرفيل)","Libreville Léon M'ba",0.4586,9.4123],
-  ["GM","غامبيا","Gambia","Gambiya","Gambie","Гамбия","冈比亚","BJL","مطار بانجول الدولي","Banjul International",13.3380,-16.6522],
   ["GE","جورجيا","Georgia","Gürcistan","Géorgie","Грузия","格鲁吉亚","TBS","مطار تبليسي الدولي","Tbilisi International",41.6692,44.9547],
-  ["GH","غانا","Ghana","Gana","Ghana","Гана","加纳","ACC","مطار كوتوكا الدولي (أكرا)","Accra Kotoka",5.6052,-0.1668],
   ["GR","اليونان","Greece","Yunanistan","Grèce","Греция","希腊","ATH","مطار أثينا الدولي","Athens International",37.9364,23.9445],
-  ["GT","غواتيمالا","Guatemala","Guatemala","Guatemala","Гватемала","危地马拉","GUA","مطار لا أورورا (غواتيمالا)","Guatemala La Aurora",14.5833,-90.5275],
-  ["GN","غينيا","Guinea","Gine","Guinée","Гвинея","几内亚","CKY","مطار أحمد سيكو توري (كوناكري)","Conakry International",9.5769,-13.6120],
-  ["GY","غيانا","Guyana","Guyana","Guyana","Гайана","圭亚那","GEO","مطار شيدي جاغان (جورجتاون)","Georgetown Cheddi Jagan",6.4986,-58.2541],
-  ["HT","هايتي","Haiti","Haiti","Haïti","Гаити","海地","PAP","مطار توسان لوفرتور (بورت أو برنس)","Port-au-Prince Toussaint Louverture",18.5800,-72.2925],
-  ["HN","هندوراس","Honduras","Honduras","Honduras","Гондурас","洪都拉斯","TGU","مطار تونكونتين (تيغوسيغالبا)","Tegucigalpa Toncontín",14.0609,-87.2172],
-  ["HU","المجر","Hungary","Macaristan","Hongrie","Венгрия","匈牙利","BUD","مطار بودابست فيرينتس ليزت","Budapest Ferenc Liszt",47.4298,19.2611],
-  ["IS","آيسلندا","Iceland","İzlanda","Islande","Исландия","冰岛","KEF","مطار كيفلافيك الدولي","Keflavík International",63.9850,-22.6056],
   ["IN","الهند","India","Hindistan","Inde","Индия","印度","DEL","مطار أنديرا غاندي (دلهي)","Delhi Indira Gandhi",28.5562,77.1000],
   ["ID","إندونيسيا","Indonesia","Endonezya","Indonésie","Индонезия","印度尼西亚","CGK","مطار سوكارنو هاتا (جاكرتا)","Jakarta Soekarno-Hatta",-6.1256,106.6559],
-  ["IR","إيران","Iran","İran","Iran","Иран","伊朗","IKA","مطار الإمام الخميني (طهران)","Tehran Imam Khomeini",35.4161,51.1522],
   ["IQ","العراق","Iraq","Irak","Irak","Ирак","伊拉克","BGW","مطار بغداد الدولي","Baghdad International",33.2625,44.2346],
-  ["IE","أيرلندا","Ireland","İrlanda","Irlande","Ирландия","爱尔兰","DUB","مطار دبلن الدولي","Dublin Airport",53.4264,-6.2499],
-  ["IL","فلسطين / إسرائيل","Palestine / Israel","Filistin / İsrail","Palestine / Israël","Палестина / Израиль","巴勒斯坦/以色列","TLV","مطار بن غوريون","Ben Gurion Airport",32.0055,34.8854],
-  ["JM","جامايكا","Jamaica","Jamaika","Jamaïque","Ямайка","牙买加","MBJ","مطار سانغستر الدولي (مونتيغو باي)","Montego Bay Sangster",18.5037,-77.9134],
+  ["IT","إيطاليا","Italy","İtalya","Italie","Италия","意大利","FCO","مطار روما فيوميتشينو","Rome Fiumicino",41.8003,12.2389],
   ["JP","اليابان","Japan","Japonya","Japon","Япония","日本","HND","مطار طوكيو هانيدا","Tokyo Haneda",35.5494,139.7798],
   ["JO","الأردن","Jordan","Ürdün","Jordanie","Иордания","约旦","AMM","مطار الملكة علياء (عمّان)","Amman Queen Alia",31.7226,35.9932],
-  ["KZ","كازاخستان","Kazakhstan","Kazakistan","Kazakhstan","Казахстан","哈萨克斯坦","NQZ","مطار نور سلطان نزارباييف","Astana Nursultan Nazarbayev",51.0222,71.4669],
-  ["KE","كينيا","Kenya","Kenya","Kenya","Кения","肯尼亚","NBO","مطار جومو كينياتا (نيروبي)","Nairobi Jomo Kenyatta",-1.3192,36.9278],
   ["KW","الكويت","Kuwait","Kuveyt","Koweït","Кувейт","科威特","KWI","مطار الكويت الدولي","Kuwait International",29.2266,47.9689],
-  ["KG","قيرغيزستان","Kyrgyzstan","Kırgızistan","Kirghizistan","Кыргызстан","吉尔吉斯斯坦","FRU","مطار ماناس الدولي (بيشكيك)","Bishkek Manas",43.0613,74.4776],
-  ["LA","لاوس","Laos","Laos","Laos","Лаос","老挝","VTE","مطار واتاي الدولي (فيينتيان)","Vientiane Wattay",17.9883,102.5633],
-  ["LV","لاتفيا","Latvia","Letonya","Lettonie","Латвия","拉脱维亚","RIX","مطار ريغا الدولي","Riga International Airport",56.9236,23.9711],
   ["LB","لبنان","Lebanon","Lübnan","Liban","Ливан","黎巴嫩","BEY","مطار رفيق الحريري (بيروت)","Beirut Rafic Hariri",33.8209,35.4884],
-  ["LS","ليسوتو","Lesotho","Lesotho","Lesotho","Лесото","莱索托","MSU","مطار موشويشوي الأول (ماسيرو)","Maseru Moshoeshoe I",-29.4623,27.5525],
-  ["LR","ليبيريا","Liberia","Liberya","Libéria","Либерия","利比里亚","ROB","مطار روبرتس الدولي (مونروفيا)","Monrovia Roberts",6.2338,-10.3623],
-  ["LY","ليبيا","Libya","Libya","Libye","Ливия","利比亚","TIP","مطار طرابلس الدولي","Tripoli International",32.6635,13.1590],
-  ["LT","ليتوانيا","Lithuania","Litvanya","Lituanie","Литва","立陶宛","VNO","مطار فيلنيوس الدولي","Vilnius Airport",54.6341,25.2858],
-  ["LU","لوكسمبورغ","Luxembourg","Lüksemburg","Luxembourg","Люксембург","卢森堡","LUX","مطار لوكسمبورغ فينديل","Luxembourg Findel",49.6233,6.2044],
-  ["MG","مدغشقر","Madagascar","Madagaskar","Madagascar","Мадагаскар","马达加斯加","TNR","مطار إيفاتو (أنتاناناريفو)","Antananarivo Ivato",-18.7969,47.4788],
-  ["MW","مالاوي","Malawi","Malavi","Malawi","Малави","马拉维","LLW","مطار ليلونغوي الدولي","Lilongwe International",-13.7894,33.7810],
   ["MY","ماليزيا","Malaysia","Malezya","Malaisie","Малайзия","马来西亚","KUL","مطار كوالالمبور الدولي","Kuala Lumpur KLIA",2.7456,101.7099],
-  ["MV","المالديف","Maldives","Maldivler","Maldives","Мальдивы","马尔代夫","MLE","مطار فيلانا الدولي (ماليه)","Malé Velana International",4.1918,73.5290],
-  ["ML","مالي","Mali","Mali","Mali","Мали","马里","BKO","مطار موديبو كيتا (باماكو)","Bamako Modibo Keita",12.5335,-7.9499],
-  ["MT","مالطا","Malta","Malta","Malte","Мальта","马耳他","MLA","مطار مالطا الدولي","Malta International",35.8575,14.4775],
-  ["MR","موريتانيا","Mauritania","Moritanya","Mauritanie","Мавритания","毛里塔尼亚","NKC","مطار نواكشوط أم التونسي","Nouakchott Oumtounsy",18.0977,-15.9477],
-  ["MU","موريشيوس","Mauritius","Mauritius","Maurice","Маврикий","毛里求斯","MRU","مطار سير سيووساغور رامغولام","Mauritius SSR International",-20.4302,57.6836],
-  ["MX","المكسيك","Mexico","Meksika","Mexique","Мексика","墨西哥","MEX","مطار بينيتو خواريز (مكسيكو سيتي)","Mexico City Benito Juárez",19.4363,-99.0721],
-  ["MD","مولدوفا","Moldova","Moldova","Moldavie","Молдова","摩尔多瓦","RMO","مطار كيشيناو الدولي","Chișinău International",46.9277,28.9310],
-  ["MN","منغوليا","Mongolia","Moğolistan","Mongolie","Монголия","蒙古","UBN","مطار جنكيز خان الجديد (أولان باتور)","Ulaanbaatar Chinggis Khaan",47.6456,106.8200],
-  ["ME","الجبل الأسود","Montenegro","Karadağ","Monténégro","Черногория","黑山","TGD","مطار بودغوريتسا الدولي","Podgorica Airport",42.3594,19.2519],
   ["MA","المغرب","Morocco","Fas","Maroc","Марокко","摩洛哥","CMN","مطار محمد الخامس (الدار البيضاء)","Casablanca Mohammed V",33.3675,-7.5898],
-  ["MZ","موزمبيق","Mozambique","Mozambik","Mozambique","Мозамбик","莫桑比克","MPM","مطار مابوتو الدولي","Maputo International",-25.9208,32.5726],
-  ["MM","ميانمار","Myanmar","Myanmar","Birmanie","Мьянма","缅甸","RGN","مطار يانغون الدولي","Yangon International",16.9073,96.1332],
-  ["NA","ناميبيا","Namibia","Namibya","Namibie","Намибия","纳米比亚","WDH","مطار hosea kutako (ويندهوك)","Windhoek Hosea Kutako",-22.4799,17.4709],
-  ["NP","نيبال","Nepal","Nepal","Népal","Непал","尼泊尔","KTM","مطار تريبهوفان الدولي (كاتماندو)","Kathmandu Tribhuvan",27.6966,85.3591],
   ["NL","هولندا","Netherlands","Hollanda","Pays-Bas","Нидерланды","荷兰","AMS","مطار سخيبول (أمستردام)","Amsterdam Schiphol",52.3105,4.7683],
-  ["NZ","نيوزيلندا","New Zealand","Yeni Zelanda","Nouvelle-Zélande","Новая Зеландия","新西兰","AKL","مطار أوكلاند الدولي","Auckland Airport",-37.0082,174.7850],
-  ["NI","نيكاراغوا","Nicaragua","Nikaragua","Nicaragua","Никарагуа","尼加拉瓜","MGA","مطار أوغوستو سيزار ساندينو","Managua Augusto C. Sandino",12.1415,-86.1682],
-  ["NE","النيجر","Niger","Nijer","Niger","Нигер","尼日尔","NIM","مطار ديوري هاماني (نيامي)","Niamey Diori Hamani",13.4815,2.1836],
-  ["NG","نيجيريا","Nigeria","Nijerya","Nigéria","Нигерия","尼日利亚","LOS","مطار مورتالا محمد (لاغوس)","Lagos Murtala Muhammed",6.5774,3.3212],
-  ["MK","مقدونيا الشمالية","North Macedonia","Kuzey Makedonya","Macédoine du Nord","Северная Македония","北马其顿","SKP","مطار سكوبيي الدولي","Skopje International Airport",41.9616,21.6214],
   ["NO","النرويج","Norway","Norveç","Norvège","Норвегия","挪威","OSL","مطار أوسلو غاردرموين","Oslo Gardermoen",60.1976,11.1004],
   ["OM","عُمان","Oman","Umman","Oman","Оман","阿曼","MCT","مطار مسقط الدولي","Muscat International",23.5933,58.2844],
-  ["PK","باكستان","Pakistan","Pakistan","Pakistan","Пакистан","巴基斯坦","KHI","مطار جناح الدولي (كراتشي)","Karachi Jinnah International",24.9065,67.1609],
-  ["PA","بنما","Panama","Panama","Panama","Панама","巴拿马","PTY","مطار توكومين الدولي (بنما)","Panama Tocumen International",9.0714,-79.3835],
-  ["PG","بابوا غينيا الجديدة","Papua New Guinea","Papua Yeni Gine","Papouasie-N.-G.","Папуа — Новая Гвинея","巴布亚新几内亚","POM","مطار جاكسونز الدولي (بورت مورسبي)","Port Moresby Jacksons",-9.4434,147.2200],
-  ["PY","باراغواي","Paraguay","Paraguay","Paraguay","Парагвай","巴拉圭","ASU","مطار سيلفيو بيتيروسي (أسونسيون)","Asunción Silvio Pettirossi",-25.2399,-57.5191],
-  ["PE","بيرو","Peru","Peru","Pérou","Перу","秘鲁","LIM","مطار خورخي تشافيز (ليما)","Lima Jorge Chávez",-12.0219,-77.1143],
-  ["PH","الفلبين","Philippines","Filipinler","Philippines","Филиппины","菲律宾","MNL","مطار نينوي أكينو (مانيلا)","Manila Ninoy Aquino",14.5086,121.0194],
-  ["PL","بولندا","Poland","Polonya","Pologne","Польша","波兰","WAW","مطار فريدريك شوبان (وارسو)","Warsaw Chopin",52.1657,20.9671],
-  ["PT","البرتغال","Portugal","Portekiz","Portugal","Португалия","葡萄牙","LIS","مطار هومبرتو ديلغادو (لشبونة)","Lisbon Humberto Delgado",38.7756,-9.1354],
   ["QA","قطر","Qatar","Katar","Qatar","Катар","卡塔尔","DOH","مطار حمد الدولي (الدوحة)","Doha Hamad International",25.2731,51.6081],
-  ["RO","رومانيا","Romania","Romanya","Roumanie","Румыния","罗马尼亚","OTP","مطار هنري كواندا (بوخارست)","Bucharest Henri Coandă",44.5711,26.0850],
   ["RU","روسيا","Russia","Rusya","Russie","Россия","俄罗斯","SVO","مطار شيريميتييفو (موسكو)","Moscow Sheremetyevo",55.9726,37.4146],
-  ["RW","رواندا","Rwanda","Ruanda","Rwanda","Руанда","卢旺达","KGL","مطار كيغالي الدولي","Kigali International",-1.9686,30.1395],
-  ["SN","السنغال","Senegal","Senegal","Sénégal","Сенегал","塞内加尔","DSS","مطار بليز دياغني (داكار)","Dakar Blaise Diagne",14.6700,-17.0733],
-  ["RS","صربيا","Serbia","Sırbistan","Serbie","Сербия","塞尔维亚","BEG","مطار نيكولا تسلا (بلغراد)","Belgrade Nikola Tesla",44.8184,20.3091],
-  ["SC","سيشل","Seychelles","Seyşeller","Seychelles","Сейшелы","塞舌尔","SEZ","مطار سيشل الدولي (ماهي)","Seychelles International",-4.6743,55.5218],
-  ["SL","سيراليون","Sierra Leone","Sierra Leone","Sierra Leone","Сьерра-Леоне","塞拉利昂","FNA","مطار لونغي الدولي (فريتاون)","Freetown Lungi",8.6164,-13.1955],
   ["SG","سنغافورة","Singapore","Singapur","Singapour","Сингапур","新加坡","SIN","مطار شانغي سنغافورة","Singapore Changi",1.3644,103.9915],
-  ["SK","سلوفاكيا","Slovakia","Slovakya","Slovaquie","Словакия","斯洛伐克","BTS","مطار براتيسلافا","Bratislava Airport",48.1702,17.2127],
-  ["SI","سلوفينيا","Slovenia","Slovenya","Slovénie","Словения","斯洛文尼亚","LJU","مطار يوجه بوتشنيك (ليوبليانا)","Ljubljana Jože Pučnik",46.2237,14.4576],
-  ["SO","الصومال","Somalia","Somali","Somalie","Сомали","索马里","MGQ","مطار آدم عدي (مقديشو)","Mogadishu Aden Adde",2.0144,45.3047],
   ["ZA","جنوب أفريقيا","South Africa","Güney Afrika","Afrique du Sud","ЮАР","南非","JNB","مطار أو آر تامبو (جوهانسبرغ)","Johannesburg O.R. Tambo",-26.1367,28.2411],
   ["KR","كوريا الجنوبية","South Korea","Güney Kore","Corée du Sud","Южная Корея","韩国","ICN","مطار إنتشون الدولي (سيول)","Seoul Incheon",37.4602,126.4407],
-  ["SS","جنوب السودان","South Sudan","Güney Sudan","Soudan du Sud","Южный Судан","南苏丹","JUB","مطار جوبا الدولي","Juba International",4.8720,31.6011],
-  ["LK","سريلانكا","Sri Lanka","Sri Lanka","Sri Lanka","Шри-Ланка","斯里兰卡","CMB","مطار باندارانايكا (كولومبو)","Colombo Bandaranaike",7.1808,79.8841],
-  ["SD","السودان","Sudan","Sudan","Soudan","Судан","苏丹","PZU","مطار بورتسودان الدولي","Port Sudan International",19.4336,37.2341],
-  ["SR","سورينام","Suriname","Surinam","Suriname","Суринам","苏里南","PBM","مطار يوهان أدولف بينغل","Paramaribo Johan Adolf Pengel",5.4528,-55.1878],
+  ["ES","إسبانيا","Spain","İspanya","Espagne","Испания","西班牙","MAD","مطار مدريد باراخاس","Madrid Barajas",40.4983,-3.5676],
   ["SE","السويد","Sweden","İsveç","Suède","Швеция","瑞典","ARN","مطار أرلاندا (ستوكهولم)","Stockholm Arlanda",59.6498,17.9238],
   ["CH","سويسرا","Switzerland","İsviçre","Suisse","Швейцария","瑞士","ZRH","مطار زيورخ الدولي","Zurich Airport",47.4582,8.5555],
-  ["SY","سوريا","Syria","Suriye","Syrie","Сирия","叙利亚","DAM","مطار دمشق الدولي","Damascus International",33.4115,36.5156],
-  ["TW","تايوان","Taiwan","Tayvan","Taïwan","Тайвань","中国台湾","TPE","مطار تايوان تاويوان الدولي","Taiwan Taoyuan International",25.0777,121.2328],
-  ["TJ","طاجيكستان","Tajikistan","Tacikistan","Tadjikistan","Таджикистан","塔吉克斯坦","DYU","مطار دوشنبه الدولي","Dushanbe International",38.5433,68.8250],
-  ["TZ","تنزانيا","Tanzania","Tanzanya","Tanzanie","Танзания","坦桑尼亚","DAR","مطار جوليوس نيريري (دار السلام)","Dar es Salaam Julius Nyerere",-6.8781,39.2026],
-  ["TL","تيمور الشرقية","Timor-Leste","Doğu Timor","Timor oriental","Восточный Тимор","东帝汶","DIL","مطار نيكولاو لوباتو (ديلي)","Dili Presidente Nicolau Lobato",-8.5466,125.5247],
-  ["TG","توغو","Togo","Togo","Togo","Того","多哥","LFW","مطار لومي توكوين","Lomé-Tokoin",6.1656,1.2546],
-  ["TO","تونغا","Tonga","Tonga","Tonga","Тонга","汤加","TBU","مطار فوااموتو الدولي","Nuku'alofa Fua'amotu",-21.2412,-175.1498],
-  ["TT","ترينيداد وتوباغو","Trinidad and Tobago","Trinidad ve Tobago","Trinité-et-Tobago","Тринидад и Тобаго","特立尼达和多巴哥","POS","مطار بياركو الدولي","Port of Spain Piarco",10.5954,-61.3372],
-  ["TN","تونس","Tunisia","Tunus","Tunisie","Тунис","突尼斯","TUN","مطار تونس قرطاج الدولي","Tunis-Carthage International",36.8510,10.2272],
-  ["TM","تركمانستان","Turkmenistan","Türkmenistan","Turkménistan","Туркменистан","土库曼斯坦","ASB","مطار عشق آباد الدولي","Ashgabat International",37.9868,58.3610],
-  ["UG","أوغندا","Uganda","Uganda","Ouganda","Уганда","乌干达","EBB","مطار عنتيبي الدولي","Entebbe International",0.0424,32.4435],
-  ["UA","أوكرانيا","Ukraine","Ukrayna","Ukraine","Украина","乌克兰","KBP","مطار بوريسبيل الدولي (كييف)","Kyiv Boryspil International",50.3450,30.8947],
-  ["UY","الأوروغواي","Uruguay","Uruguay","Uruguay","Уругвай","乌拉圭","MVD","مطار كاراسكو الدولي (مونتيفيديو)","Montevideo Carrasco",-34.8384,-56.0308],
-  ["UZ","أوزبكستان","Uzbekistan","Özbekistan","Ouzbékistan","Узбекистан","乌兹别克斯坦","TAS","مطار طشقند الدولي","Tashkent International",41.2579,69.2812],
-  ["VU","فانواتو","Vanuatu","Vanuatu","Vanuatu","Вануату","瓦努阿图","VLI","مطار باورفيلد الدولي (بورت فيلا)","Port Vila Bauerfield",-17.6993,168.3198],
-  ["VE","فنزويلا","Venezuela","Venezuela","Venezuela","Венесуэла","委内瑞拉","CCS","مطار سيمون بوليفار (كاراكاس)","Caracas Simón Bolívar",10.6012,-66.9912],
-  ["VN","فيتنام","Vietnam","Vietnam","Viêt Nam","Вьетнам","越南","SGN","مطار تان سون نهات (هو تشي منه)","Ho Chi Minh Tan Son Nhat",10.8188,106.6519],
-  ["YE","اليمن","Yemen","Yemen","Yémen","Йемен","也门","SAH","مطار صنعاء الدولي","Sana'a International",15.4763,44.2197],
-  ["ZM","زامبيا","Zambia","Zambiya","Zambie","Замбия","赞比亚","LUN","مطار كينيث كاوندا (لوساكا)","Lusaka Kenneth Kaunda",-15.3308,28.4526],
-  ["ZW","زيمبابوي","Zimbabve","Zimbabwe","Zimbabwe","Зимбабве","津巴布韦","HRE","مطار روبرت غابرييل موغابي (هراري)","Harare Robert Gabriel Mugabe",-17.9318,31.0928]
+  ["TH","تايلاند","Thailand","Tayland","Thaïlande","Таиланд","泰国","BKK","مطار سوفارنابومي (بانكوك)","Bangkok Suvarnabhumi",13.6900,100.7501],
+  ["TN","تونس","Tunisia","Tunus","Tunisie","Тунис","突尼斯","TUN","مطار تونس قرطاج الدولي","Tunis-Carthage International",36.8510,10.2272]
 ];
 
 EXTRA_WORLD_COUNTRIES.forEach(([cc,ar,en,tr,fr,ru,zh,code,apAr,apEn,lat,lon]) => {
   WORLD_COUNTRIES.push({
     cc, ar, en, tr, fr, ru, zh,
     airports:[{
-      code, lat, lon,
-      ar: apAr, en: apEn, tr: apEn, fr: apEn, ru: apEn, zh: apEn,
-      cityAr: ar, cityEn: en,
-      temp: 19, icon: "✈️",
-      w: {ar:"معتدل",en:"Mild",tr:"Ilık",fr:"Doux",ru:"Мягко",zh:"温和"},
-      base: 165
+      code, lat, lon, ar: apAr, en: apEn, tr: apEn, fr: apEn, ru: apEn, zh: apEn,
+      cityAr: ar, cityEn: en, temp: 19, icon: "✈️", w: {ar:"معتدل",en:"Mild"}, base: 165
     }]
   });
 });
 
-const ALL_AIRPORTS = WORLD_COUNTRIES.flatMap(c => c.airports.map(ap => ({...ap, cc: c.cc, country: c})));
-const POPULAR_CODES = ["DXB","LHR","CDG","MAD","BKK","RUH","CAI","JFK","IST"];
+let ALL_AIRPORTS = WORLD_COUNTRIES.flatMap(c => c.airports.map(ap => ({...ap, cc: c.cc, country: c})));
+const POPULAR_CODES = ["DXB","LHE","LHR","CDG","BKK","RUH","CAI","JFK","IST"];
 const FX = {USD:{sym:"$",r:1},TRY:{sym:"₺",r:35},EUR:{sym:"€",r:.92},SAR:{sym:"SAR ",r:3.75},AED:{sym:"AED ",r:3.67}};
 
 const $ = id => document.getElementById(id);
@@ -1072,7 +887,7 @@ let lastHotelSuggestion = null;
 
 function locName(ap, l = lang){ return ap[l] || ap.en || ap.ar; }
 function cityLabel(ap, l = lang){ return ap.cityAr || ap.cityEn || locName(ap, l); }
-function countryLabel(c, l = lang){ return c[l] || c.en || c.ar; }
+function countryLabel(c, l = lang){ return typeof c === "string" ? c : (c[l] || c.en || c.ar); }
 function formatAirportFull(ap){
   const cName = ap.country ? countryLabel(ap.country) : "";
   return cName ? `${locName(ap)} · ${cName} (${ap.code})` : `${locName(ap)} (${ap.code})`;
@@ -1082,6 +897,66 @@ function norm(s){
   return (s||"").trim().toLowerCase()
     .replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
     .replace(/\s+/g," ");
+}
+
+function mergeGlobalAirportsMap(rawMap){
+  if(!rawMap || typeof rawMap !== "object") return;
+  const existingCodes = new Set(ALL_AIRPORTS.map(a => a.code.toUpperCase()));
+  const additions = [];
+  Object.values(rawMap).forEach(item => {
+    if(!item || !item.iata || item.iata.length !== 3) return;
+    const code = String(item.iata).toUpperCase();
+    if(existingCodes.has(code)) return;
+    existingCodes.add(code);
+    const nameEn = item.name || code;
+    const cityEn = item.city || nameEn;
+    const countryEn = item.country || "";
+    additions.push({
+      code,
+      lat: typeof item.lat === "number" ? item.lat : undefined,
+      lon: typeof item.lon === "number" ? item.lon : undefined,
+      ar: nameEn,
+      en: nameEn,
+      tr: nameEn,
+      fr: nameEn,
+      ru: nameEn,
+      zh: nameEn,
+      cityAr: cityEn,
+      cityEn: cityEn,
+      country: countryEn,
+      cc: item.country || "",
+      temp: 19,
+      icon: "✈️",
+      w: {ar:"معتدل", en:"Mild"},
+      base: 165
+    });
+  });
+  if(additions.length){
+    ALL_AIRPORTS = ALL_AIRPORTS.concat(additions);
+  }
+}
+
+async function loadGlobalAirportsDatabase(){
+  try{
+    const cachedRaw = localStorage.getItem(GLOBAL_CACHE_KEY);
+    if(cachedRaw){
+      const cached = JSON.parse(cachedRaw);
+      if(cached && cached.data && (Date.now() - cached.ts < GLOBAL_CACHE_TTL)){
+        mergeGlobalAirportsMap(cached.data);
+        return;
+      }
+    }
+  }catch(_){}
+
+  try{
+    const res = await fetch(GLOBAL_AIRPORTS_JSON_URL, {cache: "force-cache"});
+    if(!res.ok) return;
+    const data = await res.json();
+    mergeGlobalAirportsMap(data);
+    try{
+      localStorage.setItem(GLOBAL_CACHE_KEY, JSON.stringify({ts: Date.now(), data}));
+    }catch(_){}
+  }catch(_){}
 }
 
 function findMatchingCountry(raw){
@@ -1138,14 +1013,19 @@ function buildSmartDropdownHtml(raw, inputId){
   const fields = ["ar","en","tr","fr","ru","zh","cityAr","cityEn"];
   const matchingAirports = !q
     ? ALL_AIRPORTS.slice(0, 10)
-    : ALL_AIRPORTS.filter(a => fields.some(f => norm(a[f]).includes(q)) || a.code.toLowerCase().includes(q) || (a.country && ["ar","en","tr","fr","ru","zh"].some(cf => norm(a.country[cf]).includes(q)))).slice(0, 12);
+    : ALL_AIRPORTS.filter(a =>
+        fields.some(f => norm(a[f]).includes(q)) ||
+        a.code.toLowerCase().includes(q) ||
+        (a.country && (typeof a.country === "string" ? norm(a.country).includes(q) : ["ar","en","tr","fr","ru","zh"].some(cf => norm(a.country[cf]).includes(q))))
+      ).slice(0, 14);
 
   if(matchingAirports.length){
     html += `<div class="suggest-group-title">${t.allWorldHeader}</div>`;
     matchingAirports.forEach(a => {
       const valStr = inputId === "origin" || inputId === "destination" ? formatAirportFull(a) : cityLabel(a);
+      const subStr = a.country ? countryLabel(a.country) : "";
       html += `<div class="suggest-item" data-val="${valStr.replace(/"/g,'&quot;')}">
-        <div><div class="suggest-main">${locName(a)}</div><div class="suggest-sub">${a.country ? countryLabel(a.country) : ""}</div></div>
+        <div><div class="suggest-main">${locName(a)}</div><div class="suggest-sub">${subStr}</div></div>
         <span class="suggest-code">${a.code}</span>
       </div>`;
     });
@@ -1349,9 +1229,9 @@ function renderDestinationsCards(){
   const t = I18N[lang];
   const routes = [
     {from:"IST",to:"DXB"},
+    {from:"IST",to:"LHE"},
     {from:"IST",to:"LHR"},
-    {from:"IST",to:"CDG"},
-    {from:"IST",to:"BKK"}
+    {from:"IST",to:"CDG"}
   ];
   const grid = $("destinationsGrid");
   grid.innerHTML = "";
@@ -1624,7 +1504,6 @@ function quickFill(fromVal, toVal){
 function exploreDestinations(){ document.querySelector(".content").scrollIntoView({behavior:"smooth",block:"start"}); }
 function startYourWay(){ switchTab("flight"); $("booking").scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>$("origin").focus({preventScroll:true}), 450); }
 
-/* إحصائيات الزوار (تظهر للمالك فقط ولا تظهر للزوار) */
 function initOwnerVisitorStats(){
   const today = dateISO(new Date());
   const total = (parseInt(localStorage.getItem("vayora_total_visits") || "0", 10) || 0) + 1;
@@ -1683,6 +1562,7 @@ toggleReturn();
 applyLanguage(lang, false);
 initOwnerVisitorStats();
 detectNearestAirport();
+loadGlobalAirportsDatabase();
 </script>
 </body>
 </html>
