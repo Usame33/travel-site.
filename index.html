@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#061222">
+<meta name="theme-color" content="#091629">
 <meta name="description" content="VAYORA | ڤايورا اختر رحلتك بذكاء — رحلات الطيران، الفنادق، وأنشطة وعروض Klook بين دول العالم.">
 <title>VAYORA | ڤايورا — اختر رحلتك بذكاء</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,414 +23,366 @@
 
 <style>
 :root{
-  --bg-main:#061222;
-  --bg-surface:#0c1d33;
-  --bg-elevated:#132b49;
-  --bg-input:#081628;
-  --emerald:#10b981;
-  --emerald-bright:#34d399;
-  --emerald-dark:#059669;
-  --emerald-soft:rgba(16,185,129,.15);
-  --gold:#f59e0b;
-  --gold-bright:#fbbf24;
-  --gold-soft:#e5c687;
-  --text-main:#f5f8fc;
-  --text-muted:#97aec4;
-  --border:rgba(255,255,255,.11);
-  --border-strong:rgba(52,211,153,.28);
-  --shadow:0 24px 64px rgba(0,0,0,.42);
+  --bg-page:#071222;
+  --bg-card:#0f2038;
+  --bg-card-2:#152c4b;
+  --bg-field:#081629;
+  --accent:#0ea5e9;
+  --accent-emerald:#10b981;
+  --accent-amber:#f59e0b;
+  --text-primary:#f8fafc;
+  --text-secondary:#9fb3c8;
+  --line:rgba(148,163,184,.18);
+  --glow:0 24px 60px rgba(2,8,20,.55);
   --scheme:dark;
 }
 html[data-theme="light"]{
-  --bg-main:#f3f1eb;
-  --bg-surface:#ffffff;
-  --bg-elevated:#ece7da;
-  --bg-input:#f9f8f4;
-  --emerald:#059669;
-  --emerald-bright:#059669;
-  --emerald-dark:#047857;
-  --emerald-soft:rgba(5,150,105,.12);
-  --gold:#b45309;
-  --gold-bright:#d97706;
-  --gold-soft:#8c6d2f;
-  --text-main:#0f2136;
-  --text-muted:#586b80;
-  --border:rgba(15,33,54,.12);
-  --border-strong:rgba(5,150,105,.32);
-  --shadow:0 20px 48px rgba(15,33,54,.08);
+  --bg-page:#eef3f8;
+  --bg-card:#ffffff;
+  --bg-card-2:#f4f7fb;
+  --bg-field:#f8fafc;
+  --accent:#0284c7;
+  --accent-emerald:#059669;
+  --accent-amber:#d97706;
+  --text-primary:#0f172a;
+  --text-secondary:#475569;
+  --line:rgba(15,23,42,.13);
+  --glow:0 18px 44px rgba(15,23,42,.08);
   --scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:78px;font-size:13.8px}
+html{scroll-behavior:smooth;scroll-padding-top:78px;font-size:14px}
 body{
   font-family:'Cairo',sans-serif;
-  background:var(--bg-main);
-  color:var(--text-main);
+  background:var(--bg-page);
+  color:var(--text-primary);
   min-height:100vh;
   overflow-x:hidden;
-  font-size:.88rem;
   line-height:1.55;
   transition:background-color .25s ease,color .25s ease;
 }
-button,input,select{font:inherit;font-size:.82rem}
+button,input,select{font:inherit;font-size:.84rem}
 
-/* شريط التنقل العلوي */
-.topbar{
-  background:color-mix(in srgb,var(--bg-main) 88%,transparent);
-  backdrop-filter:blur(20px);
-  position:sticky;
-  top:0;
-  z-index:40;
-  border-bottom:1px solid var(--border);
+.nav-wrap{
+  position:sticky;top:0;z-index:45;
+  background:color-mix(in srgb,var(--bg-page) 86%,transparent);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
 }
-.topbar-inner{
-  max-width:1180px;
-  margin:auto;
-  padding:9px 18px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  flex-wrap:wrap;
+.nav-inner{
+  max-width:1160px;margin:auto;padding:10px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
 }
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text-main);user-select:none}
-.logo-badge{
-  width:36px;height:36px;border-radius:12px;
-  background:linear-gradient(145deg,var(--bg-elevated),var(--bg-input));
-  border:1px solid var(--border-strong);
-  display:grid;place-items:center;
-  box-shadow:0 8px 20px var(--emerald-soft);
+.brand-link{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text-primary);user-select:none}
+.brand-mark{
+  width:38px;height:38px;border-radius:12px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-emerald));
+  display:grid;place-items:center;color:#fff;
+  box-shadow:0 8px 20px rgba(14,165,233,.28);
 }
-.logo-plane-svg{width:19px;height:19px;fill:none;stroke:var(--emerald-bright);stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
-.logo-wordmark{display:flex;flex-direction:column;line-height:1.15}
-.logo-main-row{display:flex;align-items:center;gap:5px;font-family:'Plus Jakarta Sans','Cairo',sans-serif;font-weight:800;font-size:1.02rem;letter-spacing:.6px}
-.logo-main-row .v-emblem{color:var(--emerald-bright)}
-.logo-main-row .v-plane-inline{color:var(--gold-bright);font-size:.82rem;transform:translateY(-1px)}
-.logo-sub{font-size:.66rem;font-weight:700;color:var(--gold-soft)}
+.brand-mark svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-family:'Plus Jakarta Sans','Cairo',sans-serif;font-weight:800;font-size:1.05rem;letter-spacing:.6px}
+.brand-tag{font-size:.68rem;font-weight:700;color:var(--accent-amber)}
 
-.header-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.select-dark{
-  background:var(--bg-elevated);
-  color:var(--text-main);
-  border:1px solid var(--border);
-  border-radius:9px;
-  padding:5px 9px;
-  font-weight:700;
-  font-size:.72rem;
-  cursor:pointer;
+.nav-controls{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ctrl-select{
+  background:var(--bg-card);color:var(--text-primary);
+  border:1px solid var(--line);border-radius:10px;
+  padding:6px 10px;font-weight:700;font-size:.74rem;cursor:pointer;
   color-scheme:var(--scheme);
-  transition:border-color .2s ease;
 }
-.select-dark:hover{border-color:var(--border-strong)}
 
-/* واجهة الترويسة */
-.hero{
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  padding:42px 18px 112px;
-  color:#f5f8fc;
+.hero-banner{
+  position:relative;overflow:hidden;
+  padding:38px 18px 92px;
   background:
-    radial-gradient(circle at 82% 28%,rgba(16,185,129,.22),transparent 40%),
-    radial-gradient(circle at 15% 85%,rgba(245,158,11,.14),transparent 42%),
-    linear-gradient(130deg,#05101f 0%,#091c31 55%,#0b2538 100%);
+    radial-gradient(circle at 18% 20%,rgba(14,165,233,.24),transparent 42%),
+    radial-gradient(circle at 86% 72%,rgba(245,158,11,.18),transparent 42%),
+    linear-gradient(160deg,#06101e 0%,#0b1e36 55%,#0e2947 100%);
+  color:#f8fafc;
 }
-.hero:before{
-  content:"";
-  position:absolute;inset:0;z-index:-1;opacity:.14;
-  background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);
-  background-size:46px 46px;
-  mask-image:linear-gradient(to bottom,black,transparent);
+.hero-grid{
+  max-width:1160px;margin:auto;
+  display:grid;grid-template-columns:1.22fr .78fr;
+  gap:28px;align-items:center;
 }
-.hero-inner{
-  position:relative;z-index:2;
-  max-width:1140px;margin:auto;
-  display:grid;grid-template-columns:1.02fr .98fr;
-  align-items:center;gap:28px;min-height:305px;
-}
-.hero-copy{max-width:510px}
-.eyebrow{
+.hero-badge{
   display:inline-flex;align-items:center;gap:8px;
-  color:#34d399;font-size:.7rem;letter-spacing:.7px;
-  margin-bottom:10px;font-weight:800;
-  background:rgba(16,185,129,.1);
-  border:1px solid rgba(52,211,153,.24);
-  padding:4px 10px;border-radius:999px;
+  padding:5px 12px;border-radius:999px;
+  background:rgba(14,165,233,.14);border:1px solid rgba(56,189,248,.35);
+  color:#7dd3fc;font-size:.72rem;font-weight:800;margin-bottom:12px;
 }
-.live-dot{width:7px;height:7px;border-radius:50%;background:#10b981;box-shadow:0 0 0 4px rgba(16,185,129,.24)}
-.hero h1{
-  white-space:pre-line;
-  font-size:clamp(1.6rem,3vw,2.35rem);
-  line-height:1.2;letter-spacing:-.3px;
-  margin:0 0 11px;font-weight:800;
-}
-.hero p{margin:0;color:#b8cadb;font-size:.85rem;line-height:1.72;max-width:460px}
-.hero-actions{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
-.hero-cta{
-  display:inline-flex;align-items:center;gap:8px;
-  text-decoration:none;color:#061222;
-  background:linear-gradient(115deg,#f59e0b,#fbbf24);
-  padding:8px 15px;border-radius:10px;
-  font-weight:800;font-size:.78rem;
-  box-shadow:0 12px 24px rgba(245,158,11,.24);
-  transition:transform .2s ease,filter .2s ease;
-}
-.hero-cta:hover{transform:translateY(-1px);filter:brightness(1.04)}
-.hero-caption{color:#93abc0;font-size:.72rem}
+.pulse-dot{width:8px;height:8px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 4px rgba(56,189,248,.24)}
 
-/* البطاقة الزجاجية التفاعلية */
-.hero-visual{position:relative;min-height:300px;display:grid;place-items:center}
-.orbit{position:absolute;border:1px solid rgba(52,211,153,.18);border-radius:50%;transform:rotate(-16deg);pointer-events:none}
-.orbit-one{width:min(370px,88%);height:200px}
-.orbit-two{width:min(430px,96%);height:245px;transform:rotate(22deg);border-style:dashed;opacity:.45}
+/* العبارة في الأعلى بسطر واحد واضح */
+.hero-single-line{
+  font-size:clamp(1.35rem,2.75vw,2.15rem);
+  line-height:1.25;font-weight:800;margin-bottom:12px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.hero-banner p{color:#cbd5e1;font-size:.88rem;line-height:1.72;max-width:540px}
+.hero-btns{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
+.btn-go{
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+  background:linear-gradient(120deg,#f59e0b,#fbbf24);color:#06101e;
+  padding:9px 16px;border-radius:11px;font-weight:800;font-size:.8rem;
+  box-shadow:0 12px 24px rgba(245,158,11,.25);
+}
+.hero-mini-actions{display:flex;gap:8px;flex-wrap:wrap}
+.ghost-pill{
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  color:#f8fafc;border-radius:10px;padding:7px 11px;font-size:.72rem;font-weight:700;cursor:pointer;
+}
+.ghost-pill:hover{border-color:#38bdf8;background:rgba(14,165,233,.16)}
 
-.flight-glass{
-  position:relative;z-index:2;cursor:pointer;
-  transition:transform .24s ease,border-color .24s ease;
-  width:min(385px,93%);padding:16px 18px;border-radius:18px;
-  border:1px solid rgba(52,211,153,.36);
-  background:linear-gradient(135deg,rgba(19,43,73,.92),rgba(6,18,34,.96) 64%,rgba(11,37,56,.92));
-  box-shadow:0 24px 65px rgba(0,0,0,.52),inset 0 1px rgba(255,255,255,.15);
-  backdrop-filter:blur(16px);color:#f5f8fc;
+.ticket-panel{
+  background:linear-gradient(145deg,rgba(21,44,75,.92),rgba(8,22,41,.96));
+  border:1px solid rgba(56,189,248,.35);
+  border-radius:20px;padding:18px;
+  box-shadow:0 24px 60px rgba(0,0,0,.48);
+  cursor:pointer;transition:border-color .2s ease;
 }
-.flight-glass:hover,.flight-glass:focus-visible{border-color:#10b981;outline:none}
-.glass-top,.glass-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.glass-tag{font:700 .62rem 'Plus Jakarta Sans';letter-spacing:1.2px;color:#34d399}
-.glass-icon{
-  color:#fbbf24;font-size:.66rem;font-weight:800;
-  background:rgba(245,158,11,.14);border:1px solid rgba(251,191,36,.32);
-  padding:2px 9px;border-radius:999px;
+.ticket-panel:hover{border-color:#38bdf8}
+.ticket-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.ticket-brand{font:800 .68rem 'Plus Jakarta Sans';letter-spacing:1.2px;color:#38bdf8}
+.ticket-pill{
+  background:rgba(245,158,11,.15);border:1px solid rgba(251,191,36,.35);
+  color:#fbbf24;border-radius:999px;padding:3px 10px;font-size:.68rem;font-weight:800;
 }
-.route-labels{display:flex;align-items:center;justify-content:space-between;margin:15px 0 9px}
-.route-labels span{display:flex;flex-direction:column;gap:2px}
-.route-labels small,.glass-bottom small{font-size:.62rem;color:#9cb4c9}
-.route-labels b{font:800 1.48rem 'Plus Jakarta Sans';letter-spacing:.5px;color:#fff}
-.route-labels em{font-style:normal;font-size:.7rem;color:#b8cadb}
-.route-destination{text-align:right}
-.route-plane{position:relative;color:#34d399;font-size:.98rem;flex:1;text-align:center}
-.route-plane i{display:block;border-top:1px dashed rgba(52,211,153,.55);position:absolute;top:50%;left:8px;right:8px;z-index:-1}
-.route-line{height:1px;background:linear-gradient(90deg,transparent,rgba(52,211,153,.45),transparent);margin-bottom:8px}
-.glass-bottom b{display:block;color:#fff;font-size:.76rem;margin-top:2px}
-.round-stamp{
-  width:28px;height:28px;border:1px solid rgba(251,191,36,.6);
-  border-radius:50%;display:grid;place-items:center;
-  color:#fbbf24;font:800 .84rem 'Plus Jakarta Sans';flex-shrink:0;
+.ticket-route{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}
+.ticket-stop{display:flex;flex-direction:column;gap:2px}
+.ticket-stop small{font-size:.65rem;color:#94a3b8}
+.ticket-stop b{font:800 1.55rem 'Plus Jakarta Sans';color:#fff;letter-spacing:.6px}
+.ticket-stop em{font-style:normal;font-size:.72rem;color:#cbd5e1}
+.ticket-track{flex:1;display:flex;align-items:center;gap:6px;color:#38bdf8;font-size:1rem}
+.ticket-track span{flex:1;border-top:1.5px dashed rgba(56,189,248,.5)}
+.ticket-foot{
+  border-top:1px solid rgba(255,255,255,.1);padding-top:10px;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+}
+.ticket-foot small{display:block;font-size:.65rem;color:#94a3b8}
+.ticket-foot b{font-size:.78rem;color:#f8fafc}
+.ticket-badge-v{
+  width:30px;height:30px;border-radius:9px;
+  background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.45);
+  color:#34d399;font:800 .9rem 'Plus Jakarta Sans';display:grid;place-items:center;
 }
 
-.popular-cities-box{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.12)}
-.popular-cities-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:.66rem;color:#b8cadb;font-weight:700;gap:6px;flex-wrap:wrap}
-.popular-target-btn{
-  background:rgba(16,185,129,.16);border:1px solid rgba(16,185,129,.42);
-  color:#34d399;border-radius:7px;padding:2px 7px;font-size:.63rem;font-weight:800;cursor:pointer;
+.hubs-drawer{margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12)}
+.hubs-drawer-top{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px;font-size:.68rem;color:#cbd5e1;font-weight:700}
+.hubs-target-btn{
+  background:rgba(14,165,233,.18);border:1px solid rgba(56,189,248,.4);
+  color:#7dd3fc;border-radius:7px;padding:2px 8px;font-size:.65rem;font-weight:800;cursor:pointer;
 }
-.popular-cities-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
-.pop-city-btn{
-  background:rgba(6,18,34,.8);border:1px solid rgba(255,255,255,.12);
-  border-radius:8px;padding:5px 6px;color:#f5f8fc;cursor:pointer;
-  display:flex;flex-direction:column;align-items:flex-start;gap:1px;transition:.18s ease;
+.hubs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.hub-chip{
+  background:rgba(7,18,34,.82);border:1px solid rgba(255,255,255,.12);
+  border-radius:9px;padding:6px 7px;color:#fff;cursor:pointer;
+  display:flex;flex-direction:column;align-items:flex-start;gap:1px;transition:.15s ease;
 }
-.pop-city-btn:hover{border-color:#10b981;background:rgba(16,185,129,.22)}
-.pop-city-btn strong{font-size:.7rem;font-weight:800}
-.pop-city-btn span{font-size:.6rem;color:#fbbf24;font-family:'Plus Jakarta Sans'}
+.hub-chip:hover{border-color:#38bdf8;background:rgba(14,165,233,.22)}
+.hub-chip strong{font-size:.72rem;font-weight:800}
+.hub-chip span{font-size:.62rem;color:#fbbf24;font-family:'Plus Jakarta Sans'}
 
-.floating-chip{
-  position:absolute;z-index:3;display:flex;align-items:center;gap:7px;
-  padding:6px 10px;border-radius:11px;
-  background:rgba(8,26,46,.92);border:1px solid rgba(52,211,153,.28);
-  box-shadow:0 12px 26px rgba(0,0,0,.34);backdrop-filter:blur(12px);
-  color:#fff;font:inherit;text-align:right;cursor:pointer;transition:border-color .2s ease;
+.search-shell{
+  position:relative;z-index:12;
+  max-width:1160px;margin:-48px auto 0;padding:20px;
+  background:var(--bg-card);border:1px solid var(--line);
+  border-radius:22px;box-shadow:var(--glow);
 }
-.floating-chip:hover{border-color:#10b981}
-.floating-chip>span{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;background:rgba(16,185,129,.16);color:#34d399;font-size:.84rem}
-.floating-chip b,.floating-chip small{display:block}
-.floating-chip b{font-size:.7rem;color:#f6fbff}
-.floating-chip small{font-size:.6rem;color:#9cb4c9}
-.chip-top{top:0;right:0}
-.chip-bottom{bottom:0;left:0}
-
-/* بطاقة البحث الرئيسية */
-.search-card{
-  position:relative;z-index:10;
-  max-width:1140px;margin:-56px auto 0;padding:18px;
-  background:var(--bg-surface);
-  border:1px solid var(--border);
-  border-radius:20px;
-  box-shadow:var(--shadow);
-}
-.search-top-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:13px}
-.tabs-row{display:grid;grid-template-columns:1.38fr 1fr;gap:8px;flex:1;min-width:260px}
-.flight-klook-pair{
+.top-mode-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.mode-groups{display:grid;grid-template-columns:1.35fr 1fr;gap:8px;flex:1;min-width:260px}
+.mode-pair{
   display:grid;grid-template-columns:1fr 1fr;gap:6px;
-  background:var(--bg-input);border:1px solid var(--border);
-  padding:4px;border-radius:11px;
+  background:var(--bg-field);border:1px solid var(--line);padding:4px;border-radius:12px;
 }
-.hotel-tab-box{
-  background:var(--bg-input);border:1px solid var(--border);
-  padding:4px;border-radius:11px;display:flex;
+.mode-single{
+  background:var(--bg-field);border:1px solid var(--line);padding:4px;border-radius:12px;display:flex;
 }
-.tab{
-  border:0;border-radius:8px;background:transparent;
-  color:var(--text-muted);padding:7px 8px;
-  font-weight:800;font-size:.75rem;cursor:pointer;white-space:nowrap;width:100%;
-  transition:background-color .2s ease,color .2s ease;
+.mode-tab{
+  border:0;border-radius:9px;background:transparent;color:var(--text-secondary);
+  padding:8px 10px;font-weight:800;font-size:.78rem;cursor:pointer;width:100%;white-space:nowrap;
 }
-.tab.active{background:linear-gradient(110deg,var(--emerald-dark),var(--emerald));color:#fff}
-.klook-side-btn{
-  border:0;border-radius:8px;
-  background:linear-gradient(110deg,#f59e0b,#fbbf24);
-  color:#061222;padding:7px 8px;font-weight:800;font-size:.73rem;
-  cursor:pointer;white-space:nowrap;width:100%;
-  box-shadow:0 4px 12px rgba(245,158,11,.2);
-  transition:filter .2s ease;
+.mode-tab.active{background:linear-gradient(120deg,var(--accent),var(--accent-emerald));color:#fff}
+.klook-action-tab{
+  border:0;border-radius:9px;background:linear-gradient(120deg,#f59e0b,#fbbf24);
+  color:#06101e;padding:8px 10px;font-weight:800;font-size:.76rem;cursor:pointer;width:100%;white-space:nowrap;
 }
-.klook-side-btn:hover{filter:brightness(1.05)}
 
-.weather-pill{
+.weather-box{
   display:inline-flex;align-items:center;gap:6px;
-  background:var(--bg-input);border:1px solid var(--border);
-  border-radius:10px;padding:6px 11px;font-size:.7rem;font-weight:700;
+  background:var(--bg-field);border:1px solid var(--line);
+  border-radius:11px;padding:7px 12px;font-size:.74rem;font-weight:700;
 }
-.weather-temp{color:var(--gold-bright);font-weight:800;direction:ltr}
+.weather-deg{color:var(--accent-amber);font-weight:800;direction:ltr}
 
-.trip-types{display:flex;gap:12px;margin-bottom:11px;flex-wrap:wrap;align-items:center;justify-content:space-between}
-.trip-types-left{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.trip-types label{display:flex;align-items:center;gap:5px;color:var(--text-muted);font-size:.74rem;font-weight:700;cursor:pointer}
-.trip-types input{accent-color:var(--emerald)}
-.geo-status-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:.68rem;color:var(--text-muted)}
-.geo-btn{
-  background:var(--bg-elevated);color:var(--emerald-bright);
-  border:1px solid var(--border-strong);border-radius:7px;
-  padding:3px 8px;font-size:.66rem;font-weight:800;cursor:pointer;
+/* أزرار ذهاب وإياب / ذهاب فقط أكثر بروزاً */
+.sub-options{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.trip-prominent-group{
+  display:inline-flex;gap:8px;padding:4px;
+  background:var(--bg-field);border:1.5px solid var(--line);border-radius:13px;
 }
-.geo-btn:hover{background:var(--emerald-soft)}
+.trip-pill-btn{
+  position:relative;display:inline-flex;align-items:center;gap:7px;
+  padding:8px 15px;border-radius:10px;cursor:pointer;
+  font-size:.82rem;font-weight:800;color:var(--text-secondary);
+  background:transparent;border:1.5px solid transparent;
+  transition:all .18s ease;user-select:none;
+}
+.trip-pill-btn input{
+  position:absolute;opacity:0;pointer-events:none;width:0;height:0;
+}
+.trip-pill-btn:hover{
+  color:var(--text-primary);background:var(--bg-card-2);
+}
+.trip-pill-btn.active{
+  background:linear-gradient(120deg,var(--accent),var(--accent-emerald));
+  color:#fff;border-color:rgba(255,255,255,.28);
+  box-shadow:0 6px 18px rgba(14,165,233,.32);
+}
 
-.route-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;margin-bottom:11px}
-.field{
-  background:var(--bg-input);border:1px solid var(--border);
-  border-radius:12px;padding:8px 11px;min-width:0;position:relative;
+.location-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.72rem;color:var(--text-secondary)}
+.locate-btn{
+  background:var(--bg-card-2);color:var(--accent);
+  border:1px solid var(--line);border-radius:9px;
+  padding:5px 10px;font-size:.7rem;font-weight:800;cursor:pointer;
+}
+.locate-btn:hover{border-color:var(--accent)}
+
+.inputs-2col{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;margin-bottom:12px}
+.input-card{
+  background:var(--bg-field);border:1px solid var(--line);
+  border-radius:13px;padding:9px 12px;position:relative;min-width:0;
   transition:border-color .2s ease,box-shadow .2s ease;
 }
-.field:focus-within{border-color:var(--emerald);box-shadow:0 0 0 2px var(--emerald-soft)}
-.field label{display:block;color:var(--text-muted);font-size:.68rem;font-weight:700;margin-bottom:2px}
-.field input,.field select{
+.input-card:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px rgba(14,165,233,.14)}
+.input-card label{display:block;font-size:.7rem;font-weight:700;color:var(--text-secondary);margin-bottom:3px}
+.input-card input,.input-card select{
   width:100%;border:0;outline:0;background:transparent;
-  color:var(--text-main);font-weight:700;font-size:.82rem;
-  min-height:22px;color-scheme:var(--scheme);
+  color:var(--text-primary);font-weight:700;font-size:.84rem;min-height:22px;
+  color-scheme:var(--scheme);
 }
-.field input::placeholder{color:var(--text-muted);opacity:.7;font-weight:500;font-size:.74rem}
-.swap{
-  position:absolute;z-index:4;left:50%;top:50%;
-  transform:translate(-50%,-50%);width:30px;height:30px;
-  border:1px solid var(--border);border-radius:50%;
-  background:var(--bg-elevated);color:var(--gold-bright);
-  font-size:.88rem;cursor:pointer;box-shadow:0 5px 14px rgba(0,0,0,.3);
-}
-
-.suggest-dropdown{
-  position:absolute;top:calc(100% + 5px);inset-inline:0;
-  background:var(--bg-surface);border:1px solid var(--border);
-  border-radius:12px;max-height:245px;overflow-y:auto;
-  z-index:50;box-shadow:0 16px 36px rgba(0,0,0,.44);
-}
-.suggest-group-title{
-  padding:5px 10px;font-size:.64rem;font-weight:800;
-  color:var(--gold-bright);background:var(--bg-elevated);
-  border-bottom:1px solid var(--border);
-}
-.suggest-item{
-  padding:7px 10px;display:flex;justify-content:space-between;
-  align-items:center;gap:8px;cursor:pointer;
-  border-bottom:1px solid var(--border);font-size:.74rem;
-}
-.suggest-item:last-child{border-bottom:none}
-.suggest-item:hover{background:var(--emerald-soft)}
-.suggest-main{font-weight:800;color:var(--text-main)}
-.suggest-sub{font-size:.64rem;color:var(--text-muted)}
-.suggest-code{
-  background:var(--bg-elevated);color:var(--emerald-bright);
-  font-weight:800;font-size:.64rem;padding:2px 6px;
-  border-radius:5px;direction:ltr;white-space:nowrap;
+.swap-btn{
+  position:absolute;z-index:5;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:32px;height:32px;border-radius:50%;
+  background:var(--bg-card-2);border:1px solid var(--line);
+  color:var(--accent-amber);font-size:.92rem;cursor:pointer;
+  box-shadow:0 6px 16px rgba(0,0,0,.25);
 }
 
-.date-prices-box{background:var(--bg-input);border:1px solid var(--border);border-radius:12px;padding:8px;margin-bottom:11px}
-.date-prices-top{display:flex;justify-content:space-between;align-items:center;padding:0 4px 5px;font-size:.68rem;color:var(--text-muted);font-weight:700;gap:8px;flex-wrap:wrap}
-.date-strip{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
-.date-strip::-webkit-scrollbar{display:none}
-.date-pill{flex:1 0 86px;padding:5px 7px;border-radius:9px;border:0;background:transparent;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;transition:.2s ease}
-.date-pill:hover:not(.active){background:var(--bg-elevated)}
-.date-pill .d-lbl{font-size:.62rem;font-weight:700;color:var(--text-muted);direction:ltr}
-.date-pill .d-prc{font-size:.78rem;font-weight:800;color:var(--emerald-bright);direction:ltr}
-.date-pill.active{background:linear-gradient(110deg,var(--emerald-dark),var(--emerald))}
-.date-pill.active .d-lbl,.date-pill.active .d-prc{color:#fff}
+.dropdown-menu{
+  position:absolute;top:calc(100% + 6px);inset-inline:0;
+  background:var(--bg-card);border:1px solid var(--line);
+  border-radius:13px;max-height:265px;overflow-y:auto;
+  z-index:55;box-shadow:0 18px 40px rgba(0,0,0,.42);
+}
+.menu-section-lbl{
+  padding:6px 11px;font-size:.66rem;font-weight:800;
+  color:var(--accent-amber);background:var(--bg-card-2);
+  border-bottom:1px solid var(--line);
+}
+.menu-option{
+  padding:8px 11px;display:flex;justify-content:space-between;align-items:center;gap:8px;
+  cursor:pointer;border-bottom:1px solid var(--line);font-size:.76rem;
+}
+.menu-option:last-child{border-bottom:none}
+.menu-option:hover{background:rgba(14,165,233,.12)}
+.opt-title{font-weight:800;color:var(--text-primary)}
+.opt-sub{font-size:.66rem;color:var(--text-secondary)}
+.opt-iata{
+  background:var(--bg-card-2);color:var(--accent);
+  font-weight:800;font-size:.66rem;padding:2px 7px;border-radius:6px;direction:ltr;
+}
 
-.details{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:9px;margin-bottom:11px}
-.details.oneway{grid-template-columns:1fr 1.25fr}
-.pax-row{display:flex;gap:6px;align-items:center}
-.pax-custom-input{max-width:70px;border:1px solid var(--border)!important;border-radius:7px!important;padding:2px 6px!important;text-align:center}
+.strip-panel{background:var(--bg-field);border:1px solid var(--line);border-radius:13px;padding:9px;margin-bottom:12px}
+.strip-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:0 4px 6px;font-size:.7rem;font-weight:700;color:var(--text-secondary)}
+.strip-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.strip-row::-webkit-scrollbar{display:none}
+.day-card{
+  flex:1 0 88px;padding:6px 8px;border-radius:10px;border:0;background:transparent;
+  cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;
+}
+.day-card:hover:not(.active){background:var(--bg-card-2)}
+.day-card .d-date{font-size:.64rem;font-weight:700;color:var(--text-secondary);direction:ltr}
+.day-card .d-cost{font-size:.8rem;font-weight:800;color:var(--accent-emerald);direction:ltr}
+.day-card.active{background:linear-gradient(120deg,var(--accent),var(--accent-emerald))}
+.day-card.active .d-date,.day-card.active .d-cost{color:#fff}
 
-.forecast-box{background:var(--bg-input);border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:12px}
-.forecast-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
-.forecast-title{font-size:.74rem;font-weight:800}
-.horizon-switch{display:inline-flex;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;padding:2px;gap:2px}
-.horizon-btn{border:0;background:transparent;color:var(--text-muted);padding:3px 8px;border-radius:6px;font-size:.68rem;font-weight:800;cursor:pointer}
-.horizon-btn.active{background:linear-gradient(110deg,var(--emerald-dark),var(--emerald));color:#fff}
-.forecast-summary{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:7px}
-.f-stat{background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;padding:5px 7px}
-.f-stat small{display:block;font-size:.62rem;color:var(--text-muted)}
-.f-stat b{font-size:.8rem;font-weight:800;direction:ltr;display:inline-block;margin-top:1px}
-.f-stat.cheapest b{color:var(--emerald-bright)}
-.forecast-days{display:flex;gap:5px;overflow-x:auto;padding-bottom:2px}
-.f-day-chip{flex:0 0 auto;background:var(--bg-surface);border:1px solid var(--border);border-radius:8px;padding:4px 7px;cursor:pointer;text-align:center}
-.f-day-chip:hover,.f-day-chip.selected{border-color:var(--emerald);background:var(--emerald-soft)}
-.f-day-chip span{display:block;font-size:.6rem;color:var(--text-muted);direction:ltr}
-.f-day-chip strong{display:block;font-size:.7rem;color:var(--emerald-bright);direction:ltr}
+.meta-3col{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:10px;margin-bottom:12px}
+.meta-3col.single-trip{grid-template-columns:1fr 1.25fr}
+.pax-wrap{display:flex;gap:6px;align-items:center}
+.pax-num{max-width:74px;border:1px solid var(--line)!important;border-radius:8px!important;padding:3px 6px!important;text-align:center}
 
-.primary{
-  width:100%;border:0;border-radius:11px;
-  background:linear-gradient(110deg,var(--emerald-dark),var(--emerald));
-  color:#fff;font-weight:800;font-size:.88rem;padding:11px;
-  cursor:pointer;box-shadow:0 10px 22px var(--emerald-soft);
+.forecast-panel{background:var(--bg-field);border:1px solid var(--line);border-radius:13px;padding:11px 12px;margin-bottom:13px}
+.forecast-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.forecast-heading{font-size:.76rem;font-weight:800}
+.range-toggle{display:inline-flex;background:var(--bg-card);border:1px solid var(--line);border-radius:9px;padding:2px;gap:2px}
+.range-btn{border:0;background:transparent;color:var(--text-secondary);padding:4px 9px;border-radius:7px;font-size:.7rem;font-weight:800;cursor:pointer}
+.range-btn.active{background:linear-gradient(120deg,var(--accent),var(--accent-emerald));color:#fff}
+.summary-3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:8px}
+.sum-box{background:var(--bg-card);border:1px solid var(--line);border-radius:9px;padding:6px 8px}
+.sum-box small{display:block;font-size:.64rem;color:var(--text-secondary)}
+.sum-box b{font-size:.82rem;font-weight:800;direction:ltr;display:inline-block;margin-top:2px}
+.sum-box.best-price b{color:var(--accent-emerald)}
+.chips-scroll{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.price-chip{
+  flex:0 0 auto;background:var(--bg-card);border:1px solid var(--line);
+  border-radius:9px;padding:5px 8px;cursor:pointer;text-align:center;
+}
+.price-chip:hover,.price-chip.selected{border-color:var(--accent);background:rgba(14,165,233,.14)}
+.price-chip span{display:block;font-size:.62rem;color:var(--text-secondary);direction:ltr}
+.price-chip strong{display:block;font-size:.72rem;color:var(--accent-emerald);direction:ltr}
+
+.submit-btn{
+  width:100%;border:0;border-radius:12px;
+  background:linear-gradient(120deg,var(--accent),var(--accent-emerald));
+  color:#fff;font-weight:800;font-size:.9rem;padding:12px;
+  cursor:pointer;box-shadow:0 10px 24px rgba(14,165,233,.25);
   transition:filter .2s ease,transform .2s ease;
 }
-.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
-.panel-hidden{display:none!important}
+.submit-btn:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.hidden-box{display:none!important}
 
-.smart-hotel-upsell{
-  margin-top:11px;padding:10px 12px;border-radius:12px;
-  background:linear-gradient(120deg,var(--bg-elevated),var(--bg-input));
-  border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);
-  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+.upsell-banner{
+  margin-top:12px;padding:11px 13px;border-radius:13px;
+  background:linear-gradient(120deg,var(--bg-card-2),var(--bg-field));
+  border:1px solid rgba(245,158,11,.42);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
 }
-.upsell-info{display:flex;align-items:flex-start;gap:8px;flex:1;min-width:210px}
-.upsell-icon{width:30px;height:30px;border-radius:8px;background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.35);display:grid;place-items:center;font-size:.9rem;flex-shrink:0}
-.upsell-text strong{display:block;font-size:.78rem;font-weight:800;color:var(--text-main);margin-bottom:1px}
-.upsell-text span{display:block;font-size:.68rem;color:var(--text-muted);line-height:1.45}
-.upsell-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.upsell-btn-primary{border:0;border-radius:8px;background:linear-gradient(110deg,#f59e0b,#fbbf24);color:#061222;font-weight:800;font-size:.72rem;padding:6px 10px;cursor:pointer}
-.upsell-btn-secondary{border:1px solid var(--border);border-radius:8px;background:var(--bg-surface);color:var(--text-main);font-weight:700;font-size:.68rem;padding:6px 9px;cursor:pointer}
-.upsell-close{border:0;background:transparent;color:var(--text-muted);font-size:1rem;cursor:pointer;padding:2px 4px;line-height:1}
-
-/* الوجهات الشائعة */
-.content{max-width:1140px;margin:34px auto 48px;padding:0 16px}
-.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:12px;gap:10px;flex-wrap:wrap}
-.section-head h2{font-size:1rem;font-weight:800}
-.section-head p{font-size:.72rem;color:var(--text-muted)}
-.destinations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.destination{
-  background:var(--bg-surface);border:1px solid var(--border);
-  border-radius:14px;padding:12px;text-align:right;cursor:pointer;
-  color:var(--text-main);transition:border-color .2s ease,transform .2s ease;
+.upsell-left{display:flex;align-items:flex-start;gap:9px;flex:1;min-width:210px}
+.upsell-badge{
+  width:32px;height:32px;border-radius:9px;
+  background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.35);
+  display:grid;place-items:center;font-size:.95rem;flex-shrink:0;
 }
-html[dir="ltr"] .destination{text-align:left}
-.destination:hover{border-color:var(--emerald);transform:translateY(-2px)}
-.destination strong{display:block;font-size:.84rem;margin-bottom:3px}
-.destination span{display:block;color:var(--text-muted);font-size:.68rem;line-height:1.5}
-.destination em{display:inline-block;margin-top:7px;color:var(--gold-bright);font-style:normal;font-size:.7rem;font-weight:800}
+.upsell-copy strong{display:block;font-size:.8rem;font-weight:800}
+.upsell-copy span{display:block;font-size:.7rem;color:var(--text-secondary)}
+.upsell-btns{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.btn-klook-gold{border:0;border-radius:9px;background:linear-gradient(120deg,#f59e0b,#fbbf24);color:#06101e;font-weight:800;font-size:.74rem;padding:7px 11px;cursor:pointer}
+.btn-hotel-alt{border:1px solid var(--line);border-radius:9px;background:var(--bg-card);color:var(--text-primary);font-weight:700;font-size:.7rem;padding:7px 10px;cursor:pointer}
+.btn-dismiss{border:0;background:transparent;color:var(--text-secondary);font-size:1.05rem;cursor:pointer;padding:2px 5px}
 
-footer{background:#040d19;border-top:1px solid #193148;color:#8fa5b8;text-align:center;padding:16px 12px;font-size:.72rem}
-footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
+.routes-section{max-width:1160px;margin:34px auto 48px;padding:0 16px}
+.routes-head{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.routes-head h2{font-size:1.05rem;font-weight:800}
+.routes-head p{font-size:.74rem;color:var(--text-secondary)}
+.routes-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.route-card{
+  background:var(--bg-card);border:1px solid var(--line);border-radius:15px;
+  padding:14px;text-align:right;cursor:pointer;color:var(--text-primary);
+  transition:border-color .2s ease,transform .2s ease;
+}
+html[dir="ltr"] .route-card{text-align:left}
+.route-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.route-card strong{display:block;font-size:.88rem;margin-bottom:4px}
+.route-card span{display:block;font-size:.7rem;color:var(--text-secondary)}
+.route-card em{display:inline-block;margin-top:8px;font-style:normal;font-size:.72rem;font-weight:800;color:var(--accent-amber)}
 
-/* اختصار الواتساب العائم المتحرك */
+footer{background:#050c17;border-top:1px solid #162a42;color:#94a3b8;text-align:center;padding:17px 12px;font-size:.74rem}
+footer b{color:#38bdf8;font-family:'Plus Jakarta Sans'}
+
+/* اختصار الواتساب العائم */
 @keyframes waFloat{
   0%,100%{transform:translateY(0) scale(1)}
   50%{transform:translateY(-5px) scale(1.04)}
@@ -441,86 +393,65 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
   100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}
 }
 .whatsapp-float{
-  position:fixed;
-  bottom:18px;
-  inset-inline-start:16px;
-  z-index:60;
-  width:50px;
-  height:50px;
-  border-radius:50%;
-  background:linear-gradient(135deg,#25d366,#128c7e);
-  color:#fff;
-  display:grid;
-  place-items:center;
-  text-decoration:none;
+  position:fixed;bottom:18px;inset-inline-start:16px;z-index:60;
+  width:50px;height:50px;border-radius:50%;
+  background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;
+  display:grid;place-items:center;text-decoration:none;
   animation:waFloat 2.8s ease-in-out infinite, waPulse 2.4s infinite;
   border:2px solid rgba(255,255,255,.26);
 }
 .whatsapp-float svg{width:25px;height:25px;fill:currentColor}
 
-/* إحصائيات الزوار للمالك فقط */
 .owner-stats-box{
-  position:fixed;
-  bottom:18px;
-  inset-inline-end:16px;
-  z-index:65;
-  width:218px;
-  background:var(--bg-surface);
-  border:1px solid var(--border-strong);
-  border-radius:12px;
-  padding:9px 10px;
-  box-shadow:0 14px 34px rgba(0,0,0,.45);
-  font-size:.68rem;
+  position:fixed;bottom:18px;inset-inline-end:16px;z-index:65;
+  width:218px;background:var(--bg-card);border:1px solid var(--accent);
+  border-radius:13px;padding:10px;box-shadow:0 16px 36px rgba(0,0,0,.45);font-size:.7rem;
 }
-.owner-stats-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:800;color:var(--emerald-bright)}
-.owner-stats-close{border:0;background:transparent;color:var(--text-muted);font-size:.9rem;cursor:pointer;line-height:1}
+.owner-stats-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:800;color:var(--accent)}
+.owner-stats-close{border:0;background:transparent;color:var(--text-secondary);font-size:.95rem;cursor:pointer}
 .owner-stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;text-align:center}
-.owner-stat-cell{background:var(--bg-input);border:1px solid var(--border);border-radius:8px;padding:5px 3px}
-.owner-stat-cell b{display:block;font-size:.84rem;color:var(--gold-bright);font-family:'Plus Jakarta Sans'}
-.owner-stat-cell span{display:block;font-size:.58rem;color:var(--text-muted)}
+.owner-stat-cell{background:var(--bg-field);border:1px solid var(--line);border-radius:8px;padding:5px 3px}
+.owner-stat-cell b{display:block;font-size:.85rem;color:var(--accent-amber);font-family:'Plus Jakarta Sans'}
+.owner-stat-cell span{display:block;font-size:.58rem;color:var(--text-secondary)}
 
-@media(max-width:900px){
-  .hero{padding:34px 14px 92px}
-  .hero-inner{grid-template-columns:1fr;gap:20px;min-height:0;text-align:center}
-  .hero-copy{margin:auto}
-  .hero-actions{justify-content:center}
-  .hero-visual{min-height:255px;width:100%;max-width:430px;margin:auto}
-  .search-card{margin:-48px 10px 0;padding:14px}
-  .tabs-row{grid-template-columns:1fr}
-  .destinations{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:920px){
+  .hero-banner{padding:32px 14px 86px}
+  .hero-grid{grid-template-columns:1fr;gap:20px;text-align:center}
+  .hero-single-line{white-space:normal;font-size:clamp(1.45rem,5.2vw,2rem)}
+  .hero-banner p{margin:auto}
+  .hero-btns{justify-content:center}
+  .search-shell{margin:-44px 10px 0;padding:14px}
+  .mode-groups{grid-template-columns:1fr}
+  .routes-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:640px){
-  html{font-size:12.8px}
-  .topbar-inner{padding:8px 10px}
-  .popular-cities-grid{grid-template-columns:repeat(2,1fr)}
-  .route-grid{grid-template-columns:1fr;gap:8px}
-  .swap{left:18px;top:50%;transform:translate(-50%,-50%) rotate(90deg)}
-  .details,.details.oneway{grid-template-columns:1fr 1fr;gap:8px}
-  .details .passengers,.details.oneway .passengers{grid-column:span 2}
-  .forecast-summary{grid-template-columns:1fr}
-  .destinations{grid-template-columns:1fr}
-  .whatsapp-float{width:46px;height:46px;bottom:14px;inset-inline-start:14px}
-  .whatsapp-float svg{width:23px;height:23px}
-  .owner-stats-box{width:198px;bottom:14px;inset-inline-end:14px}
+  html{font-size:13px}
+  .hubs-grid{grid-template-columns:repeat(2,1fr)}
+  .inputs-2col{grid-template-columns:1fr;gap:8px}
+  .swap-btn{left:18px;top:50%;transform:translate(-50%,-50%) rotate(90deg)}
+  .meta-3col,.meta-3col.single-trip{grid-template-columns:1fr 1fr;gap:8px}
+  .meta-3col .passengers,.meta-3col.single-trip .passengers{grid-column:span 2}
+  .summary-3{grid-template-columns:1fr}
+  .routes-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
-<header class="topbar">
- <div class="topbar-inner">
-  <a class="brand" href="#" id="brandLogoBtn" aria-label="VAYORA home">
-   <span class="logo-badge" aria-hidden="true">
-    <svg class="logo-plane-svg" viewBox="0 0 24 24">
+<header class="nav-wrap">
+ <div class="nav-inner">
+  <a class="brand-link" href="#" id="brandLogoBtn" aria-label="VAYORA home">
+   <span class="brand-mark" aria-hidden="true">
+    <svg viewBox="0 0 24 24">
      <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
     </svg>
    </span>
-   <span class="logo-wordmark">
-    <span class="logo-main-row"><span class="v-emblem">VAYORA</span><span class="v-plane-inline">✈</span></span>
-    <span class="logo-sub" id="i18n_logo_sub">ڤايورا اختر رحلتك بذكاء</span>
+   <span class="brand-text">
+    <span class="brand-name">VAYORA ✈</span>
+    <span class="brand-tag" id="i18n_logo_sub">ڤايورا اختر رحلتك بذكاء</span>
    </span>
   </a>
-  <div class="header-actions">
-   <select id="langSelect" class="select-dark" aria-label="Language">
+  <div class="nav-controls">
+   <select id="langSelect" class="ctrl-select" aria-label="Language">
     <option value="ar">🇸🇾 العربية</option>
     <option value="en">🇺🇸 English</option>
     <option value="tr">🇹🇷 Türkçe</option>
@@ -528,12 +459,12 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
     <option value="ru">🇷🇺 Русский</option>
     <option value="zh">🇨🇳 中文</option>
    </select>
-   <select id="themeMode" class="select-dark" aria-label="Theme">
+   <select id="themeMode" class="ctrl-select" aria-label="Theme">
     <option value="system" id="i18n_theme_sys">🌓 تلقائي</option>
     <option value="dark" id="i18n_theme_dark">🌙 داكن</option>
     <option value="light" id="i18n_theme_light">☀️ فاتح</option>
    </select>
-   <select id="currency" class="select-dark" aria-label="Currency">
+   <select id="currency" class="ctrl-select" aria-label="Currency">
     <option value="USD">USD $</option>
     <option value="TRY">TRY ₺</option>
     <option value="EUR">EUR €</option>
@@ -544,172 +475,174 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
  </div>
 </header>
 
-<section class="hero">
- <div class="hero-inner">
-  <div class="hero-copy">
-   <div class="eyebrow"><span class="live-dot"></span><span id="i18n_eyebrow">ڤايورا اختر رحلتك بذكاء</span></div>
-   <h1 id="i18n_hero_h1">العالم أقرب
-مما تتخيّل</h1>
+<section class="hero-banner">
+ <div class="hero-grid">
+  <div>
+   <div class="hero-badge"><span class="pulse-dot"></span><span id="i18n_eyebrow">ڤايورا اختر رحلتك بذكاء</span></div>
+   <h1 class="hero-single-line" id="i18n_hero_h1">العالم أقرب مما تتخيّل</h1>
    <p id="i18n_hero_p">طيران، فنادق، وأنشطة وعروض Klook بين دول العالم ومختلف الوجهات في مكان واحد.</p>
-   <div class="hero-actions">
-    <a href="#booking" class="hero-cta" id="i18n_hero_cta">ابدأ البحث الآن ↙</a>
-    <span class="hero-caption" id="i18n_hero_cap">ڤايورا اختر رحلتك بذكاء</span>
+   <div class="hero-btns">
+    <a href="#booking" class="btn-go" id="i18n_hero_cta">ابدأ البحث الآن ↙</a>
+    <div class="hero-mini-actions">
+     <button type="button" class="ghost-pill" onclick="exploreDestinations()"><span id="i18n_chip1_b">اكتشف أكثر</span> · <span id="i18n_chip1_s">جميع الدول</span></button>
+     <button type="button" class="ghost-pill" onclick="startYourWay()">VAYORA · <span id="i18n_chip2_s">اختر رحلتك بذكاء</span></button>
+    </div>
    </div>
   </div>
 
-  <div class="hero-visual">
-   <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-
-   <div class="flight-glass" id="glassCard" role="button" tabindex="0" onclick="togglePopularCities(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePopularCities(event)}">
-    <div class="glass-top">
-     <span class="glass-tag">VAYORA · ڤايورا</span>
-     <span class="glass-icon" id="glassToggleBadge">الوجهات الشائعة ▾</span>
-    </div>
-    <div class="route-labels">
-     <span><small id="i18n_card_from">من</small><b id="cardFromCode">IST</b><em id="cardFromName">مطار إسطنبول</em></span>
-     <span class="route-plane">✈<i></i></span>
-     <span class="route-destination"><small id="i18n_card_to">إلى</small><b id="cardToCode">DXB</b><em id="cardToName">مطار دبي الدولي</em></span>
-    </div>
-    <div class="route-line"></div>
-    <div class="glass-bottom">
-     <span><small id="i18n_card_tag_lbl">شعارنا</small><b id="i18n_card_tag_val">ڤايورا اختر رحلتك بذكاء</b></span>
-     <span class="round-stamp">V</span>
-    </div>
-
-    <div class="popular-cities-box panel-hidden" id="popularCitiesBox" onclick="event.stopPropagation()">
-     <div class="popular-cities-head">
-      <span id="i18n_pop_title">المدن والمطارات الأكثر طلباً:</span>
-      <button type="button" class="popular-target-btn" id="targetFieldBtn" onclick="switchPopularTarget()">إلى: الوجهة ⇄</button>
-     </div>
-     <div class="popular-cities-grid" id="popularCitiesGrid"></div>
-    </div>
+  <div class="ticket-panel" id="glassCard" role="button" tabindex="0" onclick="togglePopularCities(event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePopularCities(event)}">
+   <div class="ticket-head">
+    <span class="ticket-brand">VAYORA · BOARDING PASS</span>
+    <span class="ticket-pill" id="glassToggleBadge">الوجهات الشائعة ▾</span>
+   </div>
+   <div class="ticket-route">
+    <div class="ticket-stop"><small id="i18n_card_from">من</small><b id="cardFromCode">IST</b><em id="cardFromName">مطار إسطنبول</em></div>
+    <div class="ticket-track"><span></span>✈<span></span></div>
+    <div class="ticket-stop" style="text-align:left"><small id="i18n_card_to">إلى</small><b id="cardToCode">DXB</b><em id="cardToName">مطار دبي الدولي</em></div>
+   </div>
+   <div class="ticket-foot">
+    <div><small id="i18n_card_tag_lbl">شعارنا</small><b id="i18n_card_tag_val">ڤايورا اختر رحلتك بذكاء</b></div>
+    <span class="ticket-badge-v">V</span>
    </div>
 
-   <button class="floating-chip chip-top" type="button" onclick="exploreDestinations()"><span>✧</span><div><b id="i18n_chip1_b">اكتشف أكثر</b><small id="i18n_chip1_s">جميع الدول</small></div></button>
-   <button class="floating-chip chip-bottom" type="button" onclick="startYourWay()"><span>✈</span><div><b>VAYORA</b><small id="i18n_chip2_s">اختر رحلتك بذكاء</small></div></button>
+   <div class="hubs-drawer hidden-box" id="popularCitiesBox" onclick="event.stopPropagation()">
+    <div class="hubs-drawer-top">
+     <span id="i18n_pop_title">المدن والمطارات الأكثر طلباً:</span>
+     <button type="button" class="hubs-target-btn" id="targetFieldBtn" onclick="switchPopularTarget()">إلى: الوجهة ⇄</button>
+    </div>
+    <div class="hubs-grid" id="popularCitiesGrid"></div>
+   </div>
   </div>
  </div>
 </section>
 
-<section class="search-card" id="booking">
- <div class="search-top-bar">
-  <div class="tabs-row" role="tablist">
-   <div class="flight-klook-pair">
-    <button type="button" class="tab active" id="tab_flight" onclick="switchTab('flight')">✈ الطيران</button>
-    <button type="button" class="klook-side-btn" id="klookQuickBtn" onclick="openKlookAffiliate()">🎟️ عروض Klook</button>
+<section class="search-shell" id="booking">
+ <div class="top-mode-bar">
+  <div class="mode-groups" role="tablist">
+   <div class="mode-pair">
+    <button type="button" class="mode-tab active" id="tab_flight" onclick="switchTab('flight')">✈ الطيران</button>
+    <button type="button" class="klook-action-tab" id="klookQuickBtn" onclick="openKlookAffiliate()">🎟️ عروض Klook</button>
    </div>
-   <div class="hotel-tab-box">
-    <button type="button" class="tab" id="tab_hotel" onclick="switchTab('hotel')">⌂ الفنادق</button>
+   <div class="mode-single">
+    <button type="button" class="mode-tab" id="tab_hotel" onclick="switchTab('hotel')">⌂ الفنادق</button>
    </div>
   </div>
-  <div class="weather-pill" id="weatherWidget">
+  <div class="weather-box" id="weatherWidget">
    <span id="weatherIcon">☀️</span>
    <span id="weatherCityLabel">دبي</span>
-   <span class="weather-temp" id="weatherTemp">27°C</span>
+   <span class="weather-deg" id="weatherTemp">27°C</span>
    <span id="weatherDesc">مشمس دافئ</span>
   </div>
  </div>
 
  <form id="form_flight" autocomplete="off" onsubmit="searchFlights(event)">
-  <div class="trip-types">
-   <div class="trip-types-left">
-    <label><input type="radio" name="trip" value="round" checked onchange="toggleReturn();renderAllPricing()"> <span id="i18n_round">ذهاب وعودة</span></label>
-    <label><input type="radio" name="trip" value="oneway" onchange="toggleReturn();renderAllPricing()"> <span id="i18n_oneway">ذهاب فقط</span></label>
+  <div class="sub-options">
+   <div class="trip-prominent-group" role="radiogroup" aria-label="Trip type">
+    <label class="trip-pill-btn active" id="pill_round">
+     <input type="radio" name="trip" value="round" checked onchange="syncTripButtons();toggleReturn();renderAllPricing()">
+     <span>🔁</span>
+     <span id="i18n_round">ذهاب وإياب</span>
+    </label>
+    <label class="trip-pill-btn" id="pill_oneway">
+     <input type="radio" name="trip" value="oneway" onchange="syncTripButtons();toggleReturn();renderAllPricing()">
+     <span>➡️</span>
+     <span id="i18n_oneway">ذهاب فقط</span>
+    </label>
    </div>
-   <div class="geo-status-row">
+   <div class="location-bar">
     <span id="geoStatusText">جاري تحديد أقرب مطار لموقعك...</span>
-    <button type="button" class="geo-btn" id="detectGeoBtn" onclick="detectNearestAirport()">📍 أقرب مطار</button>
+    <button type="button" class="locate-btn" id="detectGeoBtn" onclick="detectNearestAirport()">📍 أقرب مطار</button>
    </div>
   </div>
 
-  <div class="route-grid">
-   <div class="field">
+  <div class="inputs-2col">
+   <div class="input-card">
     <label for="origin" id="i18n_from_lbl">المغادرة من (أقرب مطار أو ابحث في أي دولة)</label>
     <input id="origin" value="مطار إسطنبول · تركيا (IST)" required autocomplete="off">
-    <div class="suggest-dropdown panel-hidden" id="originSuggestions"></div>
+    <div class="dropdown-menu hidden-box" id="originSuggestions"></div>
    </div>
 
-   <button class="swap" type="button" onclick="swapCities()" aria-label="Swap cities">⇄</button>
+   <button class="swap-btn" type="button" onclick="swapCities()" aria-label="Swap cities">⇄</button>
 
-   <div class="field">
+   <div class="input-card">
     <label for="destination" id="i18n_to_lbl">الوجهة إلى (اختر دولة لعرض مطاراتها أو ابحث)</label>
     <input id="destination" value="مطار دبي الدولي · الإمارات (DXB)" required autocomplete="off">
-    <div class="suggest-dropdown panel-hidden" id="destSuggestions"></div>
+    <div class="dropdown-menu hidden-box" id="destSuggestions"></div>
    </div>
   </div>
 
-  <div class="date-prices-box">
-   <div class="date-prices-top">
+  <div class="strip-panel">
+   <div class="strip-header">
     <span id="i18n_strip_title">أسعار تقريبية للأيام المجاورة للتاريخ المختار</span>
     <span id="routeIndicator" dir="ltr">IST → DXB</span>
    </div>
-   <div class="date-strip" id="dateStrip"></div>
+   <div class="strip-row" id="dateStrip"></div>
   </div>
 
-  <div class="details" id="flightDetails">
-   <div class="field"><label for="depart" id="i18n_depart_lbl">تاريخ الذهاب</label><input type="date" id="depart" required></div>
-   <div class="field" id="returnWrap"><label for="return" id="i18n_return_lbl">تاريخ العودة</label><input type="date" id="return"></div>
-   <div class="field passengers">
+  <div class="meta-3col" id="flightDetails">
+   <div class="input-card"><label for="depart" id="i18n_depart_lbl">تاريخ الذهاب</label><input type="date" id="depart" required></div>
+   <div class="input-card" id="returnWrap"><label for="return" id="i18n_return_lbl">تاريخ العودة</label><input type="date" id="return"></div>
+   <div class="input-card passengers">
     <label for="pax" id="i18n_pax_lbl">المسافرون والدرجة</label>
-    <div class="pax-row">
+    <div class="pax-wrap">
      <select id="pax" onchange="toggleCustomPax()"></select>
-     <input type="number" id="paxCustom" class="pax-custom-input panel-hidden" min="6" max="50" value="6">
+     <input type="number" id="paxCustom" class="pax-num hidden-box" min="6" max="50" value="6">
     </div>
    </div>
   </div>
 
-  <div class="forecast-box">
-   <div class="forecast-head">
-    <span class="forecast-title" id="forecastTitle">تخمين الأسعار خلال شهر</span>
-    <div class="horizon-switch">
-     <button type="button" class="horizon-btn active" id="horizon1m" onclick="setForecastMonths(1)">شهر (30 يوم)</button>
-     <button type="button" class="horizon-btn" id="horizon2m" onclick="setForecastMonths(2)">شهرين (60 يوم)</button>
+  <div class="forecast-panel">
+   <div class="forecast-top">
+    <span class="forecast-heading" id="forecastTitle">تخمين الأسعار خلال شهر</span>
+    <div class="range-toggle">
+     <button type="button" class="range-btn active" id="horizon1m" onclick="setForecastMonths(1)">شهر (30 يوم)</button>
+     <button type="button" class="range-btn" id="horizon2m" onclick="setForecastMonths(2)">شهرين (60 يوم)</button>
     </div>
    </div>
-   <div class="forecast-summary">
-    <div class="f-stat cheapest"><small id="lblLowest">أقل سعر متوقع</small><b id="statLowest">$98</b></div>
-    <div class="f-stat"><small id="lblAverage">متوسط السعر</small><b id="statAverage">$129</b></div>
-    <div class="f-stat"><small id="lblBestDay">أفضل يوم للحجز</small><b id="statBestDay">Dec 18</b></div>
+   <div class="summary-3">
+    <div class="sum-box best-price"><small id="lblLowest">أقل سعر متوقع</small><b id="statLowest">$98</b></div>
+    <div class="sum-box"><small id="lblAverage">متوسط السعر</small><b id="statAverage">$129</b></div>
+    <div class="sum-box"><small id="lblBestDay">أفضل يوم للحجز</small><b id="statBestDay">Dec 18</b></div>
    </div>
-   <div class="forecast-days" id="forecastDays"></div>
+   <div class="chips-scroll" id="forecastDays"></div>
   </div>
 
-  <button class="primary" type="submit" id="i18n_search_flights">ابحث عن الرحلات</button>
+  <button class="submit-btn" type="submit" id="i18n_search_flights">ابحث عن الرحلات</button>
 
-  <div class="smart-hotel-upsell panel-hidden" id="smartHotelUpsell" role="region" aria-live="polite">
-   <div class="upsell-info">
-    <span class="upsell-icon" aria-hidden="true">🎟️</span>
-    <div class="upsell-text">
+  <div class="upsell-banner hidden-box" id="smartHotelUpsell" role="region" aria-live="polite">
+   <div class="upsell-left">
+    <span class="upsell-badge" aria-hidden="true">🎟️</span>
+    <div class="upsell-copy">
      <strong id="upsellTitle">استكشف عروض الإقامة والأنشطة في دبي</strong>
      <span id="upsellDesc">افتح Klook لتصفح الخيارات والأنشطة المتاحة لوجهتك.</span>
     </div>
    </div>
-   <div class="upsell-actions">
-    <button type="button" class="upsell-btn-primary" id="upsellDirectBtn" onclick="openSuggestedKlook()">تصفح Klook ←</button>
-    <button type="button" class="upsell-btn-secondary" id="upsellFillBtn" onclick="fillSuggestedHotelTab()">تعديل في تبويب الفنادق</button>
-    <button type="button" class="upsell-close" onclick="hideSmartHotelUpsell()" aria-label="Close">×</button>
+   <div class="upsell-btns">
+    <button type="button" class="btn-klook-gold" id="upsellDirectBtn" onclick="openSuggestedKlook()">تصفح Klook ←</button>
+    <button type="button" class="btn-hotel-alt" id="upsellFillBtn" onclick="fillSuggestedHotelTab()">تعديل في تبويب الفنادق</button>
+    <button type="button" class="btn-dismiss" onclick="hideSmartHotelUpsell()" aria-label="Close">×</button>
    </div>
   </div>
  </form>
 
- <form id="form_hotel" class="panel-hidden" autocomplete="off" onsubmit="searchHotels(event)">
-  <div class="field" style="margin-bottom:10px">
+ <form id="form_hotel" class="hidden-box" autocomplete="off" onsubmit="searchHotels(event)">
+  <div class="input-card" style="margin-bottom:10px">
    <label for="hotelCity" id="i18n_hotel_city_lbl">المدينة أو الوجهة</label>
    <input id="hotelCity" value="إسطنبول" required autocomplete="off">
-   <div class="suggest-dropdown panel-hidden" id="hotelSuggestions"></div>
+   <div class="dropdown-menu hidden-box" id="hotelSuggestions"></div>
   </div>
-  <div class="details">
-   <div class="field"><label for="checkin" id="i18n_checkin_lbl">تسجيل الدخول</label><input type="date" id="checkin" required></div>
-   <div class="field"><label for="checkout" id="i18n_checkout_lbl">تسجيل الخروج</label><input type="date" id="checkout" required></div>
-   <div class="field passengers"><label for="guests" id="i18n_guests_lbl">عدد البالغين</label><select id="guests"></select></div>
+  <div class="meta-3col">
+   <div class="input-card"><label for="checkin" id="i18n_checkin_lbl">تسجيل الدخول</label><input type="date" id="checkin" required></div>
+   <div class="input-card"><label for="checkout" id="i18n_checkout_lbl">تسجيل الخروج</label><input type="date" id="checkout" required></div>
+   <div class="input-card passengers"><label for="guests" id="i18n_guests_lbl">عدد البالغين</label><select id="guests"></select></div>
   </div>
-  <button class="primary" type="submit" id="i18n_search_hotels">ابحث عن الفنادق والأنشطة (Klook)</button>
+  <button class="submit-btn" type="submit" id="i18n_search_hotels">ابحث عن الفنادق والأنشطة (Klook)</button>
  </form>
 </section>
 
-<main class="content">
- <div class="section-head"><h2 id="i18n_pop_sec_h2">وجهات ومسارات شائعة</h2><p id="i18n_pop_sec_p">اختر مساراً لتعبئة البحث فوراً</p></div>
- <div class="destinations" id="destinationsGrid"></div>
+<main class="routes-section">
+ <div class="routes-head"><h2 id="i18n_pop_sec_h2">وجهات ومسارات شائعة</h2><p id="i18n_pop_sec_p">اختر مساراً لتعبئة البحث فوراً</p></div>
+ <div class="routes-grid" id="destinationsGrid"></div>
 </main>
 
 <footer>© 2026 <b>VAYORA</b> · <span id="i18n_footer">ڤايورا اختر رحلتك بذكاء</span></footer>
@@ -721,8 +654,7 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
  </svg>
 </a>
 
-<!-- مربع إحصائيات الزوار (خاص بالمالك فقط) -->
-<aside class="owner-stats-box panel-hidden" id="ownerStatsBox" aria-live="polite">
+<aside class="owner-stats-box hidden-box" id="ownerStatsBox" aria-live="polite">
  <div class="owner-stats-head">
   <span>إحصائيات الزوار (خاص بك)</span>
   <button type="button" class="owner-stats-close" onclick="toggleOwnerStats(false)" aria-label="Close">×</button>
@@ -738,29 +670,28 @@ footer b{color:#34d399;font-family:'Plus Jakarta Sans'}
 const AFFILIATE_MARKER = "611981";
 const KLOOK_AFFILIATE_URL = "https://klook.tpk.ro/rcsF8Ubp";
 const GLOBAL_AIRPORTS_JSON_URL = "https://raw.githubusercontent.com/mwgg/Airports/master/airports.json";
-const GLOBAL_CACHE_KEY = "vayora_global_airports_v1";
+const GLOBAL_CACHE_KEY = "vayora_global_airports_v2";
 const GLOBAL_CACHE_TTL = 7 * 24 * 60 * 60 * 1000;
 
 const I18N = {
   ar:{
     dir:"rtl", logoSub:"ڤايورا اختر رحلتك بذكاء", themeSys:"🌓 تلقائي", themeDark:"🌙 داكن", themeLight:"☀️ فاتح",
-    eyebrow:"ڤايورا اختر رحلتك بذكاء", heroH1:"العالم أقرب\nمما تتخيّل",
+    eyebrow:"ڤايورا اختر رحلتك بذكاء", heroH1:"العالم أقرب مما تتخيّل",
     heroP:"طيران، فنادق، وأنشطة وعروض Klook بين دول العالم ومختلف الوجهات في مكان واحد.",
-    heroCta:"ابدأ البحث الآن ↙", heroCap:"ڤايورا اختر رحلتك بذكاء",
+    heroCta:"ابدأ البحث الآن ↙",
     cardFrom:"من", cardTo:"إلى", cardTagLbl:"شعارنا", cardTagVal:"ڤايورا اختر رحلتك بذكاء",
     popOpen:"الوجهات الشائعة ▾", popClose:"إخفاء الوجهات ▴", popTitle:"المدن والمطارات الأكثر طلباً:",
     targetTo:"إلى: الوجهة ⇄", targetFrom:"من: الانطلاق ⇄",
     chip1B:"اكتشف أكثر", chip1S:"جميع الدول", chip2S:"اختر رحلتك بذكاء",
     tabFlight:"✈ الطيران", klookQuick:"🎟️ عروض Klook", tabHotel:"⌂ الفنادق",
-    round:"ذهاب وعودة", oneway:"ذهاب فقط",
+    round:"ذهاب وإياب", oneway:"ذهاب فقط",
     geoDetecting:"جاري تحديد أقرب مطار لموقعك...",
     geoFound:(ap,cc)=>`أقرب مطار (${cc}): ${ap}`,
     geoFallback:(ap)=>`المطار الافتراضي: ${ap} (يمكنك تغييره)`,
     geoBtn:"📍 أقرب مطار",
     fromLbl:"المغادرة من (أقرب مطار أو ابحث في أي دولة)",
     toLbl:"الوجهة إلى (اختر دولة لعرض مطاراتها أو ابحث)",
-    airportsOfCountry:(cn)=>`مطارات ${cn}:`,
-    allWorldHeader:"دول ومطارات العالم:",
+    airportsOfCountry:(cn)=>`مطارات ${cn}:`, allWorldHeader:"دول ومطارات العالم (+185 مطاراً مدمجاً):",
     stripTitle:"أسعار تقريبية للأيام المجاورة للتاريخ المختار",
     departLbl:"تاريخ الذهاب", returnLbl:"تاريخ العودة", paxLbl:"المسافرون والدرجة",
     paxOpts:[
@@ -786,9 +717,9 @@ const I18N = {
   },
   en:{
     dir:"ltr", logoSub:"Vayora · Choose Smartly", themeSys:"🌓 System", themeDark:"🌙 Dark", themeLight:"☀️ Light",
-    eyebrow:"VAYORA · CHOOSE YOUR TRIP SMARTLY", heroH1:"The world is\ncloser than you think",
+    eyebrow:"VAYORA · CHOOSE YOUR TRIP SMARTLY", heroH1:"The world is closer than you think",
     heroP:"Flights, hotels, and Klook activities & deals across world countries in one place.",
-    heroCta:"Start searching ↙", heroCap:"Vayora · Choose your trip smartly",
+    heroCta:"Start searching ↙",
     cardFrom:"FROM", cardTo:"TO", cardTagLbl:"OUR TAGLINE", cardTagVal:"Vayora · Choose Smartly",
     popOpen:"Popular hubs ▾", popClose:"Hide hubs ▴", popTitle:"Most searched cities & airports:",
     targetTo:"To: Destination ⇄", targetFrom:"From: Origin ⇄",
@@ -801,7 +732,7 @@ const I18N = {
     geoBtn:"📍 Nearest Airport",
     fromLbl:"From (nearest airport or search any country)",
     toLbl:"To (pick a country to see its airports or search)",
-    airportsOfCountry:(cn)=>`Airports in ${cn}:`, allWorldHeader:"World countries & airports:",
+    airportsOfCountry:(cn)=>`Airports in ${cn}:`, allWorldHeader:"World countries & airports (185+ built-in):",
     stripTitle:"Estimated fares around selected date", departLbl:"Departure", returnLbl:"Return", paxLbl:"Travelers & class",
     paxOpts:[
       ["1-Y","1 Traveler · Economy"],["2-Y","2 Travelers · Economy"],["3-Y","3 Travelers · Economy"],
@@ -826,9 +757,9 @@ const I18N = {
   },
   tr:{
     dir:"ltr", logoSub:"Vayora · Akıllı Seçim", themeSys:"🌓 Otomatik", themeDark:"🌙 Koyu", themeLight:"☀️ Açık",
-    eyebrow:"VAYORA · YOLCULUĞUNU AKILLICA SEÇ", heroH1:"Dünya düşündüğünden\ndaha yakın",
+    eyebrow:"VAYORA · YOLCULUĞUNU AKILLICA SEÇ", heroH1:"Dünya düşündüğünden daha yakın",
     heroP:"Dünya ülkeleri arasında uçak, otel ve Klook aktivite ve fırsatları tek yerde.",
-    heroCta:"Aramaya başla ↙", heroCap:"Vayora · Akıllıca seç",
+    heroCta:"Aramaya başla ↙",
     cardFrom:"NEREDEN", cardTo:"NEREYE", cardTagLbl:"SLOGANIMIZ", cardTagVal:"Vayora · Akıllı Seçim",
     popOpen:"Popüler yerler ▾", popClose:"Gizle ▴", popTitle:"En çok aranan şehirler ve havalimanları:",
     targetTo:"Nereye: Varış ⇄", targetFrom:"Nereden: Kalkış ⇄",
@@ -841,7 +772,7 @@ const I18N = {
     geoBtn:"📍 En Yakın Havalimanı",
     fromLbl:"Nereden (en yakın havalimanı veya ülke ara)",
     toLbl:"Nereye (havalimanları için ülke seçin veya ara)",
-    airportsOfCountry:(cn)=>`${cn} havalimanları:`, allWorldHeader:"Dünya ülkeleri ve havalimanları:",
+    airportsOfCountry:(cn)=>`${cn} havalimanları:`, allWorldHeader:"Dünya ülkeleri ve havalimanları (185+):",
     stripTitle:"Seçili tarih çevresindeki tahmini fiyatlar", departLbl:"Gidiş Tarihi", returnLbl:"Dönüş Tarihi", paxLbl:"Yolcular ve sınıf",
     paxOpts:[
       ["1-Y","1 Yolcu · Ekonomi"],["2-Y","2 Yolcu · Ekonomi"],["3-Y","3 Yolcu · Ekonomi"],
@@ -866,9 +797,9 @@ const I18N = {
   },
   fr:{
     dir:"ltr", logoSub:"Vayora · Choisissez Malin", themeSys:"🌓 Auto", themeDark:"🌙 Sombre", themeLight:"☀️ Clair",
-    eyebrow:"VAYORA · VOYAGEZ PLUS INTELLIGEMMENT", heroH1:"Le monde est plus\nproche que vous pensez",
+    eyebrow:"VAYORA · VOYAGEZ PLUS INTELLIGEMMENT", heroH1:"Le monde est plus proche que vous pensez",
     heroP:"Vols, hôtels et activités Klook à travers les pays du monde en un seul endroit.",
-    heroCta:"Commencer la recherche ↙", heroCap:"Vayora · Choisissez malin",
+    heroCta:"Commencer la recherche ↙",
     cardFrom:"DE", cardTo:"VERS", cardTagLbl:"NOTRE DEVISE", cardTagVal:"Vayora · Choisissez Malin",
     popOpen:"Destinations phares ▾", popClose:"Masquer ▴", popTitle:"Villes et aéroports populaires :",
     targetTo:"Vers : Arrivée ⇄", targetFrom:"De : Départ ⇄",
@@ -880,7 +811,7 @@ const I18N = {
     geoFallback:(ap)=>`Aéroport par défaut : ${ap} (modifiable)`,
     geoBtn:"📍 Aéroport proche",
     fromLbl:"Départ (aéroport proche ou tout pays)", toLbl:"Destination (choisir un pays pour voir ses aéroports)",
-    airportsOfCountry:(cn)=>`Aéroports de ${cn} :`, allWorldHeader:"Pays et aéroports du monde :",
+    airportsOfCountry:(cn)=>`Aéroports de ${cn} :`, allWorldHeader:"Pays et aéroports du monde (185+) :",
     stripTitle:"Tarifs estimés autour de la date choisie", departLbl:"Départ", returnLbl:"Retour", paxLbl:"Voyageurs et classe",
     paxOpts:[
       ["1-Y","1 Passager · Éco"],["2-Y","2 Passagers · Éco"],["3-Y","3 Passagers · Éco"],
@@ -905,9 +836,9 @@ const I18N = {
   },
   ru:{
     dir:"ltr", logoSub:"Vayora · Умный выбор", themeSys:"🌓 Авто", themeDark:"🌙 Тёмная", themeLight:"☀️ Светлая",
-    eyebrow:"VAYORA · ПУТЕШЕСТВУЙТЕ С УМОМ", heroH1:"Мир ближе,\nчем кажется",
+    eyebrow:"VAYORA · ПУТЕШЕСТВУЙТЕ С УМОМ", heroH1:"Мир ближе, чем кажется",
     heroP:"Авиабилеты, отели и активности Klook по странам мира в одном месте.",
-    heroCta:"Начать поиск ↙", heroCap:"Vayora · Выбирайте с умом",
+    heroCta:"Начать поиск ↙",
     cardFrom:"ОТКУДА", cardTo:"КУДА", cardTagLbl:"НАШ ДЕВИЗ", cardTagVal:"Vayora · Умный выбор",
     popOpen:"Популярные места ▾", popClose:"Скрыть ▴", popTitle:"Популярные города и аэропорты:",
     targetTo:"Куда: Назначение ⇄", targetFrom:"Откуда: Вылет ⇄",
@@ -919,7 +850,7 @@ const I18N = {
     geoFallback:(ap)=>`Аэропорт по умолчанию: ${ap}`,
     geoBtn:"📍 Ближайший аэропорт",
     fromLbl:"Откуда (ближайший аэропорт или любая страна)", toLbl:"Куда (выберите страну для списка аэропортов)",
-    airportsOfCountry:(cn)=>`Аэропорты страны ${cn} :`, allWorldHeader:"Страны и аэропорты мира :",
+    airportsOfCountry:(cn)=>`Аэропорты страны ${cn} :`, allWorldHeader:"Страны и аэропорты мира (185+) :",
     stripTitle:"Примерные цены рядом с выбранной датой", departLbl:"Туда", returnLbl:"Обратно", paxLbl:"Пассажиры и класс",
     paxOpts:[
       ["1-Y","1 Пассажир · Эконом"],["2-Y","2 Пассажира · Эконом"],["3-Y","3 Пассажира · Эконом"],
@@ -944,9 +875,9 @@ const I18N = {
   },
   zh:{
     dir:"ltr", logoSub:"Vayora · 智选旅程", themeSys:"🌓 自动", themeDark:"🌙 深色", themeLight:"☀️ 浅色",
-    eyebrow:"VAYORA · 智选您的每一程", heroH1:"世界比你想象的\n更近一步",
+    eyebrow:"VAYORA · 智选您的每一程", heroH1:"世界比你想象的更近一步",
     heroP:"一站式查询全球各国机票、酒店与 Klook 活动优惠。",
-    heroCta:"开始搜索 ↙", heroCap:"Vayora · 智选旅程",
+    heroCta:"开始搜索 ↙",
     cardFrom:"出发", cardTo:"到达", cardTagLbl:"品牌标语", cardTagVal:"Vayora · 智选旅程",
     popOpen:"热门城市 ▾", popClose:"收起 ▴", popTitle:"热门城市与机场：",
     targetTo:"到达：目的地 ⇄", targetFrom:"出发：始发地 ⇄",
@@ -958,7 +889,7 @@ const I18N = {
     geoFallback:(ap)=>`默认机场：${ap}（可手动更改）`,
     geoBtn:"📍 最近机场",
     fromLbl:"出发地（自动定位最近机场或搜索国家）", toLbl:"目的地（选择国家查看机场或搜索）",
-    airportsOfCountry:(cn)=>`${cn} 机场列表：`, allWorldHeader:"全球国家与机场：",
+    airportsOfCountry:(cn)=>`${cn} 机场列表：`, allWorldHeader:"全球国家与机场（内置185+）：",
     stripTitle:"所选日期附近的预估票价", departLbl:"出发日期", returnLbl:"返程日期", paxLbl:"旅客与舱位",
     paxOpts:[
       ["1-Y","1 位旅客 · 经济舱"],["2-Y","2 位旅客 · 经济舱"],["3-Y","3 位旅客 · 经济舱"],
@@ -983,103 +914,229 @@ const I18N = {
   }
 };
 
+/* قائمة شاملة لأكثر من 185 مطاراً مدمجة مباشرة في الكود */
 const WORLD_COUNTRIES = [
   { cc:"TR", ar:"تركيا", en:"Turkey", tr:"Türkiye", fr:"Turquie", ru:"Турция", zh:"土耳其", airports:[
-    {code:"IST", lat:41.2753, lon:28.7519, ar:"مطار إسطنبول", en:"Istanbul Airport", tr:"İstanbul Havalimanı", fr:"Aéroport d'Istanbul", ru:"Аэропорт Стамбул", zh:"伊斯坦布尔机场", cityAr:"إسطنبول", cityEn:"Istanbul", temp:12, icon:"🌥️", w:{ar:"غائم جزئياً",en:"Partly Cloudy"}, base:115},
-    {code:"SAW", lat:40.8986, lon:29.3092, ar:"مطار صبيحة كوكجن", en:"Sabiha Gökçen", tr:"Sabiha Gökçen", fr:"Sabiha Gökçen", ru:"Сабиха Гёкчен", zh:"萨比哈机场", cityAr:"إسطنبول", cityEn:"Istanbul", temp:12, icon:"🌥️", w:{ar:"غائم جزئياً",en:"Partly Cloudy"}, base:105},
-    {code:"ESB", lat:40.1281, lon:32.9951, ar:"مطار إيسنبوغا (أنقرة)", en:"Ankara Esenboğa", tr:"Ankara Esenboğa", fr:"Ankara Esenboğa", ru:"Эсенбога Анкара", zh:"安卡拉机场", cityAr:"أنقرة", cityEn:"Ankara", temp:7, icon:"⛅", w:{ar:"بارد صحو",en:"Cool & Clear"}, base:85},
-    {code:"AYT", lat:36.8987, lon:30.8005, ar:"مطار أنطاليا", en:"Antalya Airport", tr:"Antalya Havalimanı", fr:"Aéroport d'Antalya", ru:"Аэропорт Анталья", zh:"安塔利亚机场", cityAr:"أنطاليا", cityEn:"Antalya", temp:17, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:92},
-    {code:"ADB", lat:38.2924, lon:27.1570, ar:"مطار عدنان مندريس (إزمير)", en:"Izmir Adnan Menderes", tr:"İzmir Adnan Menderes", fr:"Aéroport d'Izmir", ru:"Аэропорт Измир", zh:"伊兹密尔机场", cityAr:"إزمير", cityEn:"Izmir", temp:15, icon:"🌤️", w:{ar:"معتدل",en:"Mild"}, base:88},
-    {code:"TZX", lat:40.9951, lon:39.7897, ar:"مطار طرابزون", en:"Trabzon Airport", tr:"Trabzon Havalimanı", fr:"Aéroport de Trabzon", ru:"Аэропорт Трабзон", zh:"特拉布宗机场", cityAr:"طرابزون", cityEn:"Trabzon", temp:11, icon:"🌧️", w:{ar:"غائم",en:"Cloudy"}, base:95}
+    {code:"IST", lat:41.2753, lon:28.7519, ar:"مطار إسطنبول", en:"Istanbul Airport", cityAr:"إسطنبول", cityEn:"Istanbul", temp:12, icon:"🌥️", w:{ar:"غائم جزئياً",en:"Partly Cloudy"}, base:115},
+    {code:"SAW", lat:40.8986, lon:29.3092, ar:"مطار صبيحة كوكجن", en:"Sabiha Gökçen", cityAr:"إسطنبول", cityEn:"Istanbul", temp:12, icon:"🌥️", w:{ar:"غائم جزئياً",en:"Partly Cloudy"}, base:105},
+    {code:"ESB", lat:40.1281, lon:32.9951, ar:"مطار إيسنبوغا (أنقرة)", en:"Ankara Esenboğa", cityAr:"أنقرة", cityEn:"Ankara", temp:7, icon:"⛅", w:{ar:"بارد صحو",en:"Cool & Clear"}, base:85},
+    {code:"AYT", lat:36.8987, lon:30.8005, ar:"مطار أنطاليا", en:"Antalya Airport", cityAr:"أنطاليا", cityEn:"Antalya", temp:17, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:92},
+    {code:"ADB", lat:38.2924, lon:27.1570, ar:"مطار عدنان مندريس (إزمير)", en:"Izmir Adnan Menderes", cityAr:"إزمير", cityEn:"Izmir", temp:15, icon:"🌤️", w:{ar:"معتدل",en:"Mild"}, base:88},
+    {code:"TZX", lat:40.9951, lon:39.7897, ar:"مطار طرابزون", en:"Trabzon Airport", cityAr:"طرابزون", cityEn:"Trabzon", temp:11, icon:"🌧️", w:{ar:"غائم",en:"Cloudy"}, base:95},
+    {code:"GZT", lat:36.9472, lon:37.4787, ar:"مطار غازي عنتاب", en:"Gaziantep Airport", cityAr:"غازي عنتاب", cityEn:"Gaziantep", temp:10, icon:"🌤️", w:{ar:"معتدل",en:"Mild"}, base:82},
+    {code:"DLM", lat:36.7131, lon:28.7925, ar:"مطار دالامان", en:"Dalaman Airport", cityAr:"دالامان", cityEn:"Dalaman", temp:16, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:96},
+    {code:"BJV", lat:37.2506, lon:27.6643, ar:"مطار بودروم ميلاس", en:"Bodrum Milas", cityAr:"بودروم", cityEn:"Bodrum", temp:16, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:98},
+    {code:"ASR", lat:38.7704, lon:35.4954, ar:"مطار قيصري إركيلي", en:"Kayseri Erkilet", cityAr:"قيصري", cityEn:"Kayseri", temp:5, icon:"⛅", w:{ar:"بارد",en:"Cold"}, base:84},
+    {code:"VAN", lat:38.4682, lon:43.3323, ar:"مطار فان فريد ميلين", en:"Van Ferit Melen", cityAr:"فان", cityEn:"Van", temp:3, icon:"⛅", w:{ar:"بارد",en:"Cold"}, base:89},
+    {code:"HTY", lat:36.3628, lon:36.2823, ar:"مطار هاتاي", en:"Hatay Airport", cityAr:"هاتاي", cityEn:"Hatay", temp:14, icon:"🌤️", w:{ar:"معتدل",en:"Mild"}, base:86},
+    {code:"DIY", lat:37.8939, lon:40.1394, ar:"مطار ديار بكر", en:"Diyarbakır Airport", cityAr:"ديار بكر", cityEn:"Diyarbakır", temp:9, icon:"⛅", w:{ar:"صحو",en:"Clear"}, base:85},
+    {code:"SZF", lat:41.2666, lon:36.5471, ar:"مطار سامسون تشارشامبا", en:"Samsun Çarşamba", cityAr:"سامسون", cityEn:"Samsun", temp:10, icon:"🌥️", w:{ar:"غائم",en:"Cloudy"}, base:84}
   ]},
   { cc:"AE", ar:"الإمارات", en:"United Arab Emirates", tr:"Birleşik Arap Emirlikleri", fr:"Émirats arabes unis", ru:"ОАЭ", zh:"阿联酋", airports:[
-    {code:"DXB", lat:25.2532, lon:55.3657, ar:"مطار دبي الدولي", en:"Dubai International", tr:"Dubai Havalimanı", fr:"Aéroport de Dubaï", ru:"Аэропорт Дубай", zh:"迪拜国际机场", cityAr:"دبي", cityEn:"Dubai", temp:27, icon:"☀️", w:{ar:"مشمس دافئ",en:"Sunny & Warm"}, base:145},
-    {code:"AUH", lat:24.4330, lon:54.6511, ar:"مطار أبوظبي الدولي", en:"Abu Dhabi International", tr:"Abu Dabi Havalimanı", fr:"Aéroport d'Abou Dabi", ru:"Аэропорт Абу-Даби", zh:"阿布扎比机场", cityAr:"أبوظبي", cityEn:"Abu Dhabi", temp:26, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:140},
-    {code:"SHJ", lat:25.3286, lon:55.5172, ar:"مطار الشارقة الدولي", en:"Sharjah International", tr:"Şarjah Havalimanı", fr:"Aéroport de Charjah", ru:"Аэропорт Шарджа", zh:"沙迦机场", cityAr:"الشارقة", cityEn:"Sharjah", temp:27, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:125}
+    {code:"DXB", lat:25.2532, lon:55.3657, ar:"مطار دبي الدولي", en:"Dubai International", cityAr:"دبي", cityEn:"Dubai", temp:27, icon:"☀️", w:{ar:"مشمس دافئ",en:"Sunny & Warm"}, base:145},
+    {code:"AUH", lat:24.4330, lon:54.6511, ar:"مطار أبوظبي الدولي", en:"Abu Dhabi International", cityAr:"أبوظبي", cityEn:"Abu Dhabi", temp:26, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:140},
+    {code:"SHJ", lat:25.3286, lon:55.5172, ar:"مطار الشارقة الدولي", en:"Sharjah International", cityAr:"الشارقة", cityEn:"Sharjah", temp:27, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:125},
+    {code:"DWC", lat:24.8964, lon:55.1614, ar:"مطار آل مكتوم الدولي", en:"Al Maktoum International", cityAr:"دبي", cityEn:"Dubai", temp:27, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:135},
+    {code:"RKT", lat:25.6135, lon:55.9388, ar:"مطار رأس الخيمة الدولي", en:"Ras Al Khaimah", cityAr:"رأس الخيمة", cityEn:"Ras Al Khaimah", temp:26, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:130},
+    {code:"AAN", lat:24.2617, lon:55.6092, ar:"مطار العين الدولي", en:"Al Ain International", cityAr:"العين", cityEn:"Al Ain", temp:25, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:128}
   ]},
   { cc:"SA", ar:"السعودية", en:"Saudi Arabia", tr:"Suudi Arabistan", fr:"Arabie saoudite", ru:"Саудовская Аравия", zh:"沙特阿拉伯", airports:[
-    {code:"RUH", lat:24.9576, lon:46.6988, ar:"مطار الملك خالد (الرياض)", en:"Riyadh King Khalid", tr:"Riyad Kral Halid", fr:"Aéroport de Riyad", ru:"Аэропорт Эр-Рияд", zh:"利雅得机场", cityAr:"الرياض", cityEn:"Riyadh", temp:22, icon:"☀️", w:{ar:"صحو",en:"Clear"}, base:135},
-    {code:"JED", lat:21.6796, lon:39.1565, ar:"مطار الملك عبدالعزيز (جدة)", en:"Jeddah King Abdulaziz", tr:"Cidde Kral Abdülaziz", fr:"Aéroport de Djeddah", ru:"Аэропорт Джидда", zh:"吉达机场", cityAr:"جدة", cityEn:"Jeddah", temp:28, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:130},
-    {code:"MED", lat:24.5534, lon:39.7051, ar:"مطار المدينة المنورة", en:"Madinah Airport", tr:"Medine Havalimanı", fr:"Aéroport de Médine", ru:"Аэропорт Медина", zh:"麦地那机场", cityAr:"المدينة", cityEn:"Madinah", temp:24, icon:"🌤️", w:{ar:"معتدل",en:"Mild"}, base:132},
-    {code:"DMM", lat:26.4712, lon:49.7979, ar:"مطار الملك فهد (الدمام)", en:"Dammam King Fahd", tr:"Dammam Kral Fahd", fr:"Aéroport de Dammam", ru:"Аэропорт Даммам", zh:"达曼机场", cityAr:"الدمام", cityEn:"Dammam", temp:21, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:138}
+    {code:"RUH", lat:24.9576, lon:46.6988, ar:"مطار الملك خالد (الرياض)", en:"Riyadh King Khalid", cityAr:"الرياض", cityEn:"Riyadh", temp:22, icon:"☀️", w:{ar:"صحو",en:"Clear"}, base:135},
+    {code:"JED", lat:21.6796, lon:39.1565, ar:"مطار الملك عبدالعزيز (جدة)", en:"Jeddah King Abdulaziz", cityAr:"جدة", cityEn:"Jeddah", temp:28, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:130},
+    {code:"MED", lat:24.5534, lon:39.7051, ar:"مطار المدينة المنورة", en:"Madinah Airport", cityAr:"المدينة", cityEn:"Madinah", temp:24, icon:"🌤️", w:{ar:"معتدل",en:"Mild"}, base:132},
+    {code:"DMM", lat:26.4712, lon:49.7979, ar:"مطار الملك فهد (الدمام)", en:"Dammam King Fahd", cityAr:"الدمام", cityEn:"Dammam", temp:21, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:138},
+    {code:"AHB", lat:18.2404, lon:42.6566, ar:"مطار أبها الإقليمي", en:"Abha Regional", cityAr:"أبها", cityEn:"Abha", temp:16, icon:"🌤️", w:{ar:"معتدل",en:"Mild"}, base:125},
+    {code:"TIF", lat:21.4834, lon:40.5443, ar:"مطار الطائف الدولي", en:"Taif International", cityAr:"الطائف", cityEn:"Taif", temp:19, icon:"☀️", w:{ar:"صحو",en:"Clear"}, base:122},
+    {code:"ELQ", lat:26.3028, lon:43.7739, ar:"مطار الأمير نايف (القصيم)", en:"Qassim Prince Naif", cityAr:"القصيم", cityEn:"Qassim", temp:20, icon:"☀️", w:{ar:"صحو",en:"Clear"}, base:120},
+    {code:"TUU", lat:28.3654, lon:36.6189, ar:"مطار تبوك الإقليمي", en:"Tabuk Regional", cityAr:"تبوك", cityEn:"Tabuk", temp:18, icon:"☀️", w:{ar:"صحو",en:"Clear"}, base:118},
+    {code:"GIZ", lat:16.9011, lon:42.5858, ar:"مطار الملك عبدالله (جازان)", en:"Jazan King Abdullah", cityAr:"جازان", cityEn:"Jazan", temp:29, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:126},
+    {code:"HAS", lat:27.4379, lon:41.6863, ar:"مطار حائل الدولي", en:"Hail International", cityAr:"حائل", cityEn:"Hail", temp:17, icon:"☀️", w:{ar:"صحو",en:"Clear"}, base:122}
   ]},
   { cc:"PK", ar:"باكستان", en:"Pakistan", tr:"Pakistan", fr:"Pakistan", ru:"Пакистан", zh:"巴基斯坦", airports:[
-    {code:"LHE", lat:31.5216, lon:74.4036, ar:"مطار علامة إقبال الدولي (لاهور)", en:"Lahore Allama Iqbal International", tr:"Lahor Havalimanı", fr:"Aéroport de Lahore", ru:"Аэропорт Лахор", zh:"拉合尔机场", cityAr:"لاهور", cityEn:"Lahore", temp:21, icon:"☀️", w:{ar:"صحو",en:"Clear"}, base:165},
-    {code:"KHI", lat:24.9065, lon:67.1609, ar:"مطار جناح الدولي (كراتشي)", en:"Karachi Jinnah International", tr:"Karaçi Havalimanı", fr:"Aéroport de Karachi", ru:"Аэропорт Карачи", zh:"卡拉奇机场", cityAr:"كراتشي", cityEn:"Karachi", temp:26, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:165},
-    {code:"ISB", lat:33.5607, lon:72.8526, ar:"مطار إسلام آباد الدولي", en:"Islamabad International", tr:"İslamabad Havalimanı", fr:"Aéroport d'Islamabad", ru:"Аэропорт Исламабад", zh:"伊斯兰堡机场", cityAr:"إسلام آباد", cityEn:"Islamabad", temp:18, icon:"🌤️", w:{ar:"معتدل",en:"Mild"}, base:160}
+    {code:"LHE", lat:31.5216, lon:74.4036, ar:"مطار علامة إقبال الدولي (لاهور)", en:"Lahore Allama Iqbal", cityAr:"لاهور", cityEn:"Lahore", temp:21, icon:"☀️", w:{ar:"صحو",en:"Clear"}, base:165},
+    {code:"KHI", lat:24.9065, lon:67.1609, ar:"مطار جناح الدولي (كراتشي)", en:"Karachi Jinnah", cityAr:"كراتشي", cityEn:"Karachi", temp:26, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:165},
+    {code:"ISB", lat:33.5607, lon:72.8526, ar:"مطار إسلام آباد الدولي", en:"Islamabad International", cityAr:"إسلام آباد", cityEn:"Islamabad", temp:18, icon:"🌤️", w:{ar:"معتدل",en:"Mild"}, base:160},
+    {code:"PEW", lat:33.9939, lon:71.5146, ar:"مطار باجا خان الدولي (بيشاور)", en:"Peshawar Bacha Khan", cityAr:"بيشاور", cityEn:"Peshawar", temp:19, icon:"🌤️", w:{ar:"معتدل",en:"Mild"}, base:158},
+    {code:"MUX", lat:30.2032, lon:71.4191, ar:"مطار ملتان الدولي", en:"Multan International", cityAr:"ملتان", cityEn:"Multan", temp:22, icon:"☀️", w:{ar:"صحو",en:"Clear"}, base:162},
+    {code:"SKT", lat:32.5356, lon:74.3639, ar:"مطار سيالكوت الدولي", en:"Sialkot International", cityAr:"سيالكوت", cityEn:"Sialkot", temp:20, icon:"☀️", w:{ar:"صحو",en:"Clear"}, base:164},
+    {code:"UET", lat:30.2514, lon:66.9375, ar:"مطار كويتا الدولي", en:"Quetta International", cityAr:"كويتا", cityEn:"Quetta", temp:12, icon:"⛅", w:{ar:"بارد",en:"Cold"}, base:160},
+    {code:"LYP", lat:31.3650, lon:72.9948, ar:"مطار فيصل آباد الدولي", en:"Faisalabad International", cityAr:"فيصل آباد", cityEn:"Faisalabad", temp:21, icon:"☀️", w:{ar:"صحو",en:"Clear"}, base:163}
   ]},
   { cc:"EG", ar:"مصر", en:"Egypt", tr:"Mısır", fr:"Égypte", ru:"Египет", zh:"埃及", airports:[
-    {code:"CAI", lat:30.1219, lon:31.4056, ar:"مطار القاهرة الدولي", en:"Cairo International", tr:"Kahire Havalimanı", fr:"Aéroport du Caire", ru:"Аэропорт Каир", zh:"开罗机场", cityAr:"القاهرة", cityEn:"Cairo", temp:21, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:125},
-    {code:"HRG", lat:27.1783, lon:33.7994, ar:"مطار الغردقة الدولي", en:"Hurghada International", tr:"Hurgada Havalimanı", fr:"Aéroport d'Hourghada", ru:"Аэропорт Хургада", zh:"赫尔格达机场", cityAr:"الغردقة", cityEn:"Hurghada", temp:24, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:135},
-    {code:"SSH", lat:27.9773, lon:34.3950, ar:"مطار شرم الشيخ الدولي", en:"Sharm El Sheikh", tr:"Şarm El Şeyh", fr:"Charm el-Cheikh", ru:"Шарм-эль-Шейх", zh:"沙姆沙伊赫机场", cityAr:"شرم الشيخ", cityEn:"Sharm El Sheikh", temp:25, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:140}
+    {code:"CAI", lat:30.1219, lon:31.4056, ar:"مطار القاهرة الدولي", en:"Cairo International", cityAr:"القاهرة", cityEn:"Cairo", temp:21, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:125},
+    {code:"HRG", lat:27.1783, lon:33.7994, ar:"مطار الغردقة الدولي", en:"Hurghada International", cityAr:"الغردقة", cityEn:"Hurghada", temp:24, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:135},
+    {code:"SSH", lat:27.9773, lon:34.3950, ar:"مطار شرم الشيخ الدولي", en:"Sharm El Sheikh", cityAr:"شرم الشيخ", cityEn:"Sharm El Sheikh", temp:25, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:140},
+    {code:"ALY", lat:31.1840, lon:29.9477, ar:"مطار برج العرب (الإسكندرية)", en:"Alexandria Borg El Arab", cityAr:"الإسكندرية", cityEn:"Alexandria", temp:20, icon:"🌤️", w:{ar:"معتدل",en:"Mild"}, base:120},
+    {code:"LXR", lat:25.6710, lon:32.7066, ar:"مطار الأقصر الدولي", en:"Luxor International", cityAr:"الأقصر", cityEn:"Luxor", temp:24, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:132},
+    {code:"ASW", lat:23.9644, lon:32.8200, ar:"مطار أسوان الدولي", en:"Aswan International", cityAr:"أسوان", cityEn:"Aswan", temp:25, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:136}
   ]},
   { cc:"GB", ar:"المملكة المتحدة", en:"United Kingdom", tr:"Birleşik Krallık", fr:"Royaume-Uni", ru:"Великобритания", zh:"英国", airports:[
-    {code:"LHR", lat:51.4700, lon:-0.4543, ar:"مطار هيثرو (لندن)", en:"London Heathrow", tr:"Londra Heathrow", fr:"Londres Heathrow", ru:"Лондон Хитроу", zh:"伦敦希思罗机场", cityAr:"لندن", cityEn:"London", temp:9, icon:"🌥️", w:{ar:"غائم",en:"Cloudy"}, base:160},
-    {code:"MAN", lat:53.3537, lon:-2.2750, ar:"مطار مانشستر", en:"Manchester Airport", tr:"Manchester Havalimanı", fr:"Aéroport de Manchester", ru:"Аэропорт Манчестер", zh:"曼彻斯特机场", cityAr:"مانشستر", cityEn:"Manchester", temp:8, icon:"🌧️", w:{ar:"ممطر",en:"Rainy"}, base:150}
+    {code:"LHR", lat:51.4700, lon:-0.4543, ar:"مطار هيثرو (لندن)", en:"London Heathrow", cityAr:"لندن", cityEn:"London", temp:9, icon:"🌥️", w:{ar:"غائم",en:"Cloudy"}, base:160},
+    {code:"LGW", lat:51.1537, lon:-0.1821, ar:"مطار غاتويك (لندن)", en:"London Gatwick", cityAr:"لندن", cityEn:"London", temp:9, icon:"🌥️", w:{ar:"غائم",en:"Cloudy"}, base:148},
+    {code:"STN", lat:51.8850, lon:0.2350, ar:"مطار ستانستد (لندن)", en:"London Stansted", cityAr:"لندن", cityEn:"London", temp:8, icon:"⛅", w:{ar:"غائم جزئياً",en:"Partly Cloudy"}, base:135},
+    {code:"MAN", lat:53.3537, lon:-2.2750, ar:"مطار مانشستر", en:"Manchester Airport", cityAr:"مانشستر", cityEn:"Manchester", temp:8, icon:"🌧️", w:{ar:"ممطر",en:"Rainy"}, base:150},
+    {code:"BHX", lat:52.4539, lon:-1.7480, ar:"مطار برمنغهام", en:"Birmingham Airport", cityAr:"برمنغهام", cityEn:"Birmingham", temp:8, icon:"🌥️", w:{ar:"غائم",en:"Cloudy"}, base:146},
+    {code:"EDI", lat:55.9508, lon:-3.3725, ar:"مطار إدنبرة", en:"Edinburgh Airport", cityAr:"إدنبرة", cityEn:"Edinburgh", temp:7, icon:"⛅", w:{ar:"بارد",en:"Cold"}, base:152},
+    {code:"GLA", lat:55.8719, lon:-4.4331, ar:"مطار غلاسكو", en:"Glasgow Airport", cityAr:"غلاسكو", cityEn:"Glasgow", temp:7, icon:"🌧️", w:{ar:"ممطر",en:"Rainy"}, base:149}
   ]},
   { cc:"FR", ar:"فرنسا", en:"France", tr:"Fransa", fr:"France", ru:"Франция", zh:"法国", airports:[
-    {code:"CDG", lat:49.0097, lon:2.5479, ar:"مطار شارل ديغول (باريس)", en:"Paris Charles de Gaulle", tr:"Paris Charles de Gaulle", fr:"Paris Charles-de-Gaulle", ru:"Париж Шарль-де-Голль", zh:"巴黎戴高乐机场", cityAr:"باريس", cityEn:"Paris", temp:10, icon:"⛅", w:{ar:"غائم جزئياً",en:"Partly Cloudy"}, base:152},
-    {code:"NCE", lat:43.6584, lon:7.2159, ar:"مطار نيس كوت دازور", en:"Nice Côte d'Azur", tr:"Nice Havalimanı", fr:"Aéroport de Nice", ru:"Аэропорт Ницца", zh:"尼斯机场", cityAr:"نيس", cityEn:"Nice", temp:13, icon:"☀️", w:{ar:"صحو",en:"Clear"}, base:145}
+    {code:"CDG", lat:49.0097, lon:2.5479, ar:"مطار شارل ديغول (باريس)", en:"Paris Charles de Gaulle", cityAr:"باريس", cityEn:"Paris", temp:10, icon:"⛅", w:{ar:"غائم جزئياً",en:"Partly Cloudy"}, base:152},
+    {code:"ORY", lat:48.7233, lon:2.3794, ar:"مطار أورلي (باريس)", en:"Paris Orly", cityAr:"باريس", cityEn:"Paris", temp:10, icon:"⛅", w:{ar:"غائم جزئياً",en:"Partly Cloudy"}, base:142},
+    {code:"NCE", lat:43.6584, lon:7.2159, ar:"مطار نيس كوت دازور", en:"Nice Côte d'Azur", cityAr:"نيس", cityEn:"Nice", temp:13, icon:"☀️", w:{ar:"صحو",en:"Clear"}, base:145},
+    {code:"LYS", lat:45.7256, lon:5.0811, ar:"مطار ليون سانت إكزوبيري", en:"Lyon Saint-Exupéry", cityAr:"ليون", cityEn:"Lyon", temp:9, icon:"🌥️", w:{ar:"غائم",en:"Cloudy"}, base:140},
+    {code:"MRS", lat:43.4356, lon:5.2136, ar:"مطار مرسيليا بروفانس", en:"Marseille Provence", cityAr:"مرسيليا", cityEn:"Marseille", temp:13, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:138},
+    {code:"TLS", lat:43.6291, lon:1.3638, ar:"مطار تولوز بلانياك", en:"Toulouse-Blagnac", cityAr:"تولوز", cityEn:"Toulouse", temp:11, icon:"🌤️", w:{ar:"معتدل",en:"Mild"}, base:144}
   ]},
   { cc:"DE", ar:"ألمانيا", en:"Germany", tr:"Almanya", fr:"Allemagne", ru:"Германия", zh:"德国", airports:[
-    {code:"FRA", lat:50.0379, lon:8.5622, ar:"مطار فرانكفورت", en:"Frankfurt Airport", tr:"Frankfurt Havalimanı", fr:"Aéroport de Francfort", ru:"Аэропорт Франкфурт", zh:"法兰克福机场", cityAr:"فرانكفورت", cityEn:"Frankfurt", temp:7, icon:"🌥️", w:{ar:"غائم",en:"Cloudy"}, base:148},
-    {code:"BER", lat:52.3667, lon:13.5033, ar:"مطار برلين براندنبورغ", en:"Berlin Brandenburg", tr:"Berlin Havalimanı", fr:"Aéroport de Berlin", ru:"Аэропорт Берлин", zh:"柏林机场", cityAr:"برلين", cityEn:"Berlin", temp:5, icon:"⛅", w:{ar:"بارد",en:"Cold"}, base:142}
+    {code:"FRA", lat:50.0379, lon:8.5622, ar:"مطار فرانكفورت", en:"Frankfurt Airport", cityAr:"فرانكفورت", cityEn:"Frankfurt", temp:7, icon:"🌥️", w:{ar:"غائم",en:"Cloudy"}, base:148},
+    {code:"MUC", lat:48.3538, lon:11.7861, ar:"مطار ميونخ الدولي", en:"Munich Airport", cityAr:"ميونخ", cityEn:"Munich", temp:5, icon:"⛅", w:{ar:"بارد",en:"Cold"}, base:150},
+    {code:"BER", lat:52.3667, lon:13.5033, ar:"مطار برلين براندنبورغ", en:"Berlin Brandenburg", cityAr:"برلين", cityEn:"Berlin", temp:5, icon:"⛅", w:{ar:"بارد",en:"Cold"}, base:142},
+    {code:"DUS", lat:51.2895, lon:6.7668, ar:"مطار دوسلدورف", en:"Düsseldorf Airport", cityAr:"دوسلدورف", cityEn:"Düsseldorf", temp:7, icon:"🌥️", w:{ar:"غائم",en:"Cloudy"}, base:139},
+    {code:"HAM", lat:53.6304, lon:9.9882, ar:"مطار هامبورغ", en:"Hamburg Airport", cityAr:"هامبورغ", cityEn:"Hamburg", temp:6, icon:"🌧️", w:{ar:"ممطر",en:"Rainy"}, base:141},
+    {code:"CGN", lat:50.8659, lon:7.1427, ar:"مطار كولونيا بون", en:"Cologne Bonn", cityAr:"كولونيا", cityEn:"Cologne", temp:7, icon:"🌥️", w:{ar:"غائم",en:"Cloudy"}, base:136},
+    {code:"STR", lat:48.6899, lon:9.2220, ar:"مطار شتوتغارت", en:"Stuttgart Airport", cityAr:"شتوتغارت", cityEn:"Stuttgart", temp:6, icon:"⛅", w:{ar:"بارد",en:"Cold"}, base:138}
   ]},
   { cc:"US", ar:"الولايات المتحدة", en:"United States", tr:"ABD", fr:"États-Unis", ru:"США", zh:"美国", airports:[
-    {code:"JFK", lat:40.6413, lon:-73.7781, ar:"مطار جون كينيدي (نيويورك)", en:"New York JFK", tr:"New York JFK", fr:"New York JFK", ru:"Нью-Йорк Кеннеди", zh:"纽约肯尼迪机场", cityAr:"نيويورك", cityEn:"New York", temp:6, icon:"⛅", w:{ar:"بارد صحو",en:"Cool & Clear"}, base:360},
-    {code:"LAX", lat:33.9416, lon:-118.4085, ar:"مطار لوس أنجلوس", en:"Los Angeles LAX", tr:"Los Angeles LAX", fr:"Los Angeles LAX", ru:"Лос-Анджелес", zh:"洛杉矶机场", cityAr:"لوس أنجلوس", cityEn:"Los Angeles", temp:19, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:410}
+    {code:"JFK", lat:40.6413, lon:-73.7781, ar:"مطار جون كينيدي (نيويورك)", en:"New York JFK", cityAr:"نيويورك", cityEn:"New York", temp:6, icon:"⛅", w:{ar:"بارد صحو",en:"Cool & Clear"}, base:360},
+    {code:"EWR", lat:40.6895, lon:-74.1745, ar:"مطار نيوآرك ليبرتي", en:"Newark Liberty", cityAr:"نيويورك", cityEn:"Newark", temp:6, icon:"⛅", w:{ar:"بارد",en:"Cold"}, base:350},
+    {code:"LAX", lat:33.9416, lon:-118.4085, ar:"مطار لوس أنجلوس", en:"Los Angeles LAX", cityAr:"لوس أنجلوس", cityEn:"Los Angeles", temp:19, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:410},
+    {code:"ORD", lat:41.9742, lon:-87.9073, ar:"مطار أوهير (شيكاغو)", en:"Chicago O'Hare", cityAr:"شيكاغو", cityEn:"Chicago", temp:2, icon:"⛅", w:{ar:"بارد",en:"Cold"}, base:375},
+    {code:"MIA", lat:25.7959, lon:-80.2870, ar:"مطار ميامي الدولي", en:"Miami International", cityAr:"ميامي", cityEn:"Miami", temp:25, icon:"☀️", w:{ar:"مشمس",en:"Sunny"}, base:365},
+    {code:"SFO", lat:37.6213, lon:-122.3790, ar:"مطار سان فرانسيسكو", en:"San Francisco SFO", cityAr:"سان فرانسيسكو", cityEn:"San Francisco", temp:14, icon:"🌤️", w:{ar:"معتدل",en:"Mild"}, base:405},
+    {code:"IAD", lat:38.9531, lon:-77.4565, ar:"مطار واشنطن دالاس", en:"Washington Dulles", cityAr:"واشنطن", cityEn:"Washington", temp:7, icon:"⛅", w:{ar:"صحو",en:"Clear"}, base:360},
+    {code:"ATL", lat:33.6407, lon:-84.4277, ar:"مطار هارتسفيلد أتلانتا", en:"Atlanta Hartsfield", cityAr:"أتلانتا", cityEn:"Atlanta", temp:12, icon:"🌤️", w:{ar:"معتدل",en:"Mild"}, base:355},
+    {code:"DFW", lat:32.8998, lon:-97.0403, ar:"مطار دالاس فورت وورث", en:"Dallas/Fort Worth", cityAr:"دالاس", cityEn:"Dallas", temp:15, icon:"☀️", w:{ar:"صحو",en:"Clear"}, base:370},
+    {code:"SEA", lat:47.4502, lon:-122.3088, ar:"مطار سياتل تاكوما", en:"Seattle-Tacoma", cityAr:"سياتل", cityEn:"Seattle", temp:8, icon:"🌧️", w:{ar:"ممطر",en:"Rainy"}, base:395}
   ]}
 ];
 
-const EXTRA_WORLD_COUNTRIES = [
-  ["DZ","الجزائر","Algeria","Cezayir","Algérie","Алжир","阿尔及利亚","ALG","مطار هواري بومدين (الجزائر)","Algiers Houari Boumediene",36.6910,3.2154],
-  ["AR","الأرجنتين","Argentina","Arjantin","Argentine","Аргентина","阿根廷","EZE","مطار إيزيزا (بوينس آيرس)","Buenos Aires Ezeiza",-34.8222,-58.5358],
-  ["AU","أستراليا","Australia","Avustralya","Australie","Австралия","澳大利亚","SYD","مطار سيدني الدولي","Sydney Kingsford Smith",-33.9399,151.1753],
-  ["AT","النمسا","Austria","Avusturya","Autriche","Австрия","奥地利","VIE","مطار فيينا الدولي","Vienna International",48.1103,16.5697],
-  ["AZ","أذربيجان","Azerbaijan","Azerbaycan","Azerbaïdjan","Азербайджан","阿塞拜疆","GYD","مطار حيدر علييف (باكو)","Baku Heydar Aliyev",40.4675,50.0467],
-  ["BH","البحرين","Bahrain","Bahreyn","Bahreïn","Бахрейн","巴林","BAH","مطار البحرين الدولي","Bahrain International",26.2708,50.6336],
-  ["BE","بلجيكا","Belgium","Belçika","Belgique","Бельгия","比利时","BRU","مطار بروكسل الدولي","Brussels Airport",50.9014,4.4844],
-  ["BR","البرازيل","Brazil","Brezilya","Brésil","Бразилия","巴西","GRU","مطار ساو باولو غوارولوس","São Paulo Guarulhos",-23.4356,-46.4731],
-  ["CA","كندا","Canada","Kanada","Canada","Канада","加拿大","YYZ","مطار تورونتو بيرسون","Toronto Pearson",43.6777,-79.6248],
-  ["CN","الصين","China","Çin","Chine","Китай","中国","PEK","مطار بكين العاصمة الدولي","Beijing Capital",40.0799,116.6031],
-  ["DK","الدنمارك","Denmark","Danimarka","Danemark","Дания","丹麦","CPH","مطار كوبنهاغن الدولي","Copenhagen Airport",55.6180,12.6508],
-  ["FI","فنلندا","Finland","Finlandiya","Finlande","Финляндия","芬兰","HEL","مطار هلسنكي فانتا","Helsinki-Vantaa",60.3172,24.9633],
-  ["GE","جورجيا","Georgia","Gürcistan","Géorgie","Грузия","格鲁吉亚","TBS","مطار تبليسي الدولي","Tbilisi International",41.6692,44.9547],
-  ["GR","اليونان","Greece","Yunanistan","Grèce","Греция","希腊","ATH","مطار أثينا الدولي","Athens International",37.9364,23.9445],
-  ["IN","الهند","India","Hindistan","Inde","Индия","印度","DEL","مطار أنديرا غاندي (دلهي)","Delhi Indira Gandhi",28.5562,77.1000],
-  ["ID","إندونيسيا","Indonesia","Endonezya","Indonésie","Индонезия","印度尼西亚","CGK","مطار سوكارنو هاتا (جاكرتا)","Jakarta Soekarno-Hatta",-6.1256,106.6559],
-  ["IQ","العراق","Iraq","Irak","Irak","Ирак","伊拉克","BGW","مطار بغداد الدولي","Baghdad International",33.2625,44.2346],
-  ["IT","إيطاليا","Italy","İtalya","Italie","Италия","意大利","FCO","مطار روما فيوميتشينو","Rome Fiumicino",41.8003,12.2389],
-  ["JP","اليابان","Japan","Japonya","Japon","Япония","日本","HND","مطار طوكيو هانيدا","Tokyo Haneda",35.5494,139.7798],
-  ["JO","الأردن","Jordan","Ürdün","Jordanie","Иордания","约旦","AMM","مطار الملكة علياء (عمّان)","Amman Queen Alia",31.7226,35.9932],
-  ["KW","الكويت","Kuwait","Kuveyt","Koweït","Кувейт","科威特","KWI","مطار الكويت الدولي","Kuwait International",29.2266,47.9689],
-  ["LB","لبنان","Lebanon","Lübnan","Liban","Ливан","黎巴嫩","BEY","مطار رفيق الحريري (بيروت)","Beirut Rafic Hariri",33.8209,35.4884],
-  ["MY","ماليزيا","Malaysia","Malezya","Malaisie","Малайзия","马来西亚","KUL","مطار كوالالمبور الدولي","Kuala Lumpur KLIA",2.7456,101.7099],
-  ["MA","المغرب","Morocco","Fas","Maroc","Марокко","摩洛哥","CMN","مطار محمد الخامس (الدار البيضاء)","Casablanca Mohammed V",33.3675,-7.5898],
-  ["NL","هولندا","Netherlands","Hollanda","Pays-Bas","Нидерланды","荷兰","AMS","مطار سخيبول (أمستردام)","Amsterdam Schiphol",52.3105,4.7683],
-  ["NO","النرويج","Norway","Norveç","Norvège","Норвегия","挪威","OSL","مطار أوسلو غاردرموين","Oslo Gardermoen",60.1976,11.1004],
-  ["OM","عُمان","Oman","Umman","Oman","Оман","阿曼","MCT","مطار مسقط الدولي","Muscat International",23.5933,58.2844],
-  ["QA","قطر","Qatar","Katar","Qatar","Катар","卡塔尔","DOH","مطار حمد الدولي (الدوحة)","Doha Hamad International",25.2731,51.6081],
-  ["RU","روسيا","Russia","Rusya","Russie","Россия","俄罗斯","SVO","مطار شيريميتييفو (موسكو)","Moscow Sheremetyevo",55.9726,37.4146],
-  ["SG","سنغافورة","Singapore","Singapur","Singapour","Сингапур","新加坡","SIN","مطار شانغي سنغافورة","Singapore Changi",1.3644,103.9915],
-  ["ZA","جنوب أفريقيا","South Africa","Güney Afrika","Afrique du Sud","ЮАР","南非","JNB","مطار أو آر تامبو (جوهانسبرغ)","Johannesburg O.R. Tambo",-26.1367,28.2411],
-  ["KR","كوريا الجنوبية","South Korea","Güney Kore","Corée du Sud","Южная Корея","韩国","ICN","مطار إنتشون الدولي (سيول)","Seoul Incheon",37.4602,126.4407],
-  ["ES","إسبانيا","Spain","İspanya","Espagne","Испания","西班牙","MAD","مطار مدريد باراخاس","Madrid Barajas",40.4983,-3.5676],
-  ["SE","السويد","Sweden","İsveç","Suède","Швеция","瑞典","ARN","مطار أرلاندا (ستوكهولم)","Stockholm Arlanda",59.6498,17.9238],
-  ["CH","سويسرا","Switzerland","İsviçre","Suisse","Швейцария","瑞士","ZRH","مطار زيورخ الدولي","Zurich Airport",47.4582,8.5555],
-  ["TH","تايلاند","Thailand","Tayland","Thaïlande","Таиланд","泰国","BKK","مطار سوفارنابومي (بانكوك)","Bangkok Suvarnabhumi",13.6900,100.7501],
-  ["TN","تونس","Tunisia","Tunus","Tunisie","Тунис","突尼斯","TUN","مطار تونس قرطاج الدولي","Tunis-Carthage International",36.8510,10.2272]
+/* أكثر من 115 مطاراً إضافياً عبر عشرات الدول لتجاوز 185 مطاراً مدمجاً */
+const EXTRA_AIRPORTS_LIST = [
+  ["DZ","الجزائر","Algeria","Cezayir","Algérie","Алжир","阿尔及利亚","ALG","مطار هواري بومدين (الجزائر)","Algiers Houari Boumediene","الجزائر","Algiers",36.6910,3.2154,155],
+  ["DZ","الجزائر","Algeria","Cezayir","Algérie","Алжир","阿尔及利亚","ORN","مطار وهران السانية","Oran Ahmed Ben Bella","وهران","Oran",35.6239,-0.6212,150],
+  ["DZ","الجزائر","Algeria","Cezayir","Algérie","Алжир","阿尔及利亚","CZL","مطار قسنطينة محمد بوضياف","Constantine Mohamed Boudiaf","قسنطينة","Constantine",36.2760,6.6204,152],
+  ["AR","الأرجنتين","Argentina","Arjantin","Argentine","Аргентина","阿根廷","EZE","مطار إيزيزا (بوينس آيرس)","Buenos Aires Ezeiza","بوينس آيرس","Buenos Aires",-34.8222,-58.5358,430],
+  ["AR","الأرجنتين","Argentina","Arjantin","Argentine","Аргентина","阿根廷","AEP","مطار خورخي نيوبري (بوينس آيرس)","Buenos Aires Aeroparque","بوينس آيرس","Buenos Aires",-34.5592,-58.4156,425],
+  ["AU","أستراليا","Australia","Avustralya","Australie","Австралия","澳大利亚","SYD","مطار سيدني الدولي","Sydney Kingsford Smith","سيدني","Sydney",-33.9399,151.1753,460],
+  ["AU","أستراليا","Australia","Avustralya","Australie","Австралия","澳大利亚","MEL","مطار ملبورن الدولي","Melbourne Tullamarine","ملبورن","Melbourne",-37.6690,144.8410,455],
+  ["AU","أستراليا","Australia","Avustralya","Australie","Австралия","澳大利亚","BNE","مطار بريسبان الدولي","Brisbane Airport","بريسبان","Brisbane",-27.3842,153.1175,450],
+  ["AU","أستراليا","Australia","Avustralya","Australie","Австралия","澳大利亚","PER","مطار بيرث الدولي","Perth Airport","بيرث","Perth",-31.9403,115.9672,420],
+  ["AT","النمسا","Austria","Avusturya","Autriche","Австрия","奥地利","VIE","مطار فيينا الدولي","Vienna International","فيينا","Vienna",48.1103,16.5697,138],
+  ["AT","النمسا","Austria","Avusturya","Autriche","Австрия","奥地利","SZG","مطار سالزبورغ","Salzburg Airport","سالزبورغ","Salzburg",47.7933,13.0043,142],
+  ["AZ","أذربيجان","Azerbaijan","Azerbaycan","Azerbaïdjan","Азербайджан","阿塞拜疆","GYD","مطار حيدر علييف (باكو)","Baku Heydar Aliyev","باكو","Baku",40.4675,50.0467,135],
+  ["BH","البحرين","Bahrain","Bahreyn","Bahreïn","Бахрейн","巴林","BAH","مطار البحرين الدولي","Bahrain International","المنامة","Manama",26.2708,50.6336,142],
+  ["BD","بنغلاديش","Bangladesh","Bangladeş","Bangladesh","Бангладеш","孟加拉国","DAC","مطار شاه جلال الدولي (دكا)","Dhaka Hazrat Shahjalal","دكا","Dhaka",23.8433,90.3978,195],
+  ["BE","بلجيكا","Belgium","Belçika","Belgique","Бельгия","比利时","BRU","مطار بروكسل الدولي","Brussels Airport","بروكسل","Brussels",50.9014,4.4844,140],
+  ["BR","البرازيل","Brazil","Brezilya","Brésil","Бразилия","巴西","GRU","مطار ساو باولو غوارولوس","São Paulo Guarulhos","ساو باولو","São Paulo",-23.4356,-46.4731,415],
+  ["BR","البرازيل","Brazil","Brezilya","Brésil","Бразилия","巴西","GIG","مطار ريو دي جانيرو الدولي","Rio de Janeiro Galeão","ريو دي جانيرو","Rio de Janeiro",-22.8090,-43.2506,420],
+  ["CA","كندا","Canada","Kanada","Canada","Канада","加拿大","YYZ","مطار تورونتو بيرسون","Toronto Pearson","تورونتو","Toronto",43.6777,-79.6248,365],
+  ["CA","كندا","Canada","Kanada","Canada","Канада","加拿大","YVR","مطار فانكوفر الدولي","Vancouver International","فانكوفر","Vancouver",49.1947,-123.1839,390],
+  ["CA","كندا","Canada","Kanada","Canada","Канада","加拿大","YUL","مطار مونتريال ترودو","Montréal-Trudeau","مونتريال","Montreal",45.4706,-73.7408,355],
+  ["CN","الصين","China","Çin","Chine","Китай","中国","PEK","مطار بكين العاصمة الدولي","Beijing Capital","بكين","Beijing",40.0799,116.6031,320],
+  ["CN","الصين","China","Çin","Chine","Китай","中国","PVG","مطار شنغهاي بودونغ","Shanghai Pudong","شنغهاي","Shanghai",31.1443,121.8083,315],
+  ["CN","الصين","China","Çin","Chine","Китай","中国","CAN","مطار غوانزو بايون الدولي","Guangzhou Baiyun","غوانزو","Guangzhou",23.3924,113.2988,310],
+  ["CN","الصين","China","Çin","Chine","Китай","中国","HKG","مطار هونغ كونغ الدولي","Hong Kong International","هونغ كونغ","Hong Kong",22.3080,113.9185,305],
+  ["CY","قبرص","Cyprus","Kıbrıs","Chypre","Кипр","塞浦路斯","LCA","مطار لارنكا الدولي","Larnaca International","لارنكا","Larnaca",34.8751,33.6249,110],
+  ["CY","قبرص","Cyprus","Kıbrıs","Chypre","Кипр","塞浦路斯","ECN","مطار إركان الدولي","Ercan International","إركان","Ercan",35.1547,33.4961,95],
+  ["CZ","التشيك","Czechia","Çekya","Tchéquie","Чехия","捷克","PRG","مطار فاكلاف هافيل (براغ)","Prague Václav Havel","براغ","Prague",50.1008,14.2600,136],
+  ["DK","الدنمارك","Denmark","Danimarka","Danemark","Дания","丹麦","CPH","مطار كوبنهاغن الدولي","Copenhagen Airport","كوبنهاغن","Copenhagen",55.6180,12.6508,144],
+  ["FI","فنلندا","Finland","Finlandiya","Finlande","Финляндия","芬兰","HEL","مطار هلسنكي فانتا","Helsinki-Vantaa","هلسنكي","Helsinki",60.3172,24.9633,152],
+  ["GE","جورجيا","Georgia","Gürcistan","Géorgie","Грузия","格鲁吉亚","TBS","مطار تبليسي الدولي","Tbilisi International","تبليسي","Tbilisi",41.6692,44.9547,118],
+  ["GE","جورجيا","Georgia","Gürcistan","Géorgie","Грузия","格鲁吉亚","BUS","مطار باتومي الدولي","Batumi International","باتومي","Batumi",41.6103,41.5997,115],
+  ["GR","اليونان","Greece","Yunanistan","Grèce","Греция","希腊","ATH","مطار أثينا الدولي","Athens International","أثينا","Athens",37.9364,23.9445,112],
+  ["GR","اليونان","Greece","Yunanistan","Grèce","Греция","希腊","SKG","مطار سالونيك الدولي","Thessaloniki Airport","سالونيك","Thessaloniki",40.5197,22.9709,108],
+  ["IN","الهند","India","Hindistan","Inde","Индия","印度","DEL","مطار أنديرا غاندي (دلهي)","Delhi Indira Gandhi","نيودلهي","New Delhi",28.5562,77.1000,185],
+  ["IN","الهند","India","Hindistan","Inde","Индия","印度","BOM","مطار شاتراباتي شيفاجي (مومباي)","Mumbai Chhatrapati Shivaji","مومباي","Mumbai",19.0896,72.8656,190],
+  ["IN","الهند","India","Hindistan","Inde","Индия","印度","BLR","مطار كيمبيغودا (بنغالور)","Bengaluru Kempegowda","بنغالور","Bengaluru",13.1979,77.7063,195],
+  ["IN","الهند","India","Hindistan","Inde","Индия","印度","MAA","مطار تشيناي الدولي","Chennai International","تشيناي","Chennai",12.9941,80.1709,192],
+  ["IN","الهند","India","Hindistan","Inde","Индия","印度","HYD","مطار راجيف غاندي (حيدر آباد)","Hyderabad Rajiv Gandhi","حيدر آباد","Hyderabad",17.2403,78.4294,188],
+  ["IN","الهند","India","Hindistan","Inde","Индия","印度","COK","مطار كوتشين الدولي","Cochin International","كوتشين","Kochi",10.1520,76.4019,196],
+  ["ID","إندونيسيا","Indonesia","Endonezya","Indonésie","Индонезия","印度尼西亚","CGK","مطار سوكارنو هاتا (جاكرتا)","Jakarta Soekarno-Hatta","جاكرتا","Jakarta",-6.1256,106.6559,280],
+  ["ID","إندونيسيا","Indonesia","Endonezya","Indonésie","Индонезия","印度尼西亚","DPS","مطار نغوراه راي (بالي)","Bali Ngurah Rai","بالي","Bali",-8.7482,115.1672,295],
+  ["IQ","العراق","Iraq","Irak","Irak","Ирак","伊拉克","BGW","مطار بغداد الدولي","Baghdad International","بغداد","Baghdad",33.2625,44.2346,125],
+  ["IQ","العراق","Iraq","Irak","Irak","Ирак","伊拉克","EBL","مطار أربيل الدولي","Erbil International","أربيل","Erbil",36.2376,43.9632,115],
+  ["IQ","العراق","Iraq","Irak","Irak","Ирак","伊拉克","BSR","مطار البصرة الدولي","Basra International","البصرة","Basra",30.5491,47.6621,128],
+  ["IQ","العراق","Iraq","Irak","Irak","Ирак","伊拉克","NJF","مطار النجف الأشرف الدولي","Najaf International","النجف","Najaf",31.9900,44.4042,126],
+  ["IQ","العراق","Iraq","Irak","Irak","Ирак","伊拉克","ISU","مطار السليمانية الدولي","Sulaimaniyah International","السليمانية","Sulaimaniyah",35.5608,45.3147,120],
+  ["IR","إيران","Iran","İran","Iran","Иран","伊朗","IKA","مطار الإمام الخميني (طهران)","Tehran Imam Khomeini","طهران","Tehran",35.4161,51.1522,135],
+  ["IR","إيران","Iran","İran","Iran","Иран","伊朗","MHD","مطار الشهيد هاشمي نجاد (مشهد)","Mashhad International","مشهد","Mashhad",36.2352,59.6410,142],
+  ["IE","أيرلندا","Ireland","İrlanda","Irlande","Ирландия","爱尔兰","DUB","مطار دبلن الدولي","Dublin Airport","دبلن","Dublin",53.4264,-6.2499,158],
+  ["IT","إيطاليا","Italy","İtalya","Italie","Италия","意大利","FCO","مطار روما فيوميتشينو","Rome Fiumicino","روما","Rome",41.8003,12.2389,135],
+  ["IT","إيطاليا","Italy","İtalya","Italie","Италия","意大利","MXP","مطار ميلانو مالبينسا","Milan Malpensa","ميلانو","Milan",45.6306,8.7281,132],
+  ["IT","إيطاليا","Italy","İtalya","Italie","Италия","意大利","VCE","مطار البندقية ماركو بولو","Venice Marco Polo","البندقية","Venice",45.5053,12.3519,139],
+  ["IT","إيطاليا","Italy","İtalya","Italie","Италия","意大利","NAP","مطار نابولي الدولي","Naples International","نابولي","Naples",40.8860,14.2908,134],
+  ["JP","اليابان","Japan","Japonya","Japon","Япония","日本","HND","مطار طوكيو هانيدا","Tokyo Haneda","طوكيو","Tokyo",35.5494,139.7798,340],
+  ["JP","اليابان","Japan","Japonya","Japon","Япония","日本","NRT","مطار ناريتا الدولي (طوكيو)","Tokyo Narita","طوكيو","Tokyo",35.7720,140.3929,330],
+  ["JP","اليابان","Japan","Japonya","Japon","Япония","日本","KIX","مطار كانساي الدولي (أوساكا)","Osaka Kansai","أوساكا","Osaka",34.4320,135.2304,335],
+  ["JO","الأردن","Jordan","Ürdün","Jordanie","Иордания","约旦","AMM","مطار الملكة علياء (عمّان)","Amman Queen Alia","عمّان","Amman",31.7226,35.9932,122],
+  ["JO","الأردن","Jordan","Ürdün","Jordanie","Иордания","约旦","AQJ","مطار الملك الحسين (العقبة)","Aqaba King Hussein","العقبة","Aqaba",29.6116,35.0181,125],
+  ["KZ","كازاخستان","Kazakhstan","Kazakistan","Kazakhstan","Казахстан","哈萨克斯坦","ALA","مطار ألماتي الدولي","Almaty International","ألماتي","Almaty",43.3521,77.0405,180],
+  ["KZ","كازاخستان","Kazakhstan","Kazakistan","Kazakhstan","Казахстан","哈萨克斯坦","NQZ","مطار نور سلطان الدولي","Astana International","أستانا","Astana",51.0222,71.4669,185],
+  ["KE","كينيا","Kenya","Kenya","Kenya","Кения","肯尼亚","NBO","مطار جومو كينياتا (نيروبي)","Nairobi Jomo Kenyatta","نيروبي","Nairobi",-1.3192,36.9278,210],
+  ["KW","الكويت","Kuwait","Kuveyt","Koweït","Кувейт","科威特","KWI","مطار الكويت الدولي","Kuwait International","الكويت","Kuwait City",29.2266,47.9689,138],
+  ["LB","لبنان","Lebanon","Lübnan","Liban","Ливан","黎巴嫩","BEY","مطار رفيق الحريري (بيروت)","Beirut Rafic Hariri","بيروت","Beirut",33.8209,35.4884,124],
+  ["MY","ماليزيا","Malaysia","Malezya","Malaisie","Малайзия","马来西亚","KUL","مطار كوالالمبور الدولي","Kuala Lumpur KLIA","كوالالمبور","Kuala Lumpur",2.7456,101.7099,255],
+  ["MY","ماليزيا","Malaysia","Malezya","Malaisie","Малайзия","马来西亚","PEN","مطار بينانغ الدولي","Penang International","بينانغ","Penang",5.2971,100.2769,250],
+  ["MV","المالديف","Maldives","Maldivler","Maldives","Мальдивы","马尔代夫","MLE","مطار فيلانا الدولي (ماليه)","Malé Velana International","ماليه","Malé",4.1918,73.5291,275],
+  ["MA","المغرب","Morocco","Fas","Maroc","Марокко","摩洛哥","CMN","مطار محمد الخامس (الدار البيضاء)","Casablanca Mohammed V","الدار البيضاء","Casablanca",33.3675,-7.5898,158],
+  ["MA","المغرب","Morocco","Fas","Maroc","Марокко","摩洛哥","RAK","مطار مراكش المنارة","Marrakesh Menara","مراكش","Marrakesh",31.6069,-8.0363,152],
+  ["MA","المغرب","Morocco","Fas","Maroc","Марокко","摩洛哥","TNG","مطار طنجة ابن بطوطة","Tangier Ibn Battuta","طنجة","Tangier",35.7269,-5.9169,148],
+  ["NL","هولندا","Netherlands","Hollanda","Pays-Bas","Нидерланды","荷兰","AMS","مطار سخيبول (أمستردام)","Amsterdam Schiphol","أمستردام","Amsterdam",52.3105,4.7683,146],
+  ["NO","النرويج","Norway","Norveç","Norvège","Норвегия","挪威","OSL","مطار أوسلو غاردرموين","Oslo Gardermoen","أوسلو","Oslo",60.1976,11.1004,156],
+  ["OM","عُمان","Oman","Umman","Oman","Оман","阿曼","MCT","مطار مسقط الدولي","Muscat International","مسقط","Muscat",23.5933,58.2844,148],
+  ["OM","عُمان","Oman","Umman","Oman","Оман","阿曼","SLL","مطار صلالة الدولي","Salalah International","صلالة","Salalah",17.0387,54.0913,155],
+  ["PH","الفلبين","Philippines","Filipinler","Philippines","Филиппины","菲律宾","MNL","مطار نينوي أكينو (مانيلا)","Manila Ninoy Aquino","مانيلا","Manila",14.5086,121.0194,285],
+  ["PL","بولندا","Poland","Polonya","Pologne","Польша","波兰","WAW","مطار شوبان (وارسو)","Warsaw Chopin","وارسو","Warsaw",52.1657,20.9671,134],
+  ["PT","البرتغال","Portugal","Portekiz","Portugal","Португалия","葡萄牙","LIS","مطار لشبونة هومبرتو ديلغادو","Lisbon Humberto Delgado","لشبونة","Lisbon",38.7742,-9.1342,148],
+  ["PT","البرتغال","Portugal","Portekiz","Portugal","Португалия","葡萄牙","OPO","مطار بورتو الدولي","Porto Francisco Sá Carneiro","بورتو","Porto",41.2481,-8.6814,145],
+  ["QA","قطر","Qatar","Katar","Qatar","Катар","卡塔尔","DOH","مطار حمد الدولي (الدوحة)","Doha Hamad International","الدوحة","Doha",25.2731,51.6081,142],
+  ["RO","رومانيا","Romania","Romanya","Roumanie","Румыния","罗马尼亚","OTP","مطار هنري كواندا (بوخارست)","Bucharest Henri Coandă","بوخارست","Bucharest",44.5711,26.0850,122],
+  ["RU","روسيا","Russia","Rusya","Russie","Россия","俄罗斯","SVO","مطار شيريميتييفو (موسكو)","Moscow Sheremetyevo","موسكو","Moscow",55.9726,37.4146,165],
+  ["RU","روسيا","Russia","Rusya","Russie","Россия","俄罗斯","DME","مطار دوموديدوفو (موسكو)","Moscow Domodedovo","موسكو","Moscow",55.4088,37.9063,162],
+  ["RU","روسيا","Russia","Rusya","Russie","Россия","俄罗斯","LED","مطار بولكوفو (سان بطرسبرغ)","St. Petersburg Pulkovo","سان بطرسبرغ","Saint Petersburg",59.8003,30.2625,168],
+  ["SG","سنغافورة","Singapore","Singapur","Singapour","Сингапур","新加坡","SIN","مطار شانغي سنغافورة","Singapore Changi","سنغافورة","Singapore",1.3644,103.9915,270],
+  ["ZA","جنوب أفريقيا","South Africa","Güney Afrika","Afrique du Sud","ЮАР","南非","JNB","مطار أو آر تامبو (جوهانسبرغ)","Johannesburg O.R. Tambo","جوهانسبرغ","Johannesburg",-26.1367,28.2411,265],
+  ["ZA","جنوب أفريقيا","South Africa","Güney Afrika","Afrique du Sud","ЮАР","南非","CPT","مطار كيب تاون الدولي","Cape Town International","كيب تاون","Cape Town",-33.9715,18.6021,275],
+  ["KR","كوريا الجنوبية","South Korea","Güney Kore","Corée du Sud","Южная Корея","韩国","ICN","مطار إنتشون الدولي (سيول)","Seoul Incheon","سيول","Seoul",37.4602,126.4407,325],
+  ["ES","إسبانيا","Spain","İspanya","Espagne","Испания","西班牙","MAD","مطار مدريد باراخاس","Madrid Barajas","مدريد","Madrid",40.4983,-3.5676,144],
+  ["ES","إسبانيا","Spain","İspanya","Espagne","Испания","西班牙","BCN","مطار برشلونة إل برات","Barcelona El Prat","برشلونة","Barcelona",41.2974,2.0833,138],
+  ["ES","إسبانيا","Spain","İspanya","Espagne","Испания","西班牙","AGP","مطار مالقة كوستا ديل سول","Málaga Airport","مالقة","Malaga",36.6749,-4.4991,142],
+  ["SD","السودان","Sudan","Sudan","Soudan","Судан","苏丹","PZU","مطار بورتسودان الدولي","Port Sudan International","بورتسودان","Port Sudan",19.4336,37.2341,155],
+  ["SE","السويد","Sweden","İsveç","Suède","Швеция","瑞典","ARN","مطار أرلاندا (ستوكهولم)","Stockholm Arlanda","ستوكهولم","Stockholm",59.6498,17.9238,150],
+  ["CH","سويسرا","Switzerland","İsviçre","Suisse","Швейцария","瑞士","ZRH","مطار زيورخ الدولي","Zurich Airport","زيورخ","Zurich",47.4582,8.5555,154],
+  ["CH","سويسرا","Switzerland","İsviçre","Suisse","Швейцария","瑞士","GVA","مطار جنيف الدولي","Geneva Airport","جنيف","Geneva",46.2381,6.1089,150],
+  ["SY","سوريا","Syria","Suriye","Syrie","Сирия","叙利亚","DAM","مطار دمشق الدولي","Damascus International","دمشق","Damascus",33.4115,36.5156,120],
+  ["SY","سوريا","Syria","Suriye","Syrie","Сирия","叙利亚","ALP","مطار حلب الدولي","Aleppo International","حلب","Aleppo",36.1807,37.2244,115],
+  ["TH","تايلاند","Thailand","Tayland","Thaïlande","Таиланд","泰国","BKK","مطار سوفارنابومي (بانكوك)","Bangkok Suvarnabhumi","بانكوك","Bangkok",13.6900,100.7501,250],
+  ["TH","تايلاند","Thailand","Tayland","Thaïlande","Таиланд","泰国","HKT","مطار بوكيت الدولي","Phuket International","بوكيت","Phuket",8.1132,98.3169,265],
+  ["TH","تايلاند","Thailand","Tayland","Thaïlande","Таиланд","泰国","CNX","مطار شيانغ ماي الدولي","Chiang Mai International","شيانغ ماي","Chiang Mai",18.7668,98.9626,258],
+  ["TN","تونس","Tunisia","Tunus","Tunisie","Тунис","突尼斯","TUN","مطار تونس قرطاج الدولي","Tunis-Carthage International","تونس","Tunis",36.8510,10.2272,135],
+  ["TN","تونس","Tunisia","Tunus","Tunisie","Тунис","突尼斯","DJE","مطار جربة جرجيس الدولي","Djerba–Zarzis International","جربة","Djerba",33.8750,10.7755,142],
+  ["UA","أوكرانيا","Ukraine","Ukrayna","Ukraine","Украина","乌克兰","KBP","مطار بوريسبيل الدولي (كييف)","Kyiv Boryspil","كييف","Kyiv",50.3450,30.8947,140],
+  ["UZ","أوزبكستان","Uzbekistan","Özbekistan","Ouzbékistan","Узбекистан","乌兹别克斯坦","TAS","مطار طشقند الدولي","Tashkent International","طشقند","Tashkent",41.2579,69.2812,165],
+  ["VN","فيتنام","Vietnam","Vietnam","Viêt Nam","Вьетнам","越南","SGN","مطار تان سون نهات (هو تشي منه)","Ho Chi Minh Tan Son Nhat","هو تشي منه","Ho Chi Minh City",10.8188,106.6519,275],
+  ["VN","فيتنام","Vietnam","Vietnam","Viêt Nam","Вьетнам","越南","HAN","مطار نوي باي (هانوي)","Hanoi Noi Bai","هانوي","Hanoi",21.2212,105.8072,270],
+  ["YE","اليمن","Yemen","Yemen","Yémen","Йемен","也门","ADE","مطار عدن الدولي","Aden International","عدن","Aden",12.8295,45.0288,165],
+  ["YE","اليمن","Yemen","Yemen","Yémen","Йемен","也门","SAH","مطار صنعاء الدولي","Sana'a International","صنعاء","Sana'a",15.4763,44.2197,165]
 ];
 
-EXTRA_WORLD_COUNTRIES.forEach(([cc,ar,en,tr,fr,ru,zh,code,apAr,apEn,lat,lon]) => {
-  WORLD_COUNTRIES.push({
-    cc, ar, en, tr, fr, ru, zh,
-    airports:[{
-      code, lat, lon, ar: apAr, en: apEn, tr: apEn, fr: apEn, ru: apEn, zh: apEn,
-      cityAr: ar, cityEn: en, temp: 19, icon: "✈️", w: {ar:"معتدل",en:"Mild"}, base: 165
-    }]
+(function mergeExtraAirports(){
+  const mapByCc = new Map(WORLD_COUNTRIES.map(c => [c.cc, c]));
+  EXTRA_AIRPORTS_LIST.forEach(([cc,ar,en,tr,fr,ru,zh,code,apAr,apEn,cityAr,cityEn,lat,lon,base]) => {
+    let countryObj = mapByCc.get(cc);
+    if(!countryObj){
+      countryObj = { cc, ar, en, tr, fr, ru, zh, airports: [] };
+      WORLD_COUNTRIES.push(countryObj);
+      mapByCc.set(cc, countryObj);
+    }
+    countryObj.airports.push({
+      code, lat, lon,
+      ar: apAr, en: apEn, tr: apEn, fr: apEn, ru: apEn, zh: apEn,
+      cityAr, cityEn,
+      temp: 19, icon: "✈️", w: {ar:"معتدل", en:"Mild"}, base: base || 165
+    });
   });
-});
+})();
 
 let ALL_AIRPORTS = WORLD_COUNTRIES.flatMap(c => c.airports.map(ap => ({...ap, cc: c.cc, country: c})));
 const POPULAR_CODES = ["DXB","LHE","LHR","CDG","BKK","RUH","CAI","JFK","IST"];
@@ -1103,6 +1160,12 @@ function norm(s){
   return (s||"").trim().toLowerCase()
     .replace(/[أإآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/ؤ/g,"و").replace(/ئ/g,"ي")
     .replace(/\s+/g," ");
+}
+
+function syncTripButtons(){
+  const val = document.querySelector('input[name="trip"]:checked').value;
+  $("pill_round").classList.toggle("active", val === "round");
+  $("pill_oneway").classList.toggle("active", val === "oneway");
 }
 
 function mergeGlobalAirportsMap(rawMap){
@@ -1194,34 +1257,34 @@ function buildSmartDropdownHtml(raw, inputId){
   let html = "";
 
   if(matchedCountry && matchedCountry.airports.length){
-    html += `<div class="suggest-group-title">${t.airportsOfCountry(countryLabel(matchedCountry))}</div>`;
+    html += `<div class="menu-section-lbl">${t.airportsOfCountry(countryLabel(matchedCountry))}</div>`;
     matchedCountry.airports.forEach(ap => {
       const fullAp = {...ap, cc: matchedCountry.cc, country: matchedCountry};
       const valStr = inputId === "origin" || inputId === "destination" ? formatAirportFull(fullAp) : cityLabel(fullAp);
-      html += `<div class="suggest-item" data-val="${valStr.replace(/"/g,'&quot;')}">
-        <div><div class="suggest-main">${locName(fullAp)}</div><div class="suggest-sub">${countryLabel(matchedCountry)}</div></div>
-        <span class="suggest-code">${fullAp.code}</span>
+      html += `<div class="menu-option" data-val="${valStr.replace(/"/g,'&quot;')}">
+        <div><div class="opt-title">${locName(fullAp)}</div><div class="opt-sub">${countryLabel(matchedCountry)}</div></div>
+        <span class="opt-iata">${fullAp.code}</span>
       </div>`;
     });
   }
 
   const fields = ["ar","en","tr","fr","ru","zh","cityAr","cityEn"];
   const matchingAirports = !q
-    ? ALL_AIRPORTS.slice(0, 10)
+    ? ALL_AIRPORTS.slice(0, 12)
     : ALL_AIRPORTS.filter(a =>
         fields.some(f => norm(a[f]).includes(q)) ||
         a.code.toLowerCase().includes(q) ||
         (a.country && (typeof a.country === "string" ? norm(a.country).includes(q) : ["ar","en","tr","fr","ru","zh"].some(cf => norm(a.country[cf]).includes(q))))
-      ).slice(0, 14);
+      ).slice(0, 18);
 
   if(matchingAirports.length){
-    html += `<div class="suggest-group-title">${t.allWorldHeader}</div>`;
+    html += `<div class="menu-section-lbl">${t.allWorldHeader}</div>`;
     matchingAirports.forEach(a => {
       const valStr = inputId === "origin" || inputId === "destination" ? formatAirportFull(a) : cityLabel(a);
       const subStr = a.country ? countryLabel(a.country) : "";
-      html += `<div class="suggest-item" data-val="${valStr.replace(/"/g,'&quot;')}">
-        <div><div class="suggest-main">${locName(a)}</div><div class="suggest-sub">${subStr}</div></div>
-        <span class="suggest-code">${a.code}</span>
+      html += `<div class="menu-option" data-val="${valStr.replace(/"/g,'&quot;')}">
+        <div><div class="opt-title">${locName(a)}</div><div class="opt-sub">${subStr}</div></div>
+        <span class="opt-iata">${a.code}</span>
       </div>`;
     });
   }
@@ -1234,21 +1297,21 @@ function bindSmartDropdown(inputId, listId){
   if(!inp || !box) return;
   const render = () => {
     const html = buildSmartDropdownHtml(inp.value, inputId);
-    if(!html){ box.classList.add("panel-hidden"); return; }
+    if(!html){ box.classList.add("hidden-box"); return; }
     box.innerHTML = html;
-    box.querySelectorAll(".suggest-item").forEach(item => {
+    box.querySelectorAll(".menu-option").forEach(item => {
       item.onmousedown = e => {
         e.preventDefault();
         inp.value = item.getAttribute("data-val") || "";
-        box.classList.add("panel-hidden");
+        box.classList.add("hidden-box");
         renderAllPricing();
       };
     });
-    box.classList.remove("panel-hidden");
+    box.classList.remove("hidden-box");
   };
   inp.addEventListener("focus", render);
   inp.addEventListener("input", () => { render(); renderAllPricing(); });
-  inp.addEventListener("blur", () => setTimeout(()=>box.classList.add("panel-hidden"), 160));
+  inp.addEventListener("blur", () => setTimeout(()=>box.classList.add("hidden-box"), 160));
 }
 
 function haversineKm(lat1, lon1, lat2, lon2){
@@ -1317,13 +1380,12 @@ function applyLanguage(newLang, translateInputs = true){
   $("i18n_hero_h1").textContent = t.heroH1;
   $("i18n_hero_p").textContent = t.heroP;
   $("i18n_hero_cta").textContent = t.heroCta;
-  $("i18n_hero_cap").textContent = t.heroCap;
   $("i18n_card_from").textContent = t.cardFrom;
   $("i18n_card_to").textContent = t.cardTo;
   $("i18n_card_tag_lbl").textContent = t.cardTagLbl;
   $("i18n_card_tag_val").textContent = t.cardTagVal;
 
-  const boxHidden = $("popularCitiesBox").classList.contains("panel-hidden");
+  const boxHidden = $("popularCitiesBox").classList.contains("hidden-box");
   $("glassToggleBadge").textContent = boxHidden ? t.popOpen : t.popClose;
   $("i18n_pop_title").textContent = t.popTitle;
   $("targetFieldBtn").textContent = popularTarget==="destination" ? t.targetTo : t.targetFrom;
@@ -1396,7 +1458,7 @@ function openKlookAffiliate(){ window.open(KLOOK_AFFILIATE_URL, "_blank", "noope
 function showSmartHotelUpsell(toLoc, ci, co, adults){
   lastHotelSuggestion = { toLoc, ci, co, adults: Math.min(5, Math.max(1, parseInt(adults, 10) || 2)) };
   updateSmartHotelUpsellUI();
-  $("smartHotelUpsell").classList.remove("panel-hidden");
+  $("smartHotelUpsell").classList.remove("hidden-box");
 }
 function updateSmartHotelUpsellUI(){
   if(!lastHotelSuggestion) return;
@@ -1407,7 +1469,7 @@ function updateSmartHotelUpsellUI(){
   $("upsellDirectBtn").textContent = t.upsellBtn(lbl);
   $("upsellFillBtn").textContent = t.upsellFill;
 }
-function hideSmartHotelUpsell(){ $("smartHotelUpsell").classList.add("panel-hidden"); }
+function hideSmartHotelUpsell(){ $("smartHotelUpsell").classList.add("hidden-box"); }
 function openSuggestedKlook(){ openKlookAffiliate(); }
 function fillSuggestedHotelTab(){
   if(!lastHotelSuggestion) return;
@@ -1435,7 +1497,7 @@ function renderDestinationsCards(){
     const tLoc = ALL_AIRPORTS.find(a=>a.code===r.to) || ALL_AIRPORTS[1];
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "destination";
+    btn.className = "route-card";
     btn.onclick = () => quickFill(formatAirportFull(fLoc), formatAirportFull(tLoc));
     btn.innerHTML = `<strong>${cityLabel(fLoc)} ⇄ ${cityLabel(tLoc)}</strong><span>${tLoc.code} · ${weatherText(tLoc)} (${tLoc.temp}°C)</span><em>${t.selectRoute}</em>`;
     grid.appendChild(btn);
@@ -1445,7 +1507,7 @@ function renderDestinationsCards(){
 function togglePopularCities(e){
   if(e) e.stopPropagation();
   const box = $("popularCitiesBox");
-  const isHidden = box.classList.toggle("panel-hidden");
+  const isHidden = box.classList.toggle("hidden-box");
   $("glassToggleBadge").textContent = isHidden ? I18N[lang].popOpen : I18N[lang].popClose;
   renderPopularCitiesGrid();
 }
@@ -1462,7 +1524,7 @@ function renderPopularCitiesGrid(){
     const ap = ALL_AIRPORTS.find(x=>x.code===code) || {code,ar:code,en:code};
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "pop-city-btn";
+    btn.className = "hub-chip";
     btn.innerHTML = `<strong>${cityLabel(ap)}</strong><span>${ap.code}</span>`;
     btn.onclick = () => {
       if(popularTarget==="destination") $("destination").value = formatAirportFull(ap);
@@ -1554,8 +1616,8 @@ function renderDateStrip(){
   const est = Math.round(estimateDayPriceUsd(d, seed, baseUsd) * cur.r);
   const btn = document.createElement("button");
   btn.type = "button";
-  btn.className = "date-pill" + (off===0 ? " active" : "");
-  btn.innerHTML = `<span class="d-lbl">${days[d.getDay()]}, ${months[d.getMonth()]} ${d.getDate()}</span><span class="d-prc">${cur.sym}${est}</span>`;
+  btn.className = "day-card" + (off===0 ? " active" : "");
+  btn.innerHTML = `<span class="d-date">${days[d.getDay()]}, ${months[d.getMonth()]} ${d.getDate()}</span><span class="d-cost">${cur.sym}${est}</span>`;
   btn.onclick = () => {
     $("depart").value = iso;
     if($("return").value <= iso) $("return").value = addDate(iso, 5);
@@ -1614,7 +1676,7 @@ function renderForecastBox(){
    const it = items[i];
    const chip = document.createElement("button");
    chip.type = "button";
-   chip.className = "f-day-chip" + ($("depart").value===it.iso ? " selected" : "");
+   chip.className = "price-chip" + ($("depart").value===it.iso ? " selected" : "");
    chip.innerHTML = `<span>${it.lbl}</span><strong>${cur.sym}${it.p}</strong>`;
    chip.onclick = () => {
      $("depart").value = it.iso;
@@ -1633,22 +1695,22 @@ function renderAllPricing(){
 
 function toggleCustomPax(){
  const isCustom = $("pax").value.startsWith("custom");
- $("paxCustom").classList.toggle("panel-hidden", !isCustom);
+ $("paxCustom").classList.toggle("hidden-box", !isCustom);
  if(isCustom) $("paxCustom").focus();
 }
 
 function switchTab(which){
  ["flight","hotel"].forEach(k=>{
    const active = k === which;
-   $("form_" + k).classList.toggle("panel-hidden", !active);
+   $("form_" + k).classList.toggle("hidden-box", !active);
    $("tab_" + k).classList.toggle("active", active);
  });
 }
 
 function toggleReturn(){
  const one = document.querySelector('input[name="trip"]:checked').value==="oneway";
- $("returnWrap").classList.toggle("panel-hidden", one);
- $("flightDetails").classList.toggle("oneway", one);
+ $("returnWrap").classList.toggle("hidden-box", one);
+ $("flightDetails").classList.toggle("single-trip", one);
  $("return").required = !one;
 }
 
@@ -1696,7 +1758,7 @@ function quickFill(fromVal, toVal){
  $("booking").scrollIntoView({behavior:"smooth",block:"center"});
  setTimeout(()=>$("depart").focus({preventScroll:true}), 450);
 }
-function exploreDestinations(){ document.querySelector(".content").scrollIntoView({behavior:"smooth",block:"start"}); }
+function exploreDestinations(){ document.querySelector(".routes-section").scrollIntoView({behavior:"smooth",block:"start"}); }
 function startYourWay(){ switchTab("flight"); $("booking").scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>$("origin").focus({preventScroll:true}), 450); }
 
 function initOwnerVisitorStats(){
@@ -1724,13 +1786,13 @@ function initOwnerVisitorStats(){
 }
 
 function toggleOwnerStats(show){
-  $("ownerStatsBox").classList.toggle("panel-hidden", !show);
+  $("ownerStatsBox").classList.toggle("hidden-box", !show);
 }
 
 let logoPressTimer = null;
 $("brandLogoBtn").addEventListener("pointerdown", () => {
   logoPressTimer = setTimeout(() => {
-    const cur = !($("ownerStatsBox").classList.contains("panel-hidden"));
+    const cur = !($("ownerStatsBox").classList.contains("hidden-box"));
     toggleOwnerStats(!cur);
   }, 800);
 });
@@ -1739,7 +1801,7 @@ $("brandLogoBtn").addEventListener("pointerleave", () => clearTimeout(logoPressT
 
 document.addEventListener("keydown", e => {
   if(e.ctrlKey && e.altKey && (e.key === "s" || e.key === "S")){
-    const cur = !($("ownerStatsBox").classList.contains("panel-hidden"));
+    const cur = !($("ownerStatsBox").classList.contains("hidden-box"));
     toggleOwnerStats(!cur);
   }
 });
@@ -1753,6 +1815,7 @@ bindSmartDropdown("hotelCity", "hotelSuggestions");
 
 initTheme();
 initDates();
+syncTripButtons();
 toggleReturn();
 applyLanguage(lang, false);
 initOwnerVisitorStats();
