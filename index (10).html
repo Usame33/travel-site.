@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0b0f17">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="application-name" content="VAYORA">
+<meta name="description" content="VAYORA | ڤايورا اختر رحلتك بذكاء — تطبيق حجز الطيران والفنادق والأنشطة.">
+<title>VAYORA |  من ڤايورا تطبيق السفر الذكي</title>
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg-page:#0b0f17;
+  --nav-bg:rgba(9,13,22,0.94);
+  --bg-card:#111827;
+  --bg-card-2:#1a2438;
+  --bg-field:#090d16;
+  --accent:#0ea5e9;
+  --accent-emerald:#10b981;
+  --accent-amber:#f59e0b;
+  --accent-purple:#8b5cf6;
+  --text-primary:#f8fafc;
+  --text-secondary:#9fb3c8;
+  --line:rgba(148,163,184,.2);
+  --glow:0 20px 50px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;font-size:14px;background:#0b0f17}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--bg-page);
+  color:var(--text-primary);
+  min-height:100vh;
+  padding-bottom:76px;
+  overflow-x:hidden;
+  line-height:1.5;
+}
+button,input,select{font:inherit}
+
+/* شريط التطبيق العلوي */
+.app-topbar{
+  position:sticky;top:0;z-index:50;
+  background:var(--nav-bg);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--line);
+  padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.brand-box{display:flex;align-items:center;gap:9px}
+.brand-icon{
+  width:36px;height:36px;border-radius:11px;
+  background:linear-gradient(135deg,var(--accent),var(--accent-emerald));
+  display:grid;place-items:center;color:#fff;font-weight:800;
+  box-shadow:0 6px 16px rgba(14,165,233,.3);
+}
+.brand-title{font:800 1rem 'Plus Jakarta Sans','Cairo';letter-spacing:.5px}
+.brand-sub{font-size:.66rem;color:var(--accent-amber);font-weight:700;display:block}
+.top-actions{display:flex;align-items:center;gap:6px}
+.ctrl-select{
+  background:var(--bg-card);color:var(--text-primary);
+  border:1px solid var(--line);border-radius:9px;
+  padding:5px 8px;font-weight:700;font-size:.72rem;
+}
+.install-app-btn{
+  background:linear-gradient(120deg,var(--accent-emerald),#059669);
+  color:#fff;border:0;border-radius:9px;padding:6px 10px;
+  font-size:.72rem;font-weight:800;cursor:pointer;
+  box-shadow:0 4px 12px rgba(16,185,129,.3);
+}
+
+/* بطاقة الترحيب المدمجة للتطبيق */
+.app-hero{
+  padding:18px 14px 22px;
+  background:radial-gradient(circle at 20% 15%,rgba(14,165,233,.22),transparent 48%),
+             linear-gradient(160deg,#080c14 0%,#101b2e 100%);
+  border-bottom:1px solid var(--line);
+}
+.hero-row{max-width:960px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hero-title{font-size:1.25rem;font-weight:800}
+.hero-desc{font-size:.76rem;color:var(--text-secondary)}
+.weather-chip{
+  background:var(--bg-card);border:1px solid var(--line);border-radius:11px;
+  padding:6px 11px;font-size:.74rem;font-weight:700;display:inline-flex;align-items:center;gap:6px;
+}
+
+/* حاوية الشاشات */
+.app-container{max-width:960px;margin:14px auto;padding:0 12px}
+.app-card{
+  background:var(--bg-card);border:1px solid var(--line);
+  border-radius:18px;padding:15px;box-shadow:var(--glow);margin-bottom:14px;
+}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:8px;flex-wrap:wrap}
+.section-head h2{font-size:.96rem;font-weight:800}
+
+/* أزرار نوع الرحلة والموقع */
+.trip-switch{display:inline-flex;gap:6px;background:var(--bg-field);padding:4px;border-radius:12px;border:1px solid var(--line)}
+.trip-btn{
+  border:0;border-radius:9px;padding:7px 14px;font-size:.78rem;font-weight:800;
+  background:transparent;color:var(--text-secondary);cursor:pointer;
+}
+.trip-btn.active{background:linear-gradient(120deg,var(--accent),var(--accent-emerald));color:#fff}
+.geo-btn{
+  background:rgba(14,165,233,.15);border:1px solid rgba(56,189,248,.4);
+  color:#7dd3fc;border-radius:9px;padding:6px 10px;font-size:.72rem;font-weight:800;cursor:pointer;
+}
+
+/* الحقول */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:9px;position:relative;margin-bottom:10px}
+.field-box{
+  background:var(--bg-field);border:1px solid var(--line);border-radius:12px;
+  padding:8px 11px;position:relative;
+}
+.field-box label{display:block;font-size:.68rem;color:var(--text-secondary);font-weight:700;margin-bottom:2px}
+.field-row{display:flex;align-items:center;gap:5px}
+.field-box input,.field-box select{
+  width:100%;border:0;outline:0;background:transparent;color:var(--text-primary);
+  font-weight:700;font-size:.84rem;color-scheme:dark;
+}
+.clear-btn{
+  width:22px;height:22px;border-radius:50%;border:1px solid var(--line);
+  background:var(--bg-card-2);color:var(--text-secondary);font-weight:800;cursor:pointer;
+}
+.swap-btn{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;
+  width:30px;height:30px;border-radius:50%;border:1px solid var(--line);
+  background:var(--bg-card-2);color:var(--accent-amber);cursor:pointer;
+}
+
+.dropdown-list{
+  position:absolute;top:calc(100% + 4px);inset-inline:0;z-index:40;
+  background:var(--bg-card);border:1px solid var(--line);border-radius:11px;
+  max-height:210px;overflow-y:auto;box-shadow:0 14px 30px rgba(0,0,0,.6);
+}
+.drop-item{
+  padding:8px 10px;border-bottom:1px solid var(--line);cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;font-size:.76rem;
+}
+.drop-item:hover{background:rgba(14,165,233,.14)}
+.iata-tag{background:var(--bg-card-2);color:var(--accent);padding:2px 6px;border-radius:6px;font-weight:800;font-size:.66rem}
+
+/* شريط الأيام */
+.days-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:10px;scrollbar-width:none}
+.days-strip::-webkit-scrollbar{display:none}
+.day-pill{
+  flex:0 0 84px;background:var(--bg-field);border:1px solid var(--line);border-radius:10px;
+  padding:6px;text-align:center;cursor:pointer;color:var(--text-primary);
+}
+.day-pill.active{background:linear-gradient(120deg,var(--accent),var(--accent-emerald));border-color:transparent}
+.day-pill small{display:block;font-size:.62rem;opacity:.85}
+.day-pill b{font-size:.78rem;color:var(--accent-emerald)}
+.day-pill.active b{color:#fff}
+
+.primary-btn{
+  width:100%;border:0;border-radius:12px;padding:12px;font-weight:800;font-size:.88rem;
+  background:linear-gradient(120deg,var(--accent),var(--accent-emerald));color:#fff;cursor:pointer;
+  box-shadow:0 8px 20px rgba(14,165,233,.28);
+}
+.primary-btn.gold{background:linear-gradient(120deg,#f59e0b,#ea580c)}
+
+/* بطاقات النتائج والحجوزات */
+.results-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:12px}
+.offer-card{
+  background:var(--bg-field);border:1px solid var(--line);border-radius:13px;padding:11px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:8px;
+}
+.offer-price{font:800 .95rem 'Plus Jakarta Sans';color:var(--accent-emerald);direction:ltr}
+.mini-action-btn{
+  border:0;border-radius:8px;padding:7px 10px;font-size:.75rem;font-weight:800;cursor:pointer;
+  background:linear-gradient(120deg,var(--accent),var(--accent-emerald));color:#fff;
+}
+.mini-action-btn.purple{background:linear-gradient(120deg,#8b5cf6,#6366f1)}
+.toast-msg{
+  margin-top:10px;padding:9px 11px;border-radius:10px;
+  background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.45);
+  color:#a7f3d0;font-size:.75rem;font-weight:700;word-break:break-all;
+}
+
+/* شريط التنقل السفلي للتطبيق */
+.bottom-nav{
+  position:fixed;bottom:0;inset-inline:0;z-index:60;
+  background:var(--nav-bg);backdrop-filter:blur(16px);
+  border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(4,1fr);
+  padding:6px 4px env(safe-area-inset-bottom,6px);
+}
+.nav-tab{
+  border:0;background:transparent;color:var(--text-secondary);
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  font-size:.66rem;font-weight:800;cursor:pointer;padding:4px 0;
+}
+.nav-tab span.ico{font-size:1.15rem;line-height:1}
+.nav-tab.active{color:var(--accent)}
+.hidden{display:none!important}
+
+@media(max-width:600px){
+  .grid-2{grid-template-columns:1fr}
+  .swap-btn{left:20px;transform:translate(-50%,-50%) rotate(90deg)}
+}
+</style>
+</head>
+<body>
+
+<header class="app-topbar">
+  <div class="brand-box">
+    <div class="brand-icon">✈</div>
+    <div>
+      <span class="brand-title">VAYORA</span>
+      <span class="brand-sub" id="lblSub">ڤايورا · تطبيق السفر الذكي</span>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button type="button" class="install-app-btn" id="installBtn" onclick="triggerInstall()">📲 تثبيت التطبيق</button>
+    <select id="currencySel" class="ctrl-select" onchange="renderAll()">
+      <option value="USD">USD $</option>
+      <option value="TRY">TRY ₺</option>
+      <option value="EUR">EUR €</option>
+      <option value="SAR">SAR</option>
+      <option value="AED">AED</option>
+    </select>
+    <select id="langSel" class="ctrl-select" onchange="setLang(this.value)">
+      <option value="ar">🇸🇾 عربي</option>
+      <option value="en">🇺🇸 EN</option>
+      <option value="tr">🇹🇷 TR</option>
+    </select>
+  </div>
+</header>
+
+<section class="app-hero">
+  <div class="hero-row">
+    <div>
+      <h1 class="hero-title" id="lblHeroTitle">العالم أقرب مما تتخيّل</h1>
+      <p class="hero-desc" id="lblHeroDesc">تطبيق متكامل للطيران، الفنادق، الأنشطة، وإحالات Mitgo</p>
+    </div>
+    <div class="weather-chip">
+      <span id="wIcon">☀️</span>
+      <span id="wCity">دبي</span>
+      <b id="wTemp" style="color:var(--accent-amber)">27°C</b>
+    </div>
+  </div>
+</section>
+
+<main class="app-container">
+  <!-- شاشة 1: الطيران -->
+  <section id="view_flight" class="app-card">
+    <div class="section-head">
+      <div class="trip-switch">
+        <button type="button" class="trip-btn active" id="btnRound" onclick="setTrip('round')">🔁 ذهاب وإياب</button>
+        <button type="button" class="trip-btn" id="btnOne" onclick="setTrip('oneway')">➡️ ذهاب فقط</button>
+      </div>
+      <button type="button" class="geo-btn" onclick="detectNearest()">📍 أقرب مطار</button>
+    </div>
+
+    <div class="grid-2">
+      <div class="field-box">
+        <label id="lblFrom">المغادرة من</label>
+        <div class="field-row">
+          <input id="originInp" value="مطار إسطنبول (IST)" oninput="showDrop('originInp','originDrop')" onfocus="showDrop('originInp','originDrop')">
+          <button type="button" class="clear-btn" onclick="clearInp('originInp')">×</button>
+        </div>
+        <div class="dropdown-list hidden" id="originDrop"></div>
+      </div>
+
+      <button type="button" class="swap-btn" onclick="swapAirports()">⇄</button>
+
+      <div class="field-box">
+        <label id="lblTo">الوجهة إلى</label>
+        <div class="field-row">
+          <input id="destInp" value="مطار دبي الدولي (DXB)" oninput="showDrop('destInp','destDrop')" onfocus="showDrop('destInp','destDrop')">
+          <button type="button" class="clear-btn" onclick="clearInp('destInp')">×</button>
+        </div>
+        <div class="dropdown-list hidden" id="destDrop"></div>
+      </div>
+    </div>
+
+    <div class="days-strip" id="daysStrip"></div>
+
+    <div class="grid-2">
+      <div class="field-box"><label id="lblDep">تاريخ الذهاب</label><input type="date" id="depDate" onchange="renderAll()"></div>
+      <div class="field-box" id="retBox"><label id="lblRet">تاريخ العودة</label><input type="date" id="retDate"></div>
+    </div>
+
+    <div class="field-box" style="margin-bottom:12px">
+      <label id="lblPax">المسافرون والدرجة</label>
+      <select id="paxSel">
+        <option value="1-Y">1 مسافر · سياحية</option>
+        <option value="2-Y">2 مسافرين · سياحية</option>
+        <option value="3-Y">3 مسافرين · سياحية</option>
+        <option value="1-C">1 مسافر · رجال أعمال</option>
+      </select>
+    </div>
+
+    <button type="button" class="primary-btn" id="btnSearchFlight" onclick="runFlightSearch()">✈ ابحث عن الرحلات</button>
+  </section>
+
+  <!-- شاشة 2: الفنادق -->
+  <section id="view_hotel" class="app-card hidden">
+    <div class="section-head">
+      <h2 id="lblHotelHead">⌂ البحث عن الفنادق (Klook)</h2>
+    </div>
+    <div class="field-box" style="margin-bottom:10px">
+      <label id="lblHotelCity">المدينة أو الوجهة</label>
+      <div class="field-row">
+        <input id="hotelCityInp" value="دبي" oninput="showDrop('hotelCityInp','hotelDrop')" onfocus="showDrop('hotelCityInp','hotelDrop')">
+        <button type="button" class="clear-btn" onclick="clearInp('hotelCityInp')">×</button>
+      </div>
+      <div class="dropdown-list hidden" id="hotelDrop"></div>
+    </div>
+    <div class="grid-2">
+      <div class="field-box"><label id="lblCheckIn">تاريخ الوصول</label><input type="date" id="inDate"></div>
+      <div class="field-box"><label id="lblCheckOut">تاريخ المغادرة</label><input type="date" id="outDate"></div>
+    </div>
+    <button type="button" class="primary-btn gold" id="btnSearchHotel" onclick="runHotelSearch()">⌂ عرض الفنادق المتاحة</button>
+  </section>
+
+  <!-- شاشة 3: الشركاء وإحالة Mitgo -->
+  <section id="view_partners" class="app-card hidden">
+    <div class="section-head">
+      <h2 id="lblPartnersHead">🔗 بوابة الشركاء وإحالات Mitgo & AirHelp</h2>
+    </div>
+    <div class="results-grid">
+      <div class="offer-card">
+        <div>
+          <strong>🔗 رابط إحالة Mitgo للسفر</strong>
+          <p style="font-size:.72rem;color:var(--text-secondary);margin-top:3px">توليد ونسخ رابط إحالة Mitgo مباشر لحملات الطيران والفنادق</p>
+        </div>
+        <button type="button" class="mini-action-btn purple" onclick="copyMitgoRef('travel')">نسخ رابط إحالة Mitgo</button>
+      </div>
+      <div class="offer-card">
+        <div>
+          <strong>🎟️ عروض وأنشطة Klook</strong>
+          <p style="font-size:.72rem;color:var(--text-secondary);margin-top:3px">تذاكر المعالم، النقل من المطار، والجولات السياحية</p>
+        </div>
+        <button type="button" class="mini-action-btn" onclick="runActivities()">استعراض أنشطة Klook</button>
+      </div>
+      <div class="offer-card">
+        <div>
+          <strong>⚖️ تعويض تأخر الرحلات AirHelp</strong>
+          <p style="font-size:.72rem;color:var(--text-secondary);margin-top:3px">فحص أهليتك لتعويض يصل حتى 600€ عن تأخر أو إلغاء الرحلة</p>
+        </div>
+        <button type="button" class="mini-action-btn" onclick="runAirHelp()">فحص التعويض الآن</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- شاشة 4: حجوزاتي المحفوظة -->
+  <section id="view_bookings" class="app-card hidden">
+    <div class="section-head">
+      <h2 id="lblSavedHead">🧾 حجوزاتي وروابطي المحفوظة</h2>
+      <button type="button" class="geo-btn" onclick="clearSavedBookings()">مسح السجل</button>
+    </div>
+    <div id="savedList" style="font-size:.78rem;color:var(--text-secondary)">لا توجد حجوزات محفوظة بعد.</div>
+  </section>
+
+  <!-- لوحة النتائج الفورية -->
+  <section id="resultsCard" class="app-card hidden">
+    <div class="section-head">
+      <h2 id="resultsTitle">النتائج</h2>
+      <button type="button" class="clear-btn" onclick="$('resultsCard').classList.add('hidden')">×</button>
+    </div>
+    <div class="results-grid" id="resultsGrid"></div>
+    <div class="toast-msg hidden" id="toastBanner"></div>
+  </section>
+</main>
+
+<!-- شريط التنقل السفلي -->
+<nav class="bottom-nav">
+  <button type="button" class="nav-tab active" id="nav_flight" onclick="switchView('flight')">
+    <span class="ico">✈</span><span id="tNavFlight">الطيران</span>
+  </button>
+  <button type="button" class="nav-tab" id="nav_hotel" onclick="switchView('hotel')">
+    <span class="ico">⌂</span><span id="tNavHotel">الفنادق</span>
+  </button>
+  <button type="button" class="nav-tab" id="nav_partners" onclick="switchView('partners')">
+    <span class="ico">🔗</span><span id="tNavMitgo">Mitgo والشركاء</span>
+  </button>
+  <button type="button" class="nav-tab" id="nav_bookings" onclick="switchView('bookings')">
+    <span class="ico">🧾</span><span id="tNavSaved">حجوزاتي</span>
+  </button>
+</nav>
+
+<script>
+const AIRPORTS = [
+  {code:"IST", ar:"مطار إسطنبول", en:"Istanbul Airport", cityAr:"إسطنبول", cityEn:"Istanbul", lat:41.275, lon:28.751, base:115, hBase:92, temp:14, icon:"⛅"},
+  {code:"SAW", ar:"مطار صبيحة كوكجن", en:"Sabiha Gokcen", cityAr:"إسطنبول", cityEn:"Istanbul", lat:40.898, lon:29.309, base:105, hBase:85, temp:14, icon:"⛅"},
+  {code:"DXB", ar:"مطار دبي الدولي", en:"Dubai Intl", cityAr:"دبي", cityEn:"Dubai", lat:25.253, lon:55.365, base:145, hBase:135, temp:27, icon:"☀️"},
+  {code:"RUH", ar:"مطار الملك خالد (الرياض)", en:"Riyadh King Khalid", cityAr:"الرياض", cityEn:"Riyadh", lat:24.957, lon:46.698, base:135, hBase:125, temp:23, icon:"☀️"},
+  {code:"JED", ar:"مطار الملك عبدالعزيز (جدة)", en:"Jeddah Airport", cityAr:"جدة", cityEn:"Jeddah", lat:21.679, lon:39.156, base:130, hBase:112, temp:28, icon:"☀️"},
+  {code:"CAI", ar:"مطار القاهرة الدولي", en:"Cairo Intl", cityAr:"القاهرة", cityEn:"Cairo", lat:30.121, lon:31.405, base:125, hBase:78, temp:21, icon:"☀️"},
+  {code:"DOH", ar:"مطار حمد الدولي (الدوحة)", en:"Doha Hamad", cityAr:"الدوحة", cityEn:"Doha", lat:25.273, lon:51.608, base:140, hBase:126, temp:25, icon:"☀️"},
+  {code:"AMM", ar:"مطار الملكة علياء (عمّان)", en:"Amman Queen Alia", cityAr:"عمّان", cityEn:"Amman", lat:31.722, lon:35.993, base:120, hBase:95, temp:16, icon:"🌤️"},
+  {code:"DAM", ar:"مطار دمشق الدولي", en:"Damascus Intl", cityAr:"دمشق", cityEn:"Damascus", lat:33.411, lon:36.515, base:118, hBase:75, temp:15, icon:"🌤️"},
+  {code:"LHR", ar:"مطار لندن هيثرو", en:"London Heathrow", cityAr:"لندن", cityEn:"London", lat:51.470, lon:-0.454, base:165, hBase:178, temp:10, icon:"🌧️"},
+  {code:"CDG", ar:"مطار باريس شارل ديغول", en:"Paris CDG", cityAr:"باريس", cityEn:"Paris", lat:49.009, lon:2.547, base:155, hBase:165, temp:11, icon:"⛅"},
+  {code:"KUL", ar:"مطار كوالالمبور الدولي", en:"Kuala Lumpur", cityAr:"كوالالمبور", cityEn:"Kuala Lumpur", lat:2.745, lon:101.709, base:255, hBase:72, temp:30, icon:"🌦️"}
+];
+
+const FX = {USD:{s:"$",r:1}, TRY:{s:"₺",r:35}, EUR:{s:"€",r:.92}, SAR:{s:"SAR ",r:3.75}, AED:{s:"AED ",r:3.67}};
+const $ = id => document.getElementById(id);
+let lang = "ar";
+let tripType = "round";
+let deferredPrompt = null;
+
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+
+function triggerInstall(){
+  if(deferredPrompt){
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.finally(() => { deferredPrompt = null; });
+  } else {
+    alert(lang === "ar"
+      ? "لتثبيت التطبيق على هاتفك: اضغط على قائمة المتصفح (⋮) في الأعلى ثم اختر «الإضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»."
+      : "Tap browser menu (⋮) → 'Add to Home screen' / 'Install App'.");
+  }
+}
+
+function fmtPrice(usd){
+  const c = FX[$("currencySel").value] || FX.USD;
+  return `${c.s}${Math.round(usd * c.r)}`;
+}
+function findAp(val){
+  const q = (val||"").toLowerCase();
+  const m = q.match(/\(([a-z]{3})\)/);
+  if(m){
+    const f = AIRPORTS.find(a => a.code.toLowerCase() === m[1]);
+    if(f) return f;
+  }
+  return AIRPORTS.find(a => a.ar.toLowerCase().includes(q) || a.en.toLowerCase().includes(q) || a.cityAr.includes(q) || a.cityEn.toLowerCase().includes(q) || a.code.toLowerCase() === q) || AIRPORTS[0];
+}
+function clearInp(id){ $(id).value = ""; $(id).focus(); }
+function swapAirports(){
+  const t = $("originInp").value;
+  $("originInp").value = $("destInp").value;
+  $("destInp").value = t;
+  renderAll();
+}
+function setTrip(t){
+  tripType = t;
+  $("btnRound").classList.toggle("active", t === "round");
+  $("btnOne").classList.toggle("active", t === "oneway");
+  $("retBox").classList.toggle("hidden", t === "oneway");
+  renderAll();
+}
+function switchView(name){
+  ["flight","hotel","partners","bookings"].forEach(v => {
+    $("view_" + v).classList.toggle("hidden", v !== name);
+    $("nav_" + v).classList.toggle("active", v === name);
+  });
+  if(name === "bookings") renderSavedList();
+}
+
+function showDrop(inpId, dropId){
+  const q = $(inpId).value.trim().toLowerCase();
+  const box = $(dropId);
+  const matches = AIRPORTS.filter(a => !q || a.ar.toLowerCase().includes(q) || a.en.toLowerCase().includes(q) || a.cityAr.includes(q) || a.code.toLowerCase().includes(q));
+  box.innerHTML = matches.map(a => {
+    const label = inpId === "hotelCityInp" ? (lang === "ar" ? a.cityAr : a.cityEn) : `${lang === "ar" ? a.ar : a.en} (${a.code})`;
+    return `<div class="drop-item" onmousedown="$('${inpId}').value='${label}';$('${dropId}').classList.add('hidden');renderAll()">
+      <span>${label}</span><span class="iata-tag">${a.code}</span>
+    </div>`;
+  }).join("");
+  box.classList.remove("hidden");
+}
+document.addEventListener("click", e => {
+  if(!e.target.closest(".field-box")){
+    ["originDrop","destDrop","hotelDrop"].forEach(id => $(id).classList.add("hidden"));
+  }
+});
+
+function detectNearest(){
+  if(!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(pos => {
+    let best = AIRPORTS[0], bestD = Infinity;
+    AIRPORTS.forEach(a => {
+      const d = Math.hypot(a.lat - pos.coords.latitude, a.lon - pos.coords.longitude);
+      if(d < bestD){ bestD = d; best = a; }
+    });
+    $("originInp").value = `${lang === "ar" ? best.ar : best.en} (${best.code})`;
+    renderAll();
+  });
+}
+
+function renderAll(){
+  const from = findAp($("originInp").value);
+  const to = findAp($("destInp").value);
+  $("wIcon").textContent = to.icon;
+  $("wCity").textContent = lang === "ar" ? to.cityAr : to.cityEn;
+  $("wTemp").textContent = `${to.temp}°C`;
+
+  const strip = $("daysStrip");
+  const baseDate = new Date(($("depDate").value || new Date().toISOString().slice(0,10)) + "T12:00:00");
+  const baseUsd = ((from.base + to.base) / 2) * (tripType === "round" ? 1.45 : 1);
+  strip.innerHTML = "";
+  for(let i = -1; i <= 5; i++){
+    const d = new Date(baseDate);
+    d.setDate(baseDate.getDate() + i);
+    const iso = d.toISOString().slice(0,10);
+    const price = baseUsd * (0.88 + ((d.getDate() % 5) * 0.06));
+    const el = document.createElement("div");
+    el.className = "day-pill" + (i === 0 ? " active" : "");
+    el.innerHTML = `<small>${iso.slice(5)}</small><b>${fmtPrice(price)}</b>`;
+    el.onclick = () => { $("depDate").value = iso; renderAll(); };
+    strip.appendChild(el);
+  }
+}
+
+function saveRecord(title, detail){
+  const list = JSON.parse(localStorage.getItem("vayora_app_records") || "[]");
+  list.unshift({id: "VY-" + Math.floor(1000 + Math.random()*9000), title, detail, time: new Date().toLocaleTimeString()});
+  localStorage.setItem("vayora_app_records", JSON.stringify(list.slice(0, 20)));
+  return list[0].id;
+}
+function renderSavedList(){
+  const list = JSON.parse(localStorage.getItem("vayora_app_records") || "[]");
+  $("savedList").innerHTML = list.length
+    ? list.map(x => `<div class="offer-card" style="margin-bottom:8px"><strong>#${x.id} · ${x.title}</strong><span>${x.detail} · ${x.time}</span></div>`).join("")
+    : "لا توجد حجوزات محفوظة بعد.";
+}
+function clearSavedBookings(){
+  localStorage.removeItem("vayora_app_records");
+  renderSavedList();
+}
+
+function showOffers(title, offers, btnText, purple){
+  $("resultsTitle").textContent = title;
+  $("toastBanner").classList.add("hidden");
+  $("resultsGrid").innerHTML = offers.map((o, idx) => `
+    <div class="offer-card">
+      <div style="display:flex;justify-content:space-between;gap:6px">
+        <div><strong>${o.title}</strong><div style="font-size:.7rem;color:var(--text-secondary)">${o.sub}</div></div>
+        <div class="offer-price">${o.price}</div>
+      </div>
+      <button type="button" class="mini-action-btn ${purple ? 'purple' : ''}" onclick="confirmOffer(${idx})">${btnText}</button>
+    </div>
+  `).join("");
+  window._currentOffers = offers;
+  $("resultsCard").classList.remove("hidden");
+  $("resultsCard").scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function confirmOffer(idx){
+  const o = window._currentOffers[idx];
+  const refId = saveRecord(o.title, `${o.sub} · ${o.price}`);
+  $("toastBanner").textContent = `✓ تم تأكيد العملية برقم #${refId} وحفظها في تبويب «حجوزاتي»`;
+  $("toastBanner").classList.remove("hidden");
+}
+
+function runFlightSearch(){
+  const from = findAp($("originInp").value);
+  const to = findAp($("destInp").value);
+  const dep = $("depDate").value;
+  const base = ((from.base + to.base) / 2) * (tripType === "round" ? 1.45 : 1);
+  showOffers(`✈ رحلات ${from.code} → ${to.code} (${dep})`, [
+    {title:`Vayora Direct · ${from.code} → ${to.code}`, sub:"مباشر · 09:30 صباحاً", price:fmtPrice(base * 0.95)},
+    {title:`SkyLine Express · ${from.code} → ${to.code}`, sub:"توقف واحد · 15:10 ظهراً", price:fmtPrice(base * 0.84)},
+    {title:`AuraWings Flex · ${from.code} → ${to.code}`, sub:"مرن + حقيبة 30 كغ", price:fmtPrice(base * 1.12)}
+  ], "احجز الآن", false);
+}
+
+function runHotelSearch(){
+  const city = $("hotelCityInp").value || "دبي";
+  const ap = findAp(city);
+  const hb = ap.hBase || 110;
+  showOffers(`⌂ فنادق Klook في ${city}`, [
+    {title:`Vayora Grand Hotel ${city}`, sub:"إلغاء مجاني · إفطار مشمول", price:fmtPrice(hb * 1.15)},
+    {title:`${city} Central Suites`, sub:"وسط المدينة · تقييم 9.1", price:fmtPrice(hb * 0.90)},
+    {title:`${city} Marina Resort`, sub:"إطلالة بانورامية", price:fmtPrice(hb * 1.35)}
+  ], "حجز الفندق", false);
+}
+
+function runActivities(){
+  const city = $("hotelCityInp").value || "دبي";
+  showOffers(`🎟️ أنشطة Klook في ${city}`, [
+    {title:`بطاقة معالم ${city} السريعة`, sub:"تذكرة فورية على الهاتف", price:fmtPrice(48)},
+    {title:`جولة بحرية وعشاء في ${city}`, sub:"شامل النقل من الفندق", price:fmtPrice(65)}
+  ], "حجز النشاط", false);
+}
+
+function runAirHelp(){
+  showOffers("⚖️ فحص تعويض AirHelp", [
+    {title:"تأخر الرحلة أكثر من 3 ساعات", sub:"تعويض يصل حتى 600€", price:fmtPrice(650)},
+    {title:"إلغاء الرحلة المفاجئ", sub:"استرداد + تعويض إضافي", price:fmtPrice(440)}
+  ], "بدء المطالبة", false);
+}
+
+function copyMitgoRef(type){
+  const to = findAp($("destInp").value);
+  const url = `https://mitgo.vayora-app.local/r?ref=vayora_${type}_${to.code.toLowerCase()}`;
+  if(navigator.clipboard) navigator.clipboard.writeText(url).catch(()=>{});
+  const refId = saveRecord("رابط إحالة Mitgo", url);
+  $("resultsTitle").textContent = "🔗 رابط إحالة Mitgo جاهز";
+  $("resultsGrid").innerHTML = "";
+  $("toastBanner").textContent = `✓ تم نسخ رابط إحالة Mitgo وحفظه (#${refId}): ${url}`;
+  $("toastBanner").classList.remove("hidden");
+  $("resultsCard").classList.remove("hidden");
+}
+
+function setLang(l){
+  lang = l;
+  document.documentElement.lang = l;
+  document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+  $("lblSub").textContent = l === "ar" ? "ڤايورا · تطبيق السفر الذكي" : "Vayora · Smart Travel App";
+  $("installBtn").textContent = l === "ar" ? "📲 تثبيت التطبيق" : "📲 Install App";
+  $("lblHeroTitle").textContent = l === "ar" ? "العالم أقرب مما تتخيّل" : "The world is closer than you think";
+  $("tNavFlight").textContent = l === "ar" ? "الطيران" : "Flights";
+  $("tNavHotel").textContent = l === "ar" ? "الفنادق" : "Hotels";
+  $("tNavMitgo").textContent = l === "ar" ? "Mitgo والشركاء" : "Mitgo & Partners";
+  $("tNavSaved").textContent = l === "ar" ? "حجوزاتي" : "My Bookings";
+  renderAll();
+}
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("/service-worker.js")
+      .then((reg) => console.log("Service Worker registered:", reg.scope))
+      .catch((err) => console.error("Service Worker failed:", err));
+  });
+}
+
+(function init(){
+  const d1 = new Date(); d1.setDate(d1.getDate() + 7);
+  const d2 = new Date(); d2.setDate(d2.getDate() + 12);
+  $("depDate").value = d1.toISOString().slice(0,10);
+  $("retDate").value = d2.toISOString().slice(0,10);
+  $("inDate").value = d1.toISOString().slice(0,10);
+  $("outDate").value = d2.toISOString().slice(0,10);
+  renderAll();
+})();
+</script>
+</body>
+</html>
