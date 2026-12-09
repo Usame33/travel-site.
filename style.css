@@ -650,3 +650,13 @@ footer b{color:#38bdf8;font-family:'Plus Jakarta Sans'}
   .fare-calendar{gap:3px}
   .vayora-map{height:280px}
 }
+
+/* تقويم الأسعار */
+.fare-head{text-align:center;font-size:.66rem;font-weight:800;color:var(--text-secondary);padding:2px 0}
+.fare-empty{visibility:hidden}
+.fare-cell{display:flex;flex-direction:column;align-items:center;gap:1px;background:var(--bg-field);color:var(--text-primary);border:1px solid var(--line);border-radius:10px;padding:5px 1px;cursor:pointer;font-weight:800;min-width:0;transition:all .15s ease}
+.fare-cell small{font-size:.6rem;color:var(--text-secondary);font-weight:600;white-space:nowrap}
+.fare-cell:hover:not(:disabled){border-color:var(--accent);transform:translateY(-1px)}
+.fare-cell.cheap{border-color:var(--accent-emerald);background:rgba(16,185,129,.14)}
+.fare-cell.cheap small{color:var(--accent-emerald)}
+.fare-cell.past{opacity:.35;cursor:not-allowed}
