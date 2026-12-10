@@ -21,7 +21,7 @@ const I18N = {
     dir:"rtl", logoSub:"ڤايورا اختر رحلتك بذكاء", themeSys:"🌓 تلقائي", themeDark:"🌙 داكن", themeLight:"☀️ فاتح",
     eyebrow:"ڤايورا اختر رحلتك بذكاء", heroH1:"العالم أقرب مما تتخيّل",
     heroP:"طيران، فنادق وأنشطة Klook، وتعويضات تأخر الرحلات AirHelp في مكان واحد.",
-    heroCta:"ابدأ البحث الآن ↙",
+    heroCta:"✦ مساعد Vayora الذكي",
     cardFrom:"من", cardTo:"إلى", cardTagLbl:"شعارنا", cardTagVal:"ڤايورا اختر رحلتك بذكاء",
     popOpen:"الوجهات الشائعة ▾", popClose:"إخفاء الوجهات ▴", popTitle:"المدن والمطارات الأكثر طلباً:",
     targetTo:"إلى: الوجهة ⇄", targetFrom:"من: الانطلاق ⇄",
@@ -87,7 +87,7 @@ const I18N = {
     dir:"ltr", logoSub:"Vayora · Choose Smartly", themeSys:"🌓 System", themeDark:"🌙 Dark", themeLight:"☀️ Light",
     eyebrow:"VAYORA · CHOOSE YOUR TRIP SMARTLY", heroH1:"The world is closer than you think",
     heroP:"Flights, Klook stays & activities, and AirHelp flight delay claims in one place.",
-    heroCta:"Start searching ↙",
+    heroCta:"✦ Vayora Smart Assistant",
     cardFrom:"FROM", cardTo:"TO", cardTagLbl:"OUR TAGLINE", cardTagVal:"Vayora · Choose Smartly",
     popOpen:"Popular hubs ▾", popClose:"Hide hubs ▴", popTitle:"Most searched cities & airports:",
     targetTo:"To: Destination ⇄", targetFrom:"From: Origin ⇄",
@@ -152,7 +152,7 @@ const I18N = {
     dir:"ltr", logoSub:"Vayora · Akıllı Seçim", themeSys:"🌓 Sistem", themeDark:"🌙 Koyu", themeLight:"☀️ Açık",
     eyebrow:"VAYORA · YOLCULUĞUNU AKILLICA SEÇ", heroH1:"Dünya düşündüğünden daha yakın",
     heroP:"Uçuşlar, Klook otel ve aktiviteleri ile AirHelp uçuş tazminatı tek yerde.",
-    heroCta:"Aramaya başla ↙",
+    heroCta:"✦ Vayora Akıllı Asistan",
     cardFrom:"NEREDEN", cardTo:"NEREYE", cardTagLbl:"SLOGANIMIZ", cardTagVal:"Vayora · Akıllı Seçim",
     popOpen:"Popüler noktalar ▾", popClose:"Gizle ▴", popTitle:"En çok aranan şehirler ve havalimanları:",
     targetTo:"Nereye: Varış ⇄", targetFrom:"Nereden: Kalkış ⇄",
@@ -217,7 +217,7 @@ const I18N = {
     dir:"ltr", logoSub:"Vayora · Choisissez Malin", themeSys:"🌓 Système", themeDark:"🌙 Sombre", themeLight:"☀️ Clair",
     eyebrow:"VAYORA · VOYAGEZ PLUS INTELLIGEMMENT", heroH1:"Le monde est plus proche que vous pensez",
     heroP:"Vols, séjours & activités Klook et indemnisations AirHelp en un seul endroit.",
-    heroCta:"Commencer la recherche ↙",
+    heroCta:"✦ Assistant intelligent Vayora",
     cardFrom:"DE", cardTo:"VERS", cardTagLbl:"NOTRE SLOGAN", cardTagVal:"Vayora · Choisissez Malin",
     popOpen:"Hubs populaires ▾", popClose:"Masquer ▴", popTitle:"Villes et aéroports les plus recherchés :",
     targetTo:"Vers : Destination ⇄", targetFrom:"De : Départ ⇄",
@@ -282,7 +282,7 @@ const I18N = {
     dir:"ltr", logoSub:"Vayora · Умный выбор", themeSys:"🌓 Система", themeDark:"🌙 Тёмная", themeLight:"☀️ Светлая",
     eyebrow:"VAYORA · ПУТЕШЕСТВУЙТЕ С УМОМ", heroH1:"Мир ближе, чем кажется",
     heroP:"Авиабилеты, отели и активности Klook, а также компенсации AirHelp в одном месте.",
-    heroCta:"Начать поиск ↙",
+    heroCta:"✦ Умный помощник Vayora",
     cardFrom:"ОТКУДА", cardTo:"КУДА", cardTagLbl:"НАШ ДЕВИЗ", cardTagVal:"Vayora · Умный выбор",
     popOpen:"Популярные направления ▾", popClose:"Скрыть ▴", popTitle:"Самые популярные города и аэропорты:",
     targetTo:"Куда: Назначение ⇄", targetFrom:"Откуда: Вылет ⇄",
@@ -347,7 +347,7 @@ const I18N = {
     dir:"ltr", logoSub:"Vayora · 智选旅程", themeSys:"🌓 跟随系统", themeDark:"🌙 深色", themeLight:"☀️ 浅色",
     eyebrow:"VAYORA · 智选您的每一程", heroH1:"世界比你想象的更近一步",
     heroP:"一站式查询机票、Klook 住宿与活动，以及 AirHelp 航班延误理赔。",
-    heroCta:"立即开始搜索 ↙",
+    heroCta:"✦ Vayora 智能助手",
     cardFrom:"出发地", cardTo:"目的地", cardTagLbl:"品牌理念", cardTagVal:"Vayora · 智选旅程",
     popOpen:"热门枢纽 ▾", popClose:"收起枢纽 ▴", popTitle:"热门搜索城市与机场：",
     targetTo:"设为：目的地 ⇄", targetFrom:"设为：出发地 ⇄",
@@ -938,15 +938,15 @@ function applyLanguage(newLang, translateInputs = true){
   $("i18n_hero_h1").textContent = t.heroH1;
   $("i18n_hero_p").textContent = t.heroP;
   $("i18n_hero_cta").textContent = t.heroCta;
-  $("i18n_card_from").textContent = t.cardFrom;
-  $("i18n_card_to").textContent = t.cardTo;
-  $("i18n_card_tag_lbl").textContent = t.cardTagLbl;
-  $("i18n_card_tag_val").textContent = t.cardTagVal;
+  if($("i18n_card_from")) $("i18n_card_from").textContent = t.cardFrom;
+  if($("i18n_card_to")) $("i18n_card_to").textContent = t.cardTo;
+  if($("i18n_card_tag_lbl")) $("i18n_card_tag_lbl").textContent = t.cardTagLbl;
+  if($("i18n_card_tag_val")) $("i18n_card_tag_val").textContent = t.cardTagVal;
 
-  const boxHidden = $("popularCitiesBox").classList.contains("hidden-box");
-  $("glassToggleBadge").textContent = boxHidden ? t.popOpen : t.popClose;
-  $("i18n_pop_title").textContent = t.popTitle;
-  $("targetFieldBtn").textContent = popularTarget==="destination" ? t.targetTo : t.targetFrom;
+  const boxHidden = !$("popularCitiesBox") || $("popularCitiesBox").classList.contains("hidden-box");
+  if($("glassToggleBadge")) $("glassToggleBadge").textContent = boxHidden ? t.popOpen : t.popClose;
+  if($("i18n_pop_title")) $("i18n_pop_title").textContent = t.popTitle;
+  if($("targetFieldBtn")) $("targetFieldBtn").textContent = popularTarget==="destination" ? t.targetTo : t.targetFrom;
 
   $("tab_flight").textContent = t.tabFlight;
   $("klookQuickBtn").textContent = t.klookQuick;
@@ -1098,17 +1098,18 @@ function togglePopularCities(e){
   if(e) e.stopPropagation();
   const box = $("popularCitiesBox");
   const isHidden = box.classList.toggle("hidden-box");
-  $("glassToggleBadge").textContent = isHidden ? I18N[lang].popOpen : I18N[lang].popClose;
+  if($("glassToggleBadge")) $("glassToggleBadge").textContent = isHidden ? I18N[lang].popOpen : I18N[lang].popClose;
   renderPopularCitiesGrid();
 }
 
 function switchPopularTarget(){
   popularTarget = popularTarget === "destination" ? "origin" : "destination";
-  $("targetFieldBtn").textContent = popularTarget==="destination" ? I18N[lang].targetTo : I18N[lang].targetFrom;
+  if($("targetFieldBtn")) $("targetFieldBtn").textContent = popularTarget==="destination" ? I18N[lang].targetTo : I18N[lang].targetFrom;
 }
 
 function renderPopularCitiesGrid(){
   const grid = $("popularCitiesGrid");
+  if(!grid) return;
   grid.innerHTML = "";
   POPULAR_CODES.forEach(code => {
     const ap = ALL_AIRPORTS.find(x=>x.code===code) || {code,ar:code,en:code};
@@ -1131,10 +1132,10 @@ function updateHeroCardAndWeather(){
   const toLoc = findLocation($("destination").value, true) || ALL_AIRPORTS[1];
   const hotelLoc = findLocation($("hotelCity").value, true) || toLoc;
 
-  $("cardFromCode").textContent = fromLoc.code;
-  $("cardFromName").textContent = locName(fromLoc);
-  $("cardToCode").textContent = toLoc.code;
-  $("cardToName").textContent = locName(toLoc);
+  if($("cardFromCode")) $("cardFromCode").textContent = fromLoc.code;
+  if($("cardFromName")) $("cardFromName").textContent = locName(fromLoc);
+  if($("cardToCode")) $("cardToCode").textContent = toLoc.code;
+  if($("cardToName")) $("cardToName").textContent = locName(toLoc);
   $("routeIndicator").textContent = `${fromLoc.code} → ${toLoc.code}`;
 
   const targetWeatherLoc = activeTabName === "hotel" ? hotelLoc : toLoc;
