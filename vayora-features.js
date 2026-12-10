@@ -60,12 +60,37 @@
     v_p: ['ابدأ التحقق حسب جواز السفر والوجهة.', 'Check by passport and destination.', 'Pasaport ve varış noktasına göre kontrol edin.', 'Vérifiez selon passeport et destination.', 'Проверьте по паспорту и направлению.', '按护照和目的地查询。'],
     v_nat: ['جنسية / بلد إصدار جواز السفر', 'Passport nationality / issuing country', 'Pasaport uyruğu / veren ülke', 'Nationalité / pays du passeport', 'Гражданство / страна паспорта', '护照国籍/签发国'],
     v_dst: ['وجهة السفر', 'Destination', 'Varış noktası', 'Destination', 'Направление', '目的地'],
-    v_b: ['عرض مصادر التحقق', 'Show official sources', 'Resmi kaynakları göster', 'Voir les sources officielles', 'Показать источники', '查看官方来源'],
+    v_b: ['تحقق من المتطلبات', 'Check requirements', 'Gereksinimleri kontrol et', 'Vérifier les conditions', 'Проверить требования', '查询要求'],
     v_n: ['المتطلبات تتغير بحسب الجنسية ونوع الجواز والغرض. اعتمد القرار النهائي من الجهة الرسمية.', 'Requirements vary by nationality, passport and purpose. Rely on the official authority.', 'Şartlar uyruğa, pasaporta ve amaca göre değişir. Nihai karar için resmi kurumu esas alın.', 'Les règles varient selon nationalité, passeport et motif. Fiez-vous à l’autorité officielle.', 'Правила зависят от гражданства, паспорта и цели. Опирайтесь на официальные органы.', '要求因国籍、护照类型和目的而异,请以官方机构为准。'],
     v_pick_n: ['اختر الجنسية', 'Select nationality', 'Uyruk seçin', 'Choisir la nationalité', 'Выберите гражданство', '选择国籍'],
     v_pick_d: ['اختر الوجهة', 'Select destination', 'Varış seçin', 'Choisir la destination', 'Выберите направление', '选择目的地'],
     v_res: ['تحقق من متطلبات الدخول من المصادر الرسمية:', 'Check entry requirements from official sources:', 'Giriş şartlarını resmi kaynaklardan kontrol edin:', 'Vérifiez les conditions d’entrée auprès des sources officielles :', 'Проверьте условия въезда в официальных источниках:', '请通过官方来源核实入境要求:'],
     v_need: ['اختر الجنسية والوجهة أولاً.', 'Select nationality and destination first.', 'Önce uyruk ve varış seçin.', 'Choisissez d’abord nationalité et destination.', 'Сначала выберите гражданство и направление.', '请先选择国籍和目的地。'],
+    tr_rt: ['ذهاب وإياب', 'Round trip', 'Gidiş-dönüş', 'Aller-retour', 'Туда и обратно', '往返'],
+    tr_ow: ['ذهاب فقط', 'One way', 'Tek yön', 'Aller simple', 'В одну сторону', '单程'],
+    d_dep: ['تاريخ الذهاب', 'Departure date', 'Gidiş tarihi', 'Date de départ', 'Дата вылета', '出发日期'],
+    d_ret: ['تاريخ العودة', 'Return date', 'Dönüş tarihi', 'Date de retour', 'Дата возвращения', '返程日期'],
+    clr: ['مسح', 'Clear', 'Temizle', 'Effacer', 'Очистить', '清除'],
+    p_go: ['السعر التقريبي للذهاب', 'Approx. outbound price', 'Tahmini gidiş fiyatı', 'Prix aller approx.', 'Ориентир. цена туда', '去程预估价'],
+    p_back: ['للعودة', 'return', 'dönüş', 'retour', 'обратно', '返程'],
+    p_tot: ['الإجمالي', 'total', 'toplam', 'total', 'итого', '合计'],
+    r_gmaps: ['فتح في خرائط Google', 'Open in Google Maps', 'Google Haritalar’da aç', 'Ouvrir dans Google Maps', 'Открыть в Google Картах', '在谷歌地图中打开'],
+    r_map_note: ['الخط المنقط تقريبي بين المطار ووسط المدينة وليس مساراً فعلياً.', 'The dotted line is approximate between the airport and city centre, not an actual route.', 'Noktalı çizgi havalimanı ile şehir merkezi arasında yaklaşık bir hattır, gerçek rota değildir.', 'La ligne pointillée est approximative entre l’aéroport et le centre-ville, pas un itinéraire réel.', 'Пунктир — примерная линия между аэропортом и центром, а не реальный маршрут.', '虚线仅为机场与市中心之间的大致连线,并非实际路线。'],
+    vs_free: ['بدون تأشيرة', 'Visa-free', 'Vizesiz', 'Sans visa', 'Без визы', '免签'],
+    vs_free0: ['بدون تأشيرة (المدة تختلف)', 'Visa-free (stay length varies)', 'Vizesiz (süre değişir)', 'Sans visa (durée variable)', 'Без визы (срок разный)', '免签(停留期限不一)'],
+    vs_days: ['مدة الإقامة بدون تأشيرة: %s يوماً', 'Visa-free stay: %s days', 'Vizesiz kalış: %s gün', 'Séjour sans visa : %s jours', 'Без визы: %s дн.', '免签停留:%s 天'],
+    vs_voa: ['تأشيرة عند الوصول', 'Visa on arrival', 'Varışta vize', 'Visa à l’arrivée', 'Виза по прибытии', '落地签'],
+    vs_ev: ['تأشيرة إلكترونية (e-Visa)', 'e-Visa', 'e-Vize', 'e-Visa', 'Электронная виза', '电子签证'],
+    vs_eta: ['تصريح سفر إلكتروني (eTA)', 'Electronic travel authorisation (eTA)', 'Elektronik seyahat izni (eTA)', 'Autorisation de voyage électronique (eTA)', 'Электронное разрешение (eTA)', '电子旅行授权(eTA)'],
+    vs_req: ['تأشيرة مطلوبة مسبقاً', 'Visa required in advance', 'Önceden vize gerekli', 'Visa requis à l’avance', 'Требуется виза заранее', '需提前办理签证'],
+    vs_no: ['الدخول غير مسموح حالياً', 'Admission not permitted', 'Giriş izni yok', 'Admission non autorisée', 'Въезд запрещён', '不允许入境'],
+    vs_same: ['هذا بلد جنسيتك', 'This is your own country', 'Bu sizin ülkeniz', 'C’est votre pays', 'Это ваша страна', '这是您的国籍国'],
+    vs_unk: ['لا تتوفر بيانات لهذه الحالة', 'No data for this case', 'Bu durum için veri yok', 'Aucune donnée pour ce cas', 'Нет данных', '暂无此组合的数据'],
+    vs_load: ['جارٍ تحميل قاعدة البيانات…', 'Loading the database…', 'Veritabanı yükleniyor…', 'Chargement de la base…', 'Загрузка базы данных…', '正在加载数据库…'],
+    vs_fail: ['تعذّر تحميل قاعدة البيانات. استخدم المصادر الرسمية أدناه.', 'Could not load the database. Use the official sources below.', 'Veritabanı yüklenemedi. Aşağıdaki resmi kaynakları kullanın.', 'Base indisponible. Utilisez les sources officielles ci-dessous.', 'База недоступна. Используйте официальные источники ниже.', '无法加载数据库,请使用下方官方来源。'],
+    vs_note: ['بيانات مفتوحة المصدر قد لا تعكس آخر التحديثات؛ تحقق من الجهة الرسمية قبل الحجز.', 'Open data that may not reflect the latest changes; confirm with the official authority before booking.', 'Açık veridir, son değişiklikleri yansıtmayabilir; rezervasyondan önce resmi kurumdan doğrulayın.', 'Données ouvertes pouvant ne pas refléter les derniers changements ; vérifiez auprès de l’autorité officielle.', 'Открытые данные могут быть неактуальны; проверьте у официального органа перед бронированием.', '开放数据可能不是最新,预订前请向官方机构核实。'],
+    vs_src: ['المصدر: Passport Index Dataset (رخصة MIT)', 'Source: Passport Index Dataset (MIT licence)', 'Kaynak: Passport Index Dataset (MIT lisansı)', 'Source : Passport Index Dataset (licence MIT)', 'Источник: Passport Index Dataset (лицензия MIT)', '来源:Passport Index Dataset(MIT 许可)'],
+    vs_off: ['المصادر الرسمية', 'Official sources', 'Resmi kaynaklar', 'Sources officielles', 'Официальные источники', '官方来源'],
     n_sy: ['سوري', 'Syrian', 'Suriyeli', 'Syrien', 'Сирия', '叙利亚'], n_tr: ['تركي', 'Turkish', 'Türk', 'Turc', 'Турция', '土耳其'],
     n_jo: ['أردني', 'Jordanian', 'Ürdünlü', 'Jordanien', 'Иордания', '约旦'], n_lb: ['لبناني', 'Lebanese', 'Lübnanlı', 'Libanais', 'Ливан', '黎巴嫩'],
     n_sa: ['سعودي', 'Saudi', 'Suudi', 'Saoudien', 'Саудовская Аравия', '沙特'], n_ae: ['إماراتي', 'Emirati', 'Emirlikli', 'Émirien', 'ОАЭ', '阿联酋'],
@@ -102,6 +127,7 @@
   function applyT() {
     document.querySelectorAll('[data-t]').forEach(function (e) { e.textContent = t(e.getAttribute('data-t')); });
     document.querySelectorAll('[data-tp]').forEach(function (e) { e.placeholder = t(e.getAttribute('data-tp')); });
+    document.querySelectorAll('[data-tl]').forEach(function (e) { e.setAttribute('aria-label', t(e.getAttribute('data-tl'))); });
     var cl = $('vzClose'); if (cl) cl.setAttribute('aria-label', '×');
   }
 
@@ -167,6 +193,41 @@
       .sort(function (x, y) { return x.d - y.d; }).slice(0, n);
   }
   function link(text, href, cls) { var a = el('a', cls || 'tool-button', text); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
+  /* ----- المسافر: نوع الرحلة والتواريخ والسعر التقريبي تحت التاريخ ----- */
+  function tripType() { var b = document.querySelector('#vzSeg .on'); return b ? b.dataset.trip : 'round'; }
+  function priceRoute() {
+    var f = iataFrom($('vzAsstFrom').value) || currentRoute().from || $('calendarFrom').value.trim().toUpperCase();
+    var d = iataFrom($('vzAsstDest').value) || $('calendarTo').value.trim().toUpperCase();
+    return { from: f, to: d };
+  }
+  function updatePrice() {
+    var box = $('vzPrice'), dep = $('vzDep').value, ret = $('vzRet').value, r = priceRoute();
+    $('vzRetWrap').style.display = tripType() === 'oneway' ? 'none' : '';
+    box.textContent = '';
+    if (!dep || r.from.length !== 3 || r.to.length !== 3 || r.from === r.to) return;
+    var p1 = estPrice(r.from, r.to, dep), txt = t('p_go') + ': ' + money(p1);
+    if (tripType() === 'round' && ret && ret >= dep) {
+      var p2 = estPrice(r.to, r.from, ret);
+      txt += ' · ' + t('p_back') + ': ' + money(p2) + ' · ' + t('p_tot') + ': ' + money(p1 + p2);
+    }
+    box.textContent = txt;
+  }
+  function chooseDate(iso) { $('vzDep').value = iso; if ($('vzRet').value && $('vzRet').value < iso) $('vzRet').value = ''; updatePrice(); switchTab('assistant'); $('vzDep').scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+  function applyToForm() {
+    var dep = $('vzDep').value, ret = $('vzRet').value, one = tripType() === 'oneway';
+    var radio = document.querySelector('input[name="trip"][value="' + (one ? 'oneway' : 'round') + '"]');
+    if (radio) { radio.checked = true; fire(radio, 'change'); }
+    if (dep && $('depart')) { $('depart').value = dep; fire($('depart'), 'input'); fire($('depart'), 'change'); }
+    if (!one && ret && $('return')) { $('return').value = ret; fire($('return'), 'input'); fire($('return'), 'change'); }
+    if (typeof renderAllPricing === 'function') try { renderAllPricing(); } catch (e) {}
+  }
+  document.querySelectorAll('#vzSeg button').forEach(function (b) { b.addEventListener('click', function () {
+    document.querySelectorAll('#vzSeg button').forEach(function (x) { x.classList.toggle('on', x === b); }); updatePrice(); }); });
+  ['vzDep', 'vzRet'].forEach(function (id) { $(id).addEventListener('input', updatePrice); $(id).addEventListener('change', updatePrice); });
+  ['vzAsstDest', 'vzAsstFrom'].forEach(function (id) { var i = $(id), w = i.parentNode;
+    function sync() { w.classList.toggle('has', i.value.length > 0); updatePrice(); }
+    i.addEventListener('input', sync);
+    w.querySelector('.vz-clr').addEventListener('click', function () { i.value = ''; sync(); i.focus(); }); });
   function goSearchDate(iso) {
     if ($('depart')) { $('depart').value = iso; fire($('depart'), 'input'); fire($('depart'), 'change'); }
     if (typeof renderAllPricing === 'function') try { renderAllPricing(); } catch (e) {}
@@ -179,6 +240,39 @@
     fire(dest, 'input'); fire(dest, 'change');
     if (typeof renderAllPricing === 'function') try { renderAllPricing(); } catch (e) {}
   }
+
+  /* ===== نافذة المواصلات العائمة ===== */
+  var wmap = null, wlayer = null;
+  function closeWin() { $('vzWin').hidden = true; }
+  function openTransport(dcode) {
+    $('vzWin').hidden = false; $('vzWinTitle').textContent = t('r_trans') + ' · ' + nameOf(dcode);
+    var opts = $('vzWinOpts'); opts.textContent = '';
+    (TRANSPORT[dcode] ? TRANSPORT[dcode].split(' · ') : []).forEach(function (x) { opts.appendChild(el('div', 'vz-opt', x)); });
+    opts.appendChild(el('p', 'vz-hint', t('r_trans_gen')));
+    opts.appendChild(link(t('r_gmaps'), 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(dcode + ' airport') + '&destination=' + encodeURIComponent(cityOf(dcode) + ' city center') + '&travelmode=transit', 'vz-link'));
+    var c = coord(dcode); if (!window.L || !c) return;
+    if (!wmap) {
+      wmap = L.map('vzWinMap', { scrollWheelZoom: true });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, attribution: '© OpenStreetMap' }).addTo(wmap);
+      wlayer = L.layerGroup().addTo(wmap);
+    }
+    wlayer.clearLayers(); wmap.setView(c, 11);
+    L.marker(c).addTo(wlayer).bindPopup('✈ ' + nameOf(dcode));
+    setTimeout(function () { wmap.invalidateSize(); wmap.setView(c, 11); }, 200);
+    try {
+      fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(cityOf(dcode)), { headers: { Accept: 'application/json' } })
+        .then(function (r) { return r.json(); }).then(function (a) {
+          if (!a || !a[0] || $('vzWin').hidden) return;
+          var pt = [+a[0].lat, +a[0].lon];
+          L.marker(pt).addTo(wlayer).bindPopup(cityOf(dcode));
+          L.polyline([c, pt], { dashArray: '6 8', color: '#10b981' }).addTo(wlayer);
+          wmap.fitBounds([c, pt], { padding: [40, 40] });
+          if (!$('vzWinNote')) opts.appendChild(el('p', 'vz-hint', t('r_map_note'))).id = 'vzWinNote';
+        }).catch(function () {});
+    } catch (e) {}
+  }
+  $('vzWinClose').addEventListener('click', closeWin);
+  $('vzWin').addEventListener('click', function (e) { if (e.target === $('vzWin')) closeWin(); });
 
   /* ===== اللوحة (Sheet) ===== */
   var map, mapReady = false, markers = [], activeRegion = 'all', lastFocus = null;
@@ -198,10 +292,10 @@
     if (name === 'calendar') renderCalendar();
     if (name === 'map') { initMap(); setTimeout(function () { if (map) { map.invalidateSize(); drawMarkers(); } }, 120); }
   }
-  $('vzOpen').addEventListener('click', function () { openSheet('assistant'); });
+  document.querySelectorAll('[data-vz-open]').forEach(function (b) { b.addEventListener('click', function () { openSheet('assistant'); }); });
   $('vzClose').addEventListener('click', closeSheet);
   $('vzBackdrop').addEventListener('click', closeSheet);
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('vzSheet').hidden) closeSheet(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!$('vzWin').hidden) closeWin(); else if (!$('vzSheet').hidden) closeSheet(); } });
   document.querySelectorAll('.vz-tab').forEach(function (b) { b.addEventListener('click', function () { switchTab(b.dataset.tab); }); });
 
   /* ===== المساعد ===== */
@@ -240,17 +334,17 @@
       best.forEach(function (b) {
         var row = el('div', 'vz-row'); row.appendChild(el('span', null, fmtDate(b.iso)));
         var pr = el('small', null, money(b.p)); pr.dir = 'ltr'; row.appendChild(pr);
-        var u = el('button', 'vz-mini', t('r_use')); u.type = 'button'; u.addEventListener('click', function () { setDestination(dcode); goSearchDate(b.iso); });
+        var u = el('button', 'vz-mini', t('r_use')); u.type = 'button'; u.addEventListener('click', function () { chooseDate(b.iso); });
         row.appendChild(u); c2.appendChild(row);
       });
     }
     var fb = el('button', 'tool-button primary', t('r_flights_b')); fb.type = 'button';
-    fb.addEventListener('click', function () { setDestination(dcode); closeSheet(); var f = $('form_flight'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    fb.addEventListener('click', function () { setDestination(dcode); applyToForm(); closeSheet(); var f = $('form_flight'); if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
     c2.appendChild(fb); out.appendChild(c2);
 
     var c3 = card(t('r_trans'));
     c3.appendChild(el('p', 'vz-hint', TRANSPORT[dcode] ? TRANSPORT[dcode] : t('r_trans_gen')));
-    c3.appendChild(link(t('r_maps'), 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(dcode + ' airport') + '&destination=' + encodeURIComponent(cityOf(dcode) + ' city center') + '&travelmode=transit'));
+    var mb = el('button', 'tool-button primary', t('r_maps')); mb.type = 'button'; mb.addEventListener('click', function () { openTransport(dcode); }); c3.appendChild(mb);
     out.appendChild(c3);
 
     var c4 = card(t('r_hotels')), hb = el('button', 'tool-button primary', t('r_hotels_b')); hb.type = 'button';
@@ -307,7 +401,7 @@
       var b = el('button', 'fare-cell' + (it.p === min ? ' cheap' : '') + (it.past ? ' past' : '')); b.type = 'button'; b.disabled = it.past;
       b.appendChild(el('span', 'fd', it.d));
       var pr = el('small', 'fp', money(it.p)); pr.dir = 'ltr'; b.appendChild(pr);
-      b.addEventListener('click', function () { setDestination(to); goSearchDate(it.iso); });
+      b.addEventListener('click', function () { if (!$('vzAsstDest').value) { $('vzAsstDest').value = nameOf(to); $('vzAsstDest').parentNode.classList.add('has'); } chooseDate(it.iso); });
       box.appendChild(b);
     });
   }
@@ -375,18 +469,7 @@
     $('alertRouteSummary').textContent = r.from + ' → ' + r.to + (dep ? ' · ' + fmtDate(dep) : '');
   }
 
-  /* ===== الإحصائيات والحساب والتنبيهات ===== */
-  var stats = store.get('vayora_stats', { searches: 0, partnerClicks: 0 });
-  function renderStats() {
-    $('ownerSearchCount').textContent = stats.searches; $('ownerPartnerClicks').textContent = stats.partnerClicks;
-    $('ownerSavedTrips').textContent = store.get('vayora_trips', []).length;
-  }
-  function bump(k) { stats[k]++; store.set('vayora_stats', stats); renderStats(); }
-  ['form_flight', 'form_hotel'].forEach(function (id) { var f = $(id); if (f) f.addEventListener('submit', function () { bump('searches'); }, true); });
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest && e.target.closest('a[href*="tpk.ro"], #klookQuickBtn, .btn-klook-gold, #compareAviasales, #compareGoogle, #compareSkyscanner');
-    if (a) bump('partnerClicks');
-  }, true);
+  /* ===== الحساب والتنبيهات ===== */
   function listItem(text, onDelete) {
     var row = el('div', 'vz-row'); row.appendChild(el('span', null, text));
     var x = el('button', 'vz-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Delete'); x.addEventListener('click', onDelete);
@@ -397,7 +480,6 @@
     trips.forEach(function (tr, i) { box.appendChild(listItem(tr.from + ' → ' + tr.to + (tr.depart ? ' · ' + fmtDate(tr.depart) : ''), function () { trips.splice(i, 1); store.set('vayora_trips', trips); renderLists(); })); });
     var al = store.get('vayora_alerts', []), ab = $('priceAlertsList'); ab.textContent = '';
     al.forEach(function (x, i) { ab.appendChild(listItem('🔔 ' + x.from + ' → ' + x.to + (x.depart ? ' · ' + fmtDate(x.depart) : ''), function () { al.splice(i, 1); store.set('vayora_alerts', al); renderLists(); })); });
-    renderStats();
   }
   var prof = store.get('vayora_profile', {});
   if (prof.name) $('profileName').value = prof.name; if (prof.email) $('profileEmail').value = prof.email;
@@ -413,7 +495,6 @@
     var r = currentRoute(); if (!r.from || !r.to) return; var al = store.get('vayora_alerts', []);
     al.unshift({ from: r.from, to: r.to, depart: r.depart }); store.set('vayora_alerts', al.slice(0, 20)); renderLists();
   });
-  $('refreshOwnerStats').addEventListener('click', renderStats);
 
   /* ===== لوحة المطارات ===== */
   function openBoard(code) {
@@ -423,23 +504,86 @@
   $('openAirportBoard').addEventListener('click', function () { openBoard($('airportCodeInput').value); });
   document.querySelectorAll('.airport-shortcuts [data-airport]').forEach(function (b) { b.addEventListener('click', function () { $('airportCodeInput').value = b.dataset.airport; openBoard(b.dataset.airport); }); });
 
-  /* ===== دليل التأشيرات ===== */
-  var VISA = {
-    'United Arab Emirates': ['u.ae', 'https://u.ae/en/information-and-services/visa-and-emirates-id'], 'Türkiye': ['evisa.gov.tr', 'https://www.evisa.gov.tr/en/'],
-    'Saudi Arabia': ['visitsaudi.com', 'https://visa.visitsaudi.com/'], 'Egypt': ['visa2egypt.gov.eg', 'https://visa2egypt.gov.eg/'],
-    'United Kingdom': ['gov.uk — Check UK visa', 'https://www.gov.uk/check-uk-visa'], 'Schengen Area': ['European Commission — Visa policy', 'https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en']
-  };
+  /* ===== دليل التأشيرات — قاعدة بيانات مفتوحة (Passport Index Dataset, MIT) ===== */
+  var VSRC = ['passport-index-tidy-iso2.csv',
+    'https://cdn.jsdelivr.net/gh/ilyankou/passport-index-dataset@master/passport-index-tidy-iso2.csv',
+    'https://raw.githubusercontent.com/ilyankou/passport-index-dataset/master/passport-index-tidy-iso2.csv'];
+  var OFFICIAL = { AE: ['u.ae', 'https://u.ae/en/information-and-services/visa-and-emirates-id'], TR: ['evisa.gov.tr', 'https://www.evisa.gov.tr/en/'],
+    SA: ['visitsaudi.com', 'https://visa.visitsaudi.com/'], EG: ['visa2egypt.gov.eg', 'https://visa2egypt.gov.eg/'], GB: ['gov.uk — Check UK visa', 'https://www.gov.uk/check-uk-visa'] };
+  var visaMap = null, visaLoading = null;
+  function parseVisa(txt) {
+    var m = {}, n = 0, lines = txt.split(/\r?\n/);
+    for (var i = 1; i < lines.length; i++) { var c = lines[i].split(','); if (c.length >= 3) { m[c[0].trim().toUpperCase() + c[1].trim().toUpperCase()] = c.slice(2).join(',').trim().toLowerCase(); n++; } }
+    return n > 5000 ? m : null;
+  }
+  function loadVisa() {
+    if (visaMap) return Promise.resolve(visaMap);
+    if (visaLoading) return visaLoading;
+    var cached = store.get('vayora_visa', null);
+    if (cached && cached.t && Date.now() - cached.t < 7 * 864e5 && cached.d) { var m = parseVisa(cached.d); if (m) { visaMap = m; return Promise.resolve(m); } }
+    visaLoading = VSRC.reduce(function (p, url) {
+      return p.then(function (m) {
+        if (m) return m;
+        return fetch(url, { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.text(); })
+          .then(function (txt) { var mm = parseVisa(txt); if (mm) { store.set('vayora_visa', { t: Date.now(), d: txt }); } return mm; }).catch(function () { return null; });
+      });
+    }, Promise.resolve(null)).then(function (m) { visaMap = m; visaLoading = null; if (m) buildVisaSelects(); return m; });
+    return visaLoading;
+  }
+  function visaStatus(v) {
+    if (v == null) return ['unk', t('vs_unk')];
+    if (/^\d+$/.test(v) && v !== '0') return ['free', t('vs_free'), t('vs_days').replace('%s', v)];
+    if (v === '-1') return ['same', t('vs_same')];
+    if (/visa free/.test(v)) return ['free', t('vs_free0')];
+    if (/arrival/.test(v)) return ['voa', t('vs_voa')];
+    if (/e-?visa/.test(v)) return ['ev', t('vs_ev')];
+    if (v === 'eta') return ['ev', t('vs_eta')];
+    if (/required/.test(v)) return ['req', t('vs_req')];
+    if (/no admission|ban/.test(v)) return ['no', t('vs_no')];
+    return ['unk', t('vs_unk')];
+  }
+  var NOT_COUNTRY = { EU: 1, UN: 1, EZ: 1, QO: 1, ZZ: 1, XA: 1, XB: 1, AC: 1, CP: 1, DG: 1, EA: 1, IC: 1, TA: 1 };
+  function buildVisaSelects() {
+    var dn = null; try { dn = new Intl.DisplayNames([LOC[LANGS[li()]]], { type: 'region' }); } catch (e) {}
+    var A = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', list = [], have = {};
+    if (visaMap) Object.keys(visaMap).forEach(function (k) { have[k.slice(0, 2)] = 1; have[k.slice(2, 4)] = 1; });
+    if (dn) for (var i = 0; i < 26; i++) for (var j = 0; j < 26; j++) {
+      var c = A[i] + A[j]; if (NOT_COUNTRY[c]) continue; if (visaMap && !have[c]) continue;
+      var nm; try { nm = dn.of(c); } catch (e) { continue; } if (nm && nm !== c) list.push([c, nm]);
+    }
+    list.sort(function (a, b) { return a[1].localeCompare(b[1], LOC[LANGS[li()]]); });
+    [['visaNationality', 'v_pick_n'], ['visaDestination', 'v_pick_d']].forEach(function (x) {
+      var sel = $(x[0]), prev = sel.value; sel.textContent = '';
+      var o0 = document.createElement('option'); o0.value = ''; o0.textContent = t(x[1]); sel.appendChild(o0);
+      list.forEach(function (r) { var o = document.createElement('option'); o.value = r[0]; o.textContent = r[1]; sel.appendChild(o); });
+      if (prev) sel.value = prev;
+    });
+  }
   $('checkVisaGuide').addEventListener('click', function () {
     var n = $('visaNationality').value, d = $('visaDestination').value, out = $('visaGuidanceResult'); out.textContent = '';
     if (!n || !d) { out.textContent = t('v_need'); return; }
-    var links = [['IATA Travel Centre', 'https://www.iatatravelcentre.com/']]; if (VISA[d]) links.unshift(VISA[d]);
-    out.appendChild(el('div', null, t('v_res')));
-    links.forEach(function (l) { var a = link('↗ ' + l[0], l[1], 'vz-link'); out.appendChild(a); });
+    out.appendChild(el('div', null, t('vs_load')));
+    loadVisa().then(function (m) {
+      out.textContent = '';
+      var h = el('div', 'vv-card');
+      h.appendChild(el('h4', null, $('visaNationality').selectedOptions[0].text + ' → ' + $('visaDestination').selectedOptions[0].text));
+      if (m) {
+        var st = visaStatus(n === d ? '-1' : m[n + d]);
+        h.appendChild(el('span', 'vv-badge vv-' + st[0], st[1]));
+        if (st[2]) h.appendChild(el('p', 'vz-hint', st[2]));
+        h.appendChild(el('p', 'vz-hint', t('vs_note')));
+        h.appendChild(el('p', 'vz-hint', t('vs_src')));
+      } else h.appendChild(el('p', 'vz-hint', t('vs_fail')));
+      var offs = el('div', 'vv-links'); offs.appendChild(el('b', null, t('vs_off')));
+      var links = [['IATA Travel Centre', 'https://www.iatatravelcentre.com/']]; if (OFFICIAL[d]) links.unshift(OFFICIAL[d]);
+      links.forEach(function (l) { offs.appendChild(link('↗ ' + l[0], l[1], 'vz-link')); });
+      h.appendChild(offs); out.appendChild(h);
+    });
   });
 
   /* ===== اللغة والتشغيل ===== */
   function refreshAll() {
-    applyT(); buildMonths(); renderCalendar(); renderCompare(); renderLists(); drawChips();
+    applyT(); buildMonths(); renderCalendar(); renderCompare(); renderLists(); drawChips(); buildVisaSelects(); updatePrice();
     $('vzResult').textContent = ''; $('visaGuidanceResult').textContent = ''; if (map) drawMarkers();
   }
   if (typeof window.applyLanguage === 'function') {
@@ -454,5 +598,6 @@
     if (r.to.length === 3) $('calendarTo').value = r.to;
     renderCompare(); if (!$('vzSheet').hidden) { renderCalendar(); if (map) drawMarkers(); }
   }, 1000);
-  refreshAll(); renderStats();
+  refreshAll();
+  setTimeout(function () { loadVisa(); }, 2500);
 })();
