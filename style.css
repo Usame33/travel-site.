@@ -697,3 +697,33 @@ footer b{color:#38bdf8;font-family:'Plus Jakarta Sans'}
 .fare-cell.cheap{border-color:#10b981;background:rgba(16,185,129,.18)}
 .fare-cell.cheap .fp{color:#10b981}
 .fare-cell.past{opacity:.3;cursor:not-allowed}
+
+/* ===== تعديلات: الزر الرئيسي، الحقول، نافذة المواصلات، التأشيرات ===== */
+.hero-grid{grid-template-columns:1fr!important;justify-items:center;text-align:center}
+.hero-btns{justify-content:center}
+.vz-hero-cta{border:0;cursor:pointer;font:inherit;font-weight:800;animation:vzPulse 2s infinite,vzFloat 3s ease-in-out infinite}
+@keyframes vzPulse{0%{box-shadow:0 0 0 0 rgba(14,165,233,.55)}70%{box-shadow:0 0 0 20px rgba(14,165,233,0)}100%{box-shadow:0 0 0 0 rgba(14,165,233,0)}}
+@keyframes vzFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.vz-hero-cta{animation:none}}
+.vz-if{position:relative;flex:1;min-width:0}
+.vz-if input{padding-inline-end:40px}
+.vz-clr{display:none;position:absolute;inset-inline-end:6px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:0;background:var(--line);color:var(--text-primary);font-size:1rem;line-height:1;cursor:pointer}
+.vz-if.has .vz-clr{display:block}
+.vz-seg{display:flex;gap:6px}
+.vz-seg button{flex:1;border:1px solid var(--line);background:var(--bg-field);color:var(--text-primary);border-radius:12px;padding:10px 4px;font-weight:800;font-size:.8rem;cursor:pointer}
+.vz-seg .on{background:linear-gradient(135deg,var(--accent),var(--accent-emerald));border-color:transparent;color:#fff}
+.vz-dates{grid-template-columns:1fr 1fr}
+.vz-price{font-size:.8rem;font-weight:800;color:var(--accent-emerald);min-height:1.2em}
+.vz-win{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;background:rgba(2,6,23,.6);padding:12px}
+.vz-win[hidden]{display:none}
+.vz-wbox{width:min(96vw,620px);max-height:92vh;display:flex;flex-direction:column;background:var(--bg-card);border:1px solid var(--accent);border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.vz-whead{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.vz-whead h4{font-size:.9rem;font-weight:800}
+.vz-wmap{height:46vh;min-height:260px}
+.vz-wopts{padding:10px 14px 14px;display:flex;flex-direction:column;gap:8px;overflow-y:auto}
+.vz-opt{background:var(--bg-field);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:.82rem;font-weight:700}
+.vv-card{background:var(--bg-field);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.vv-card h4{font-size:.9rem}
+.vv-badge{align-self:flex-start;border-radius:999px;padding:4px 12px;font-size:.78rem;font-weight:800;color:#fff}
+.vv-free{background:#059669}.vv-voa{background:#0284c7}.vv-ev{background:#7c3aed}.vv-req{background:#d97706}.vv-no{background:#dc2626}.vv-same,.vv-unk{background:#64748b}
+.vv-links{display:flex;flex-direction:column;gap:4px;font-size:.78rem}
